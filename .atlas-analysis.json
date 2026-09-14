@@ -1,0 +1,131 @@
+{
+  "projectType": "saas",
+  "projectName": "BotSmith",
+  "projectDescription": "BotSmith is a no-code AI agent builder that lets businesses create, train, and deploy custom chatbots across websites, messaging platforms, and APIs using multi-provider AI models.",
+  "theme": "almond",
+  "primaryColor": "#ffffff",
+  "lightColor": "#040404",
+  "darkColor": null,
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "account-setup"
+            ]
+          },
+          {
+            "group": "Building Agents",
+            "pages": [
+              "agents/overview",
+              "agents/training-sources",
+              "agents/configuration",
+              "agents/appearance"
+            ]
+          },
+          {
+            "group": "Channels & Integrations",
+            "pages": [
+              "integrations/website-widget",
+              "integrations/whatsapp",
+              "integrations/slack",
+              "integrations/telegram",
+              "integrations/discord",
+              "integrations/microsoft-teams",
+              "integrations/zapier"
+            ]
+          },
+          {
+            "group": "Analytics & Leads",
+            "pages": [
+              "analytics/dashboard",
+              "analytics/conversations",
+              "analytics/leads"
+            ]
+          },
+          {
+            "group": "Account & Billing",
+            "pages": [
+              "account/plans",
+              "account/settings",
+              "account/notifications"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": [
+              "api-reference/overview",
+              "api-reference/authentication"
+            ]
+          },
+          {
+            "group": "Endpoints",
+            "pages": [
+              "api-reference/agents",
+              "api-reference/sources",
+              "api-reference/chat",
+              "api-reference/analytics",
+              "api-reference/leads"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "No-code AI agent builder with multi-provider support (OpenAI GPT, Anthropic Claude, Google Gemini)",
+    "RAG-powered training from files (PDF, DOCX, TXT, XLSX, CSV), websites, and text",
+    "Website chat widget with customizable appearance (colors, logo, avatar, theme, position)",
+    "Multi-channel deployment: WhatsApp, Slack, Telegram, Discord, Microsoft Teams",
+    "Zapier integration for automating workflows triggered by chat events",
+    "Lead capture forms embedded in chat widget with email alerts",
+    "Real-time analytics dashboard with conversation and message tracking",
+    "Public share link and embeddable iframe for chatbot deployment",
+    "Webhook support for receiving chat events in custom applications",
+    "Subscription plans with per-plan message credits and agent limits"
+  ],
+  "publicApiSurface": [
+    "GET /api/chatbots — list all agents",
+    "POST /api/chatbots — create a new agent",
+    "GET /api/chatbots/{id} — get agent details",
+    "PUT /api/chatbots/{id} — update agent configuration",
+    "DELETE /api/chatbots/{id} — delete an agent",
+    "PATCH /api/chatbots/{id}/toggle — enable or disable an agent",
+    "GET /api/sources/chatbot/{chatbot_id} — list training sources",
+    "POST /api/sources/chatbot/{chatbot_id}/file — upload a file source",
+    "POST /api/sources/chatbot/{chatbot_id}/website — add a website source",
+    "POST /api/sources/chatbot/{chatbot_id}/text — add a text source",
+    "DELETE /api/sources/{source_id} — remove a source",
+    "POST /api/chat — send a message (authenticated)",
+    "GET /api/chat/conversations/{chatbot_id} — list conversations",
+    "GET /api/chat/messages/{conversation_id} — get messages in a conversation",
+    "GET /api/public/chatbot/{id} — get public chatbot info (no auth)",
+    "POST /api/public/chat/{chatbot_id} — send message to public chatbot (no auth)",
+    "POST /api/public/lead/{chatbot_id} — capture a lead from widget (no auth)",
+    "GET /api/analytics/dashboard — dashboard analytics summary",
+    "GET /api/analytics/chatbot/{chatbot_id} — per-agent analytics",
+    "GET /api/analytics/trends — trend data over time",
+    "GET /api/plans/ — list available subscription plans",
+    "GET /api/plans/current — current user subscription",
+    "POST /api/plans/upgrade — upgrade subscription plan",
+    "GET /api/plans/usage — usage statistics",
+    "GET /api/integrations — list integrations for a chatbot",
+    "POST /api/integrations — create an integration",
+    "PUT /api/integrations/{id} — update an integration",
+    "DELETE /api/integrations/{id} — remove an integration",
+    "POST /api/zapier/webhook/{chatbot_id} — Zapier webhook endpoint",
+    "GET /api/leads — list leads",
+    "POST /api/leads — create a lead",
+    "WS /ws/notifications/{user_id} — real-time notifications WebSocket"
+  ]
+}

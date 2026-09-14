@@ -1,0 +1,259 @@
+---
+title: "Leads API Endpoints for Managing Captured Contacts"
+sidebarTitle: "Leads API"
+description: "Retrieve, create, and manage leads captured by your BotSmith chat widget using the Leads REST API."
+---
+
+The Leads API lets you retrieve and manage the contacts captured by your BotSmith widget's lead form. Use it to sync leads with your CRM, export them to other systems, or create leads manually from your own application.
+
+BotSmith has two types of leads:
+
+- **Widget leads** — contacts captured through an agent's embedded chat widget lead form (name + phone). Stored against a specific agent.
+- **Account leads** — contacts you manage directly in your BotSmith account (name + contact info + notes + status). Used for your own CRM-style tracking.
+
+---
+
+## Public: Capture a Widget Lead
+
+**`POST /api/public/lead/{chatbot_id}`**
+
+Submits a lead captured through an agent's widget lead form. No authentication required — this endpoint is called by the embedded widget on your visitors' behalf.
+
+BotSmith deduplicates rapid or duplicate submissions: if the same name and phone number are submitted for the same agent within 15 seconds, the existing lead record is returned instead of creating a duplicate.
+
+```bash
+curl -X POST https://app.botsmith.ai/api/public/lead/CHATBOT_ID \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Jane Smith",
+    "phone": "+1-555-0100"
+  }'
+```
+
+**Path parameters:**
+
+<ParamField path="chatbot_id" type="string" required>
+  The unique ID of the agent whose widget the lead was captured through.
+</ParamField>
+
+**Request body:**
+
+<ParamField body="name" type="string" required>
+  The contact's full name.
+</ParamField>
+
+<ParamField body="phone" type="string" required>
+  The contact's phone number in any format (e.g., `"+1-555-0100"`, `"07911 123456"`).
+</ParamField>
+
+**Response (`201 Created`):**
+
+```json
+{
+  "id": "lead_abc123",
+  "chatbot_id": "bot_abc123",
+  "name": "Jane Smith",
+  "phone": "+1-555-0100",
+  "created_at": "2024-06-01T10:00:00Z"
+}
+```
+
+<ResponseField name="id" type="string">
+  Unique identifier for the captured lead.
+</ResponseField>
+
+<ResponseField name="chatbot_id" type="string">
+  The agent ID the lead was captured through.
+</ResponseField>
+
+<ResponseField name="name" type="string">
+  The contact's name as submitted.
+</ResponseField>
+
+<ResponseField name="phone" type="string">
+  The contact's phone number as submitted.
+</ResponseField>
+
+<ResponseField name="created_at" type="string">
+  ISO 8601 timestamp of when the lead was captured.
+</ResponseField>
+
+---
+
+## List Widget Leads for an Agent
+
+**`GET /api/chatbot-leads/{chatbot_id}`**
+
+Returns all leads captured through a specific agent's widget, sorted by most recent first. Requires authentication — you can only access leads for agents that belong to your account.
+
+```bash
+curl -H "Authorization: Bearer TOKEN" \
+  https://app.botsmith.ai/api/chatbot-leads/CHATBOT_ID
+```
+
+**Path parameters:**
+
+<ParamField path="chatbot_id" type="string" required>
+  The unique ID of the agent whose widget leads you want to list.
+</ParamField>
+
+**Response:**
+
+```json
+[
+  {
+    "id": "lead_abc123",
+    "chatbot_id": "bot_abc123",
+    "name": "Jane Smith",
+    "phone": "+1-555-0100",
+    "created_at": "2024-06-01T10:00:00Z"
+  },
+  {
+    "id": "lead_def456",
+    "chatbot_id": "bot_abc123",
+    "name": "John Doe",
+    "phone": "+1-555-0199",
+    "created_at": "2024-06-01T11:30:00Z"
+  }
+]
+```
+
+---
+
+## List Account Leads
+
+**`GET /api/leads`**
+
+Returns all account-level leads belonging to the authenticated user.
+
+```bash
+curl -H "Authorization: Bearer TOKEN" \
+  https://app.botsmith.ai/api/leads
+```
+
+**Response:**
+
+```json
+[
+  {
+    "id": "lead_ghi789",
+    "user_id": "user_abc123",
+    "name": "Alice Johnson",
+    "contact": "alice@example.com",
+    "status": "New",
+    "notes": "Interested in the Pro plan",
+    "created_at": "2024-06-01T08:00:00Z",
+    "updated_at": "2024-06-01T08:00:00Z"
+  }
+]
+```
+
+<ResponseField name="id" type="string">
+  Unique identifier for the lead.
+</ResponseField>
+
+<ResponseField name="name" type="string">
+  The contact's name.
+</ResponseField>
+
+<ResponseField name="contact" type="string">
+  Contact information — typically an email address or phone number.
+</ResponseField>
+
+<ResponseField name="status" type="string">
+  Lead status: `New`, `Contacted`, or `Closed`.
+</ResponseField>
+
+<ResponseField name="notes" type="string | null">
+  Optional free-text notes about the lead.
+</ResponseField>
+
+---
+
+## Create an Account Lead
+
+**`POST /api/leads`**
+
+Manually creates a new account-level lead. Your plan determines how many leads you can store — a `403` response means you've reached your limit.
+
+```bash
+curl -X POST https://app.botsmith.ai/api/leads \
+  -H "Authorization: Bearer TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Alice Johnson",
+    "contact": "alice@example.com",
+    "notes": "Interested in the Pro plan"
+  }'
+```
+
+**Request body:**
+
+<ParamField body="name" type="string" required>
+  The contact's full name.
+</ParamField>
+
+<ParamField body="contact" type="string" required>
+  Contact information for the lead — typically an email address or phone number.
+</ParamField>
+
+<ParamField body="notes" type="string">
+  Optional free-text notes about the lead (e.g., source, interest, context).
+</ParamField>
+
+<ParamField body="status" type="string">
+  Initial status for the lead. One of: `New` (default), `Contacted`, `Closed`.
+</ParamField>
+
+**Response (`200 OK`):**
+
+```json
+{
+  "id": "lead_ghi789",
+  "user_id": "user_abc123",
+  "name": "Alice Johnson",
+  "contact": "alice@example.com",
+  "status": "New",
+  "notes": "Interested in the Pro plan",
+  "created_at": "2024-06-01T08:00:00Z",
+  "updated_at": "2024-06-01T08:00:00Z"
+}
+```
+
+---
+
+## Delete an Account Lead
+
+**`DELETE /api/leads/{lead_id}`**
+
+Permanently deletes an account-level lead. Returns `200 OK` with a confirmation object on success. You can only delete leads that belong to your account.
+
+```bash
+curl -X DELETE \
+  -H "Authorization: Bearer TOKEN" \
+  https://app.botsmith.ai/api/leads/LEAD_ID
+```
+
+**Path parameters:**
+
+<ParamField path="lead_id" type="string" required>
+  The unique ID of the lead to delete.
+</ParamField>
+
+**Response:**
+
+```json
+{
+  "success": true,
+  "message": "Lead deleted successfully",
+  "lead_id": "lead_ghi789"
+}
+```
+
+<ResponseField name="success" type="boolean">
+  `true` when the lead was successfully deleted.
+</ResponseField>
+
+<ResponseField name="lead_id" type="string">
+  The ID of the lead that was deleted.
+</ResponseField>

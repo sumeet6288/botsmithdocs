@@ -1,0 +1,67 @@
+---
+title: "Monitor Agent Performance with the Analytics Dashboard"
+sidebarTitle: "Dashboard"
+description: "Track conversations, messages, active agents, and lead counts in real time on the BotSmith analytics dashboard."
+---
+
+The BotSmith analytics dashboard gives you a real-time snapshot of how your agents are performing. Use it to understand usage trends, spot top-performing agents, and identify opportunities to improve responses.
+
+<Info>
+  Analytics data refreshes approximately every 60 seconds.
+</Info>
+
+## Dashboard Overview
+
+Navigate to **Analytics** in the sidebar to reach the main analytics page. At the top you'll find four key metric cards, each updated in real time:
+
+| Card | What it shows |
+|---|---|
+| **Total Conversations** | The cumulative number of unique chat sessions across all your agents |
+| **Total Messages** | The total count of individual user and bot message pairs |
+| **Active Agents** | The number of agents currently set to **Active** status |
+| **Total Leads** | The total number of leads captured across all your agents |
+
+Use the **7 Days / 30 Days / 90 Days** selector in the top-right corner of the page to adjust the time window for all trend data shown below the cards.
+
+## Per-Agent Analytics
+
+To drill into a single agent's performance, you have two options:
+
+- **From the dashboard** — Click the agent's name or row in the agent list.
+- **From the agent builder** — Open the agent, then select the **Analytics** tab.
+
+The per-agent view includes:
+
+- **Messages over time** — A line chart showing how many messages the agent exchanged each day within your selected date range.
+- **Conversations per day** — A daily breakdown of new chat sessions.
+- **Most common user queries** — A bar chart ranking the questions your visitors ask most frequently, helping you spot gaps in your agent's knowledge base.
+
+## Trend Charts
+
+The **Trends** section aggregates data across all your agents so you can see the bigger picture. It plots:
+
+- **Message volume** — Total messages sent and received each day.
+- **Conversation count** — New sessions started each day.
+
+Use the date range selector to view the last **7**, **14**, or **30 days**. The charts update automatically when you change the window.
+
+## Advanced Analytics
+
+<Note>
+  Advanced analytics charts are available on the Starter plan and higher.
+</Note>
+
+Pro plan and above unlocks a deeper set of analytics for each agent, accessible from the agent's **Analytics** tab:
+
+- **Message topic breakdown** — See how conversations cluster by subject area.
+- **Response quality scores** — Track satisfaction ratings submitted by visitors after conversations.
+- **Peak usage hours heatmap** — Discover which hours of the day your agent is busiest, so you can optimize staffing or response time expectations.
+- **User retention metrics** — Understand how many visitors return for follow-up conversations.
+
+## Interpreting Metrics
+
+Here is what each top-level number means in practice:
+
+- **Total Conversations** — Every time a visitor opens a new chat session with one of your agents, that counts as one conversation. Returning visitors who start a new session each time also each count separately.
+- **Total Messages** — Every individual exchange counts as one message, whether it is a visitor's question or your agent's reply. A conversation with five back-and-forth turns contributes ten messages to the total.
+- **Active Agents** — Only agents explicitly set to **Active** status are counted here. Agents in **Draft** or **Inactive** status are excluded, even if they have historical conversation data.

@@ -1,0 +1,65 @@
+---
+title: "Add Your BotSmith Agent to a Discord Server"
+sidebarTitle: "Discord"
+description: "Connect BotSmith to Discord by creating a bot application, obtaining the bot token, and inviting the bot to your server."
+---
+
+The Discord integration lets your BotSmith agent respond to messages in your Discord server. You create a Discord application and bot in the Discord Developer Portal, connect the bot token to BotSmith, then invite the bot to your server. Members can then chat with your agent directly in any channel where the bot is present.
+
+## Step 1: Create a Discord Application
+
+1. Go to [discord.com/developers/applications](https://discord.com/developers/applications) and sign in.
+2. Click **New Application** in the top-right corner.
+3. Give your application a name and click **Create**.
+4. In the left sidebar, click **Bot**.
+5. Click **Add Bot**, then confirm by clicking **Yes, do it!**
+6. Under the bot's username, click **Reset Token** and confirm. Copy the token that appears — you won't be able to see it again after leaving this page.
+
+## Step 2: Enable Intents
+
+Your bot needs the **Message Content Intent** to read the content of messages in channels.
+
+1. On the **Bot** page in the Developer Portal, scroll down to **Privileged Gateway Intents**.
+2. Enable the **Message Content Intent** toggle.
+3. Click **Save Changes**.
+
+## Step 3: Connect to BotSmith
+
+<Steps>
+  <Step title="Open the Integrations tab">
+    In the BotSmith agent builder, click the **Integrations** tab.
+  </Step>
+  <Step title="Open Discord configuration">
+    Find the **Discord** card and click **Configure**.
+  </Step>
+  <Step title="Enter your bot details">
+    Fill in the following fields:
+
+    - **Bot Token** — Paste the token you copied from the Discord Developer Portal.
+    - **Client ID** *(optional)* — Your application's Client ID, found on the **General Information** page of your app.
+    - **Server ID** *(optional)* — The ID of the specific Discord server where the bot will operate. Right-click your server name in Discord and select **Copy Server ID** (you may need to enable Developer Mode in Discord settings first).
+  </Step>
+  <Step title="Save the integration">
+    Click **Save**.
+  </Step>
+</Steps>
+
+## Step 4: Invite the Bot to Your Server
+
+Generate an invite link to add the bot to your Discord server.
+
+1. In the Discord Developer Portal, open your application and go to **OAuth2 → URL Generator**.
+2. Under **Scopes**, select **`bot`**.
+3. Under **Bot Permissions**, select:
+   - **Read Messages / View Channels**
+   - **Send Messages**
+4. Copy the generated URL at the bottom of the page.
+5. Open the URL in your browser, select your server from the dropdown, and click **Authorize**.
+
+## Step 5: Testing
+
+1. Open your Discord server and navigate to a channel where the bot is present.
+2. Send a message in the channel.
+3. Your BotSmith agent should reply within a few seconds.
+
+If the bot doesn't respond, verify that the Message Content Intent is enabled (Step 2), that the bot has the correct channel permissions, and that your agent is set to **Active** in BotSmith.

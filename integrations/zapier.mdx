@@ -1,0 +1,82 @@
+---
+title: "Automate Workflows with BotSmith and Zapier"
+sidebarTitle: "Zapier"
+description: "Connect BotSmith to Zapier to trigger automated workflows whenever your agent has a conversation—forward leads to a CRM, log chats to a spreadsheet, and more."
+---
+
+The Zapier integration sends a notification to a Zapier Webhook URL every time your BotSmith agent completes a conversation turn. Use this to automate tasks like saving leads to a CRM, sending email summaries, or logging chat events to a spreadsheet — all without writing a single line of code.
+
+## How It Works
+
+Every time a user sends a message and your agent responds, BotSmith posts a JSON payload to the Zapier webhook URL you configure. Zapier receives the payload and triggers whichever workflow (Zap) you've built — for example, adding a row to Google Sheets, creating a contact in a CRM, or sending a Slack alert to your sales team.
+
+<Note>
+  Webhooks are only sent when your agent is in **Active** status. Pause or draft
+  agents do not trigger webhook events.
+</Note>
+
+## Step 1: Set Up a Zapier Webhook
+
+1. Sign in to [zapier.com](https://zapier.com) and click **Create Zap**.
+2. For the trigger, search for and select **Webhooks by Zapier**.
+3. Choose the **Catch Hook** event and click **Continue**.
+4. Zapier generates a unique webhook URL for this Zap — copy it.
+
+## Step 2: Connect to BotSmith
+
+<Steps>
+  <Step title="Open the Integrations tab">
+    In the BotSmith agent builder, click the **Integrations** tab.
+  </Step>
+  <Step title="Open Zapier configuration">
+    Find the **Zapier** card and click **Configure**.
+  </Step>
+  <Step title="Paste your webhook URL">
+    In the **Zapier Webhook URL** field, paste the URL you copied from Zapier.
+  </Step>
+  <Step title="Save the integration">
+    Click **Save**. BotSmith immediately begins sending events to your Zapier webhook whenever a conversation turn completes.
+  </Step>
+</Steps>
+
+## Webhook Payload
+
+Each event BotSmith sends to Zapier includes the following JSON payload:
+
+```json
+{
+  "conversation_id": "conv_abc123",
+  "chatbot_id": "bot_xyz789",
+  "user_message": "I'd like to book an appointment",
+  "bot_response": "Sure! Please share your preferred date and time.",
+  "user_id": "visitor_001",
+  "user_name": "Anonymous",
+  "timestamp": "2025-01-15T10:30:00Z"
+}
+```
+
+| Field | Description |
+|---|---|
+| `conversation_id` | Unique ID for the conversation session. |
+| `chatbot_id` | The ID of the BotSmith agent that responded. |
+| `user_message` | The message the user sent. |
+| `bot_response` | The reply your agent generated. |
+| `user_id` | A unique identifier for the visitor (or a session ID). |
+| `user_name` | The visitor's name if collected, otherwise `"Anonymous"`. |
+| `timestamp` | The time the event occurred in ISO 8601 format (UTC). |
+
+Use these fields as inputs when building your Zap's action steps.
+
+## Example Zap Workflows
+
+Here are a few ways teams use the BotSmith + Zapier integration:
+
+- **Log every chat to a spreadsheet** — New conversation turn → add a row to Google Sheets. Great for auditing or reviewing agent performance.
+- **Capture leads in your CRM** — New conversation turn → create or update a contact in HubSpot, Salesforce, or Pipedrive. Map `user_name` and `user_message` to contact fields.
+- **Alert your team in real time** — New conversation turn → send a message in Slack with the user's message and the agent's response. Keep your support team in the loop without monitoring the chat dashboard.
+
+You can add filters in Zapier to only trigger the workflow when specific keywords appear in `user_message` — for example, trigger a lead creation only when the message contains "pricing" or "book a demo."
+
+## Disabling the Integration
+
+Toggle the Zapier integration off in BotSmith at any time to stop sending webhook events. Toggle it back on to resume. Your Zapier Zap remains intact while the integration is paused — no need to reconfigure it when you re-enable.

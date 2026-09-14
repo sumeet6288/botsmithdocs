@@ -1,47 +1,91 @@
 ---
-title: "Quickstart"
-description: "Begin with a guide on the fastest path to a successful outcome"
+title: "Get Started with BotSmith in Under 5 Minutes"
+sidebarTitle: "Quick Start"
+description: "Create your first AI agent, train it on your content, and embed it on your website in five simple steps with BotSmith."
 ---
 
-Describe how someone begins using your product. What is the first thing they need to do? Are there any prerequisites?
-
-A quickstart should take someone from zero to using your product. They'll get a quick win and a sense of what they can accomplish.
-
-## Prerequisites
-
-Before you begin, you must have:
-
-- Requirement one (for example, Node.js 18+, a free account, an API key)
-- Requirement two (for example, a compatible device, a compatible browser, a compatible operating system)
-
-## Get started
+BotSmith lets you build an AI chat agent trained on your own documents, website, or plain text — and put it in front of your users in minutes. No code, no configuration files, no technical setup required. Just connect your content and go.
 
 <Steps>
-  <Step title="Install">
-    Describe how to install your product or sign up.
 
-    ```bash
-    npm install your-package
-    ```
+  <Step title="Create an account">
+    Head to [botsmith.ai](https://botsmith.ai) and click **Sign up**. BotSmith uses Google for secure, one-click authentication — select **Continue with Google**, choose your Google account, and you're in. No passwords to set or verify.
   </Step>
-  <Step title="Configure">
-    Describe any setup or configuration needed before first use.
 
-    ```bash
-    your-cli init
-    ```
-  </Step>
-  <Step title="Run it">
-    Show the first thing a user does to see it working.
+  <Step title="Create your first agent">
+    Once you land on your dashboard, click **Create New Agent**. BotSmith instantly creates a new agent and opens the agent builder, where you can:
 
-    ```bash
-    your-cli start
-    ```
+    - **Name your agent** — give it a clear, recognisable name (you can change this at any time).
+    - **Choose an AI model** — pick the model that best fits your use case from the **Settings** tab:
+
+    | Model | Best for |
+    |---|---|
+    | **GPT-4o** | Complex reasoning, nuanced answers |
+    | **Claude Haiku** | Fast, concise responses |
+    | **Gemini Flash** | High-speed, cost-efficient conversations |
+
+    Your agent is created with a sensible default configuration — a helpful customer support persona, a `Hello! How can I help you today?` welcome message, and a balanced temperature setting. You can fine-tune all of these in the **Settings** tab later.
   </Step>
+
+  <Step title="Add training sources">
+    Open the **Sources** tab and click **Add Source**. You can train your agent on any combination of the following:
+
+    - **File upload** — drag and drop or browse for a PDF, DOCX, or TXT file. Great for product manuals, FAQs, knowledge bases, and policy documents.
+    - **Website URL** — enter a URL and BotSmith will scrape the page content automatically. Ideal for pulling in your existing help centre, blog, or marketing site.
+    - **Plain text** — paste any text directly into the editor. Useful for quick Q&A snippets or content you haven't published anywhere yet.
+
+    You can add as many sources as you like. Each source shows a processing status badge — wait for it to read **processed** before moving on.
+  </Step>
+
+  <Step title="Preview and test your agent">
+    Click the **Preview** button in the top navigation bar to open the built-in chat window. Type questions that your real users might ask and check that the agent's answers are accurate and on-brand.
+
+    If a response isn't quite right, go back to the **Sources** tab to add or remove content, or adjust the system instructions in **Settings** to steer the agent's tone and focus.
+  </Step>
+
+  <Step title="Deploy your agent">
+    When you're happy with how your agent responds, open the **Widget** tab to deploy it. You have several options:
+
+    **Chat Bubble Widget** *(recommended)* — copy the script snippet and paste it before the closing `</body>` tag of your website's HTML. A floating chat bubble will appear in the bottom-right corner of every page.
+
+    ```html
+    <!-- BotSmith Widget Script -->
+    <script>
+      window.botsmithConfig = {
+        chatbotId: "YOUR_AGENT_ID",
+        domain: "https://app.botsmith.ai"
+      };
+    </script>
+    <script
+      src="https://app.botsmith.ai/fast-widget.js"
+      chatbot-id="YOUR_AGENT_ID"
+      domain="https://app.botsmith.ai"
+      defer>
+    </script>
+    ```
+
+    **Iframe embed** — embed the agent as an inline panel inside any page using a standard `<iframe>` tag.
+
+    **Public link** — share a direct chat URL with anyone — no website required. Perfect for beta testers, internal teams, or social sharing.
+
+    All agents are publicly accessible by default, so your link is ready to share the moment you copy it.
+  </Step>
+
 </Steps>
 
-<Tip>
-  Give people a way to get help. This could be a link to a support page, a chat with a customer support agent, or a forum for your product.
+## What's next?
 
-  Example: Need help? Reach out to us at [support@yourcompany.com](mailto:support@yourcompany.com).
-</Tip>
+<CardGroup cols={2}>
+  <Card title="Customize Appearance" icon="palette" href="/agents/appearance">
+    Change your agent's colours, avatar, chat bubble icon, and welcome screen to match your brand.
+  </Card>
+  <Card title="Connect a Website Widget" icon="code" href="/integrations/website-widget">
+    Learn advanced widget configuration options, including custom positioning and trigger behaviour.
+  </Card>
+  <Card title="Add to Slack" icon="slack" href="/integrations/slack">
+    Invite your agent to a Slack channel so your team can query it without leaving their workflow.
+  </Card>
+  <Card title="View Analytics" icon="chart-bar" href="/analytics/dashboard">
+    Track conversations, message volume, and user engagement across all your agents.
+  </Card>
+</CardGroup>

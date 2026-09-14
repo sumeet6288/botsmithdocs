@@ -1,0 +1,68 @@
+---
+title: "Embed the BotSmith Chat Widget on Your Website"
+sidebarTitle: "Website Widget"
+description: "Add the BotSmith chat widget to any website using a one-line JavaScript snippet or an iframe embed code from your agent's Share tab."
+---
+
+The chat widget is the primary way to deploy your BotSmith agent on a website. BotSmith provides two embed options: a JavaScript snippet (recommended) and an iframe. Both are available from your agent's **Share** tab and work on any website or web app regardless of the platform you use.
+
+## Getting the Embed Code
+
+1. Open your agent in the BotSmith builder.
+2. Click the **Share** tab at the top of the page.
+3. Choose either the **JavaScript Snippet** or the **iFrame** tab depending on how you want to embed the widget.
+4. Click **Copy** to copy the code to your clipboard.
+
+## JavaScript Snippet (Recommended)
+
+The JavaScript snippet loads the BotSmith widget asynchronously, so it never slows down your page. Paste the snippet just before the closing `</body>` tag on every page where you want the widget to appear.
+
+```html
+<script
+  src="https://app.botsmith.ai/widget.js"
+  data-chatbot-id="YOUR_CHATBOT_ID"
+  defer
+></script>
+```
+
+Replace `YOUR_CHATBOT_ID` with the ID shown in your **Share** tab. Once the script is in place, the widget appears as a floating chat button in the corner you configured in the agent's **Appearance** settings.
+
+## iFrame Embed
+
+Use the iFrame option when you want to embed a full-sized chat window inside a specific section of a page—for example, inside a support page or a dedicated chat panel.
+
+```html
+<iframe
+  src="https://app.botsmith.ai/embed/YOUR_CHATBOT_ID"
+  width="100%"
+  height="600px"
+  frameborder="0"
+></iframe>
+```
+
+Place this `<iframe>` anywhere in your page's HTML where you want the chat window to appear. Adjust `width` and `height` to fit your layout.
+
+## Public Share Link
+
+If you don't need to embed the widget on a page, you can share a direct link to a hosted chat page with your users:
+
+```
+https://app.botsmith.ai/chat/YOUR_CHATBOT_ID
+```
+
+Send this URL in an email, a support article, or a social media post. Users click the link and start chatting immediately — no installation needed on their end.
+
+## Testing Your Widget
+
+1. Open your website in a browser after adding the snippet or iFrame.
+2. The chat bubble should appear in the corner you configured.
+3. Click the bubble to open the chat window.
+4. Send a test message and confirm your agent replies correctly.
+
+If the widget doesn't appear, double-check that `YOUR_CHATBOT_ID` is replaced with your actual chatbot ID and that the script tag is placed before the closing `</body>` tag.
+
+<Note>
+  Your agent must be set to **Active** and have at least one training source
+  added before the widget can respond to messages. You can check both in your
+  agent's **Settings** and **Sources** tabs.
+</Note>

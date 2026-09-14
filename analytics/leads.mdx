@@ -1,0 +1,70 @@
+---
+title: "Capture and Manage Leads from Your Chat Widget"
+sidebarTitle: "Leads"
+description: "Enable lead capture in your BotSmith widget to collect visitor name and phone number, then view and export leads from the Leads dashboard."
+---
+
+BotSmith can capture lead information — name and phone number — directly inside your chat widget. Leads are stored in your account and can be viewed, filtered, and exported whenever you need them.
+
+## Enabling Lead Capture
+
+1. Open the **agent builder** for the agent whose widget you want to configure.
+2. Go to the **Settings** tab.
+3. Scroll to **Lead Capture Form** and toggle it **On**.
+
+The lead form activates immediately. Visitors will see it the next time they open your widget.
+
+## What Visitors See
+
+When lead capture is enabled, a short form appears inside the chat widget prompting visitors to enter their **name** and **phone number**. Neither field can be submitted empty — both are required before the visitor can proceed to the conversation.
+
+Once a visitor submits the form, they continue seamlessly into the chat. The lead is captured in the background and added to your account instantly.
+
+## Viewing Leads
+
+Navigate to **Leads** in the sidebar to see all leads captured across your agents. Each row in the leads table shows:
+
+| Column | Description |
+|---|---|
+| **Name** | The name the visitor entered in the lead form |
+| **Phone number** | The phone number the visitor entered |
+| **Agent** | Which of your agents captured the lead |
+| **Date & Time** | The exact timestamp when the form was submitted |
+
+## Lead Alerts
+
+BotSmith sends you an email notification each time a new lead is captured. To configure the address that receives these alerts:
+
+1. Open the **agent builder** → **Lead Capture** panel.
+2. Click **Email Alerts**.
+3. Enter the email address you want alerts sent to and click **Save**.
+
+Each agent can have its own alert address, so you can route notifications to different team members. You can also manage global notification preferences at [/account/notifications](/account/notifications).
+
+## Exporting Leads
+
+To download your leads as a spreadsheet:
+
+1. From the **Leads** page (or the agent builder's **Lead Capture** panel), click **Export Leads**.
+2. Select a **From Date** and **To Date** to define the export window.
+3. Click **Export CSV**.
+
+BotSmith generates a CSV file containing the name, phone number, and capture timestamp for every lead within the selected date range and downloads it to your device.
+
+## Lead API
+
+You can also retrieve leads programmatically via the REST API. See the <a href="/api-reference/leads">Leads API Reference</a> for full details.
+
+To submit a lead directly from a custom integration — for example, a hand-coded widget or a native mobile app — use the public lead capture endpoint. No authentication token is required; BotSmith validates the chatbot ID server-side:
+
+```bash
+curl -X POST https://app.botsmith.ai/api/public/lead/YOUR_CHATBOT_ID \
+  -H "Content-Type: application/json" \
+  -d '{"name": "Jane Smith", "phone": "+1-555-0100"}'
+```
+
+Replace `YOUR_CHATBOT_ID` with the agent's ID from the agent builder URL. The endpoint returns the saved lead object, including its unique ID and capture timestamp.
+
+<Tip>
+  Connect lead capture to Zapier to automatically add new leads to your CRM, email list, or any other tool in your stack. See [Zapier Integration](/integrations/zapier) to get started.
+</Tip>
