@@ -1,5 +1,5 @@
 ---
-title: "Train Your Agent on Files, Websites, and Text"
+title: "Train Your Agent on Files, Websites, and Text Content"
 sidebarTitle: "Training Sources"
 description: "Add PDF, DOCX, TXT, XLSX, and CSV files, website URLs, or plain text as training sources so your BotSmith agent answers questions accurately."
 ---
@@ -24,12 +24,26 @@ You add content to an agent as **training sources** — files, websites, or raw 
 
 ## Uploading a File
 
-1. Open your agent in the builder.
-2. Click the **Sources** tab.
-3. Click **Add Source**.
-4. Select **File** from the modal.
-5. Click the upload area and choose your file, or drag and drop it.
-6. Click **Upload**.
+<Steps>
+  <Step title="Open your agent">
+    From your dashboard, click **Manage** on the agent you want to train.
+  </Step>
+  <Step title="Go to the Sources tab">
+    Click the **Sources** tab inside the agent builder.
+  </Step>
+  <Step title="Open the Add Source modal">
+    Click **Add Source**.
+  </Step>
+  <Step title="Select the File tab">
+    Choose **File Upload** from the modal tabs.
+  </Step>
+  <Step title="Choose your file">
+    Click the upload area and select a file, or drag and drop it onto the area.
+  </Step>
+  <Step title="Upload">
+    Click **Upload File**.
+  </Step>
+</Steps>
 
 BotSmith reads your file, chunks it into searchable passages, generates embeddings, and stores them in your agent's vector index. The source card in the Sources tab shows a **Processing** badge while this happens and a **Completed** badge when it's ready.
 
@@ -38,12 +52,26 @@ BotSmith reads your file, chunks it into searchable passages, generates embeddin
 
 ## Adding a Website
 
-1. Open your agent in the builder.
-2. Click the **Sources** tab.
-3. Click **Add Source**.
-4. Select **Website** from the modal.
-5. Enter the full URL (e.g., `https://example.com/help`).
-6. Click **Add Website**.
+<Steps>
+  <Step title="Open your agent">
+    From your dashboard, click **Manage** on the agent you want to train.
+  </Step>
+  <Step title="Go to the Sources tab">
+    Click the **Sources** tab inside the agent builder.
+  </Step>
+  <Step title="Open the Add Source modal">
+    Click **Add Source**.
+  </Step>
+  <Step title="Select the Website URL tab">
+    Choose **Website URL** from the modal tabs.
+  </Step>
+  <Step title="Enter the URL">
+    Paste the full URL (e.g., `https://example.com/help`) into the field.
+  </Step>
+  <Step title="Add">
+    Click **Add Website**.
+  </Step>
+</Steps>
 
 BotSmith fetches the page, strips navigation and other non-content elements, and indexes the visible text. Processing runs in the background — the source card shows a **Processing** badge until it completes.
 
@@ -51,13 +79,26 @@ For best results, add individual pages rather than entire domains. If your help 
 
 ## Adding Plain Text
 
-1. Open your agent in the builder.
-2. Click the **Sources** tab.
-3. Click **Add Source**.
-4. Select **Text** from the modal.
-5. Enter a descriptive **Name** (e.g., "Refund Policy Q3 2025").
-6. Paste your content into the text area.
-7. Click **Add Text**.
+<Steps>
+  <Step title="Open your agent">
+    From your dashboard, click **Manage** on the agent you want to train.
+  </Step>
+  <Step title="Go to the Sources tab">
+    Click the **Sources** tab inside the agent builder.
+  </Step>
+  <Step title="Open the Add Source modal">
+    Click **Add Source**.
+  </Step>
+  <Step title="Select the Text Content tab">
+    Choose **Text Content** from the modal tabs.
+  </Step>
+  <Step title="Enter a name and paste content">
+    Enter a descriptive **Name** (e.g., "Refund Policy Q3 2025") and paste your content into the text area.
+  </Step>
+  <Step title="Save">
+    Click **Add Text Content**.
+  </Step>
+</Steps>
 
 Plain text sources are processed immediately — the source card shows **Completed** straight away.
 

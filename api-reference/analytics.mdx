@@ -1,7 +1,7 @@
 ---
 title: "Analytics API Endpoints for Conversation and Usage Data"
 sidebarTitle: "Analytics API"
-description: "Retrieve dashboard summaries, per-agent analytics, and trend data programmatically using the BotSmith Analytics REST API."
+description: "Retrieve account dashboard summaries, per-agent conversation analytics, and daily trend data programmatically using the BotSmith Analytics REST API."
 ---
 
 The Analytics API gives you programmatic access to the same data shown on your BotSmith dashboard. Pull conversation counts, message totals, lead counts, and trend data into your own reporting tools or BI dashboards. All endpoints require authentication.
@@ -10,14 +10,14 @@ The Analytics API gives you programmatic access to the same data shown on your B
 
 **`GET /api/analytics/dashboard`**
 
-Returns an account-wide summary — totals across all your agents. This is the same snapshot you see at the top of the BotSmith dashboard.
+Returns an account-wide summary — totals across all your agents. This is the same snapshot shown at the top of the BotSmith dashboard.
 
 ```bash
 curl -H "Authorization: Bearer TOKEN" \
   https://app.botsmith.ai/api/analytics/dashboard
 ```
 
-**Response:**
+**Response (`200 OK`):**
 
 ```json
 {
@@ -38,7 +38,7 @@ curl -H "Authorization: Bearer TOKEN" \
 </ResponseField>
 
 <ResponseField name="active_chatbots" type="integer">
-  Number of agents currently set to `active` status.
+  Number of agents currently set to `"active"` status.
 </ResponseField>
 
 <ResponseField name="total_chatbots" type="integer">
@@ -74,18 +74,13 @@ curl -H "Authorization: Bearer TOKEN" \
   Number of days to look back from today. Defaults to `30`. Accepted range: `1`–`365`.
 </ParamField>
 
-**Response:**
+**Response (`200 OK`):**
 
 ```json
 {
-  "chatbot_id": "bot_abc123",
   "total_conversations": 87,
   "total_messages": 624,
-  "date_range": [
-    "2024-05-02",
-    "2024-05-03",
-    "..."
-  ],
+  "date_range": ["2024-05-02", "2024-05-03", "2024-05-04"],
   "conversations_by_date": {
     "2024-05-02": 3,
     "2024-05-03": 5,
@@ -98,10 +93,6 @@ curl -H "Authorization: Bearer TOKEN" \
   }
 }
 ```
-
-<ResponseField name="chatbot_id" type="string">
-  The agent ID this data belongs to.
-</ResponseField>
 
 <ResponseField name="total_conversations" type="integer">
   Total conversations in the requested date range.
@@ -129,7 +120,7 @@ curl -H "Authorization: Bearer TOKEN" \
 
 **`GET /api/analytics/trends`**
 
-Returns aggregated daily conversation and message counts across **all** your agents. Also includes the average AI response time for the period. Use this endpoint to power time-series charts in your own dashboards.
+Returns aggregated daily conversation and message counts across **all** your agents for the requested period. Also includes the average AI response time. Use this endpoint to power time-series charts in your own dashboards.
 
 ```bash
 curl -H "Authorization: Bearer TOKEN" \
@@ -142,7 +133,7 @@ curl -H "Authorization: Bearer TOKEN" \
   Number of days to look back from today. Defaults to `30`. Accepted range: `1`–`365`.
 </ParamField>
 
-**Response:**
+**Response (`200 OK`):**
 
 ```json
 {

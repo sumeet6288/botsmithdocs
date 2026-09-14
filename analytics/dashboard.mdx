@@ -1,7 +1,7 @@
 ---
-title: "Monitor Agent Performance with the Analytics Dashboard"
+title: "Monitor Agent Performance with Analytics Dashboard"
 sidebarTitle: "Dashboard"
-description: "Track conversations, messages, active agents, and lead counts in real time on the BotSmith analytics dashboard."
+description: "Track conversations, messages, active agents, and lead counts across all your BotSmith agents with the real-time analytics dashboard."
 ---
 
 The BotSmith analytics dashboard gives you a real-time snapshot of how your agents are performing. Use it to understand usage trends, spot top-performing agents, and identify opportunities to improve responses.
@@ -12,16 +12,17 @@ The BotSmith analytics dashboard gives you a real-time snapshot of how your agen
 
 ## Dashboard Overview
 
-Navigate to **Analytics** in the sidebar to reach the main analytics page. At the top you'll find four key metric cards, each updated in real time:
+Navigate to **Analytics** in the sidebar to reach the main analytics page. At the top you'll find five key metric cards, each updated in real time:
 
 | Card | What it shows |
 |---|---|
 | **Total Conversations** | The cumulative number of unique chat sessions across all your agents |
-| **Total Messages** | The total count of individual user and bot message pairs |
-| **Active Agents** | The number of agents currently set to **Active** status |
+| **Total Messages** | The total count of individual user and bot messages |
+| **Active Agents** | The number of agents currently set to **Active** status, out of your total |
+| **Total Chatbots** | The total number of agents in your account |
 | **Total Leads** | The total number of leads captured across all your agents |
 
-Use the **7 Days / 30 Days / 90 Days** selector in the top-right corner of the page to adjust the time window for all trend data shown below the cards.
+Use the **7 Days / 30 Days / 90 Days** selector in the top-right corner of the page to adjust the time window for all trend data shown below the metric cards.
 
 ## Per-Agent Analytics
 
@@ -42,21 +43,24 @@ The **Trends** section aggregates data across all your agents so you can see the
 
 - **Message volume** — Total messages sent and received each day.
 - **Conversation count** — New sessions started each day.
+- **Average response time** — The mean time (in seconds or milliseconds) between a visitor's message and your agent's reply, calculated from actual message timestamps.
 
-Use the date range selector to view the last **7**, **14**, or **30 days**. The charts update automatically when you change the window.
+Use the date range selector to view the last **7**, **30**, or **90 days**. The charts update automatically when you change the window.
 
 ## Advanced Analytics
 
 <Note>
-  Advanced analytics charts are available on the Starter plan and higher.
+  Advanced analytics are available on the Starter plan and higher. Upgrade your plan to unlock these charts inside each agent's **Analytics** tab.
 </Note>
 
-Pro plan and above unlocks a deeper set of analytics for each agent, accessible from the agent's **Analytics** tab:
+The advanced analytics panel for each individual agent provides a deeper set of metrics:
 
-- **Message topic breakdown** — See how conversations cluster by subject area.
-- **Response quality scores** — Track satisfaction ratings submitted by visitors after conversations.
-- **Peak usage hours heatmap** — Discover which hours of the day your agent is busiest, so you can optimize staffing or response time expectations.
-- **User retention metrics** — Understand how many visitors return for follow-up conversations.
+- **Message volume trends** — Daily breakdown of conversations and messages, with per-integration channel detail (Dashboard, Widget, Telegram, Slack, Discord, WhatsApp, Instagram, Messenger, MS Teams).
+- **Top asked questions** — A ranked list of the most frequently submitted user questions, normalized and counted across all conversations.
+- **Satisfaction distribution** — A pie chart of 1–5 star ratings submitted by visitors after conversations, including average rating and total rating count.
+- **Performance metrics** — Fastest, average, and slowest agent response times in seconds, measured from actual user-to-assistant message pairs.
+- **Response time trend** — Average response time plotted day by day over your selected period.
+- **Hourly activity distribution** — A bar chart showing message volume by hour of the day (00:00–23:00), so you can identify your agent's busiest times.
 
 ## Interpreting Metrics
 
@@ -64,4 +68,34 @@ Here is what each top-level number means in practice:
 
 - **Total Conversations** — Every time a visitor opens a new chat session with one of your agents, that counts as one conversation. Returning visitors who start a new session each time also each count separately.
 - **Total Messages** — Every individual exchange counts as one message, whether it is a visitor's question or your agent's reply. A conversation with five back-and-forth turns contributes ten messages to the total.
-- **Active Agents** — Only agents explicitly set to **Active** status are counted here. Agents in **Draft** or **Inactive** status are excluded, even if they have historical conversation data.
+- **Active Agents / Total Chatbots** — The dashboard card shows both numbers together (for example, `3 / 5`). Only agents explicitly set to **Active** status are counted in the active figure. Agents in **Draft** or **Inactive** status are excluded from the active count, even if they have historical conversation data.
+
+## API Access
+
+You can fetch dashboard analytics programmatically. See the [Analytics API Reference](/api-reference/analytics) for full schema details.
+
+<CodeGroup>
+```bash Fetch dashboard metrics
+curl -H "Authorization: Bearer YOUR_TOKEN" \
+  "https://app.botsmith.ai/api/analytics/dashboard"
+```
+
+```json Example response
+{
+  "total_conversations": 1240,
+  "total_messages": 8930,
+  "active_chatbots": 3,
+  "total_chatbots": 5,
+  "total_leads": 47
+}
+```
+</CodeGroup>
+
+Replace `YOUR_TOKEN` with your API token from **Account → API Keys**.
+
+To fetch trend data across all your agents, use the trends endpoint with an optional `days` query parameter (1–365, default 30):
+
+```bash
+curl -H "Authorization: Bearer YOUR_TOKEN" \
+  "https://app.botsmith.ai/api/analytics/trends?days=30"
+```

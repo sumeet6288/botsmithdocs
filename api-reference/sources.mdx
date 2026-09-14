@@ -1,10 +1,10 @@
 ---
-title: "REST API Endpoints for Agent Training Sources"
+title: "BotSmith Sources API: Add Files, Websites, and Text"
 sidebarTitle: "Sources API"
 description: "Add files, websites, and text as training sources to your BotSmith agents using the REST API. Manage and delete sources programmatically."
 ---
 
-The Sources API lets you add, list, and delete the training data that powers your agents. Sources include uploaded files, scraped websites, and plain text snippets. After you add a source, BotSmith processes it asynchronously — chunking, embedding, and storing it in the agent's vector knowledge base.
+The Sources API lets you add, list, and delete the training data that powers your agents. Sources include uploaded files, scraped websites, and plain text snippets. After you add a source, BotSmith processes it asynchronously — chunking, embedding, and storing it in the agent's knowledge base. All endpoints require authentication.
 
 ## List Sources for an Agent
 
@@ -23,7 +23,7 @@ curl -H "Authorization: Bearer TOKEN" \
   The unique ID of the agent whose sources you want to list.
 </ParamField>
 
-**Response:**
+**Response (`200 OK`):**
 
 ```json
 [
@@ -59,19 +59,31 @@ curl -H "Authorization: Bearer TOKEN" \
 </ResponseField>
 
 <ResponseField name="type" type="string">
-  Source type: `file`, `website`, or `text`.
+  Source type: `"file"`, `"website"`, or `"text"`.
 </ResponseField>
 
 <ResponseField name="name" type="string">
   Display name of the source — the original filename, URL, or text title.
 </ResponseField>
 
+<ResponseField name="url" type="string | null">
+  The URL for website sources; `null` for file and text sources.
+</ResponseField>
+
+<ResponseField name="file_type" type="string | null">
+  File extension for file sources (e.g., `"pdf"`, `"docx"`); `null` for website and text sources.
+</ResponseField>
+
+<ResponseField name="file_size" type="integer | null">
+  File size in bytes for file sources; `null` for website and text sources.
+</ResponseField>
+
 <ResponseField name="status" type="string">
-  Processing status: `processing`, `completed`, or `failed`.
+  Processing status: `"processing"`, `"completed"`, or `"failed"`.
 </ResponseField>
 
 <ResponseField name="error_message" type="string | null">
-  If `status` is `failed`, this field contains a description of what went wrong.
+  If `status` is `"failed"`, this field contains a description of what went wrong.
 </ResponseField>
 
 <ResponseField name="created_at" type="string">
@@ -84,9 +96,8 @@ curl -H "Authorization: Bearer TOKEN" \
 
 **`POST /api/sources/chatbot/{chatbot_id}/file`**
 
-Uploads a file as a training source. Use `multipart/form-data` encoding. The file is processed asynchronously — the response returns immediately with `status: "processing"`. Poll the [list sources](#list-sources-for-an-agent) endpoint to check when `status` changes to `"completed"`.
+Uploads a file as a training source using `multipart/form-data`. The file is processed asynchronously — the response returns immediately with `status: "processing"`. Poll the [list sources](#list-sources-for-an-agent) endpoint to check when `status` changes to `"completed"`.
 
-**Supported file types:** PDF, DOCX, TXT, XLSX, CSV  
 **Maximum file size:** 100 MB
 
 ```bash
@@ -104,7 +115,7 @@ curl -X POST https://app.botsmith.ai/api/sources/chatbot/CHATBOT_ID/file \
 **Form fields:**
 
 <ParamField body="file" type="file" required>
-  The file to upload. Accepted formats: `.pdf`, `.docx`, `.txt`, `.xlsx`, `.csv`. Maximum size: 100 MB.
+  The file to upload. Supported formats: `.pdf`, `.docx`, `.txt`, `.xlsx`, `.csv`. Maximum size: 100 MB.
 </ParamField>
 
 **Response (`201 Created`):**
@@ -125,7 +136,7 @@ curl -X POST https://app.botsmith.ai/api/sources/chatbot/CHATBOT_ID/file \
 ```
 
 <Note>
-  File processing runs in the background. Check the source's `status` field — it moves from `processing` to `completed` (or `failed`) once BotSmith finishes indexing the content.
+  File processing runs in the background. Check the source's `status` field — it moves from `"processing"` to `"completed"` (or `"failed"`) once BotSmith finishes indexing the content.
 </Note>
 
 ---
@@ -134,7 +145,7 @@ curl -X POST https://app.botsmith.ai/api/sources/chatbot/CHATBOT_ID/file \
 
 **`POST /api/sources/chatbot/{chatbot_id}/website`**
 
-Scrapes a webpage and adds its content as a training source. Submit the URL as a form field. Like file uploads, scraping runs asynchronously.
+Scrapes a webpage and adds its content as a training source. Send the URL as a `multipart/form-data` field. Like file uploads, scraping runs asynchronously.
 
 ```bash
 curl -X POST https://app.botsmith.ai/api/sources/chatbot/CHATBOT_ID/website \
@@ -177,7 +188,7 @@ curl -X POST https://app.botsmith.ai/api/sources/chatbot/CHATBOT_ID/website \
 
 **`POST /api/sources/chatbot/{chatbot_id}/text`**
 
-Adds plain text directly as a training source. Unlike file and website sources, text sources are marked `"completed"` immediately because no external processing is needed.
+Adds plain text directly as a training source using `multipart/form-data`. Unlike file and website sources, text sources are marked `"completed"` immediately because no external processing is needed.
 
 ```bash
 curl -X POST https://app.botsmith.ai/api/sources/chatbot/CHATBOT_ID/text \

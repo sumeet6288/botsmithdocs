@@ -1,84 +1,10 @@
 ---
-title: "Chat API Endpoints for Sending Messages and Retrieving Conversations"
+title: "BotSmith Chat API: Send Messages and Get Transcripts"
 sidebarTitle: "Chat API"
 description: "Send chat messages to BotSmith agents, retrieve conversation history, and access message transcripts via the public and authenticated REST API."
 ---
 
 The Chat API lets you interact with BotSmith agents programmatically — send user messages, retrieve conversation lists, and fetch message transcripts. Public endpoints require no authentication, making them suitable for widget integrations and third-party site embeds.
-
-## Public: Send a Message
-
-**`POST /api/public/chat/{chatbot_id}`**
-
-Sends a message to a publicly accessible agent. No authentication required — this endpoint is designed for end-users visiting your website.
-
-To continue an existing conversation, include the `conversation_id` returned from a previous response. To start a new conversation, omit `conversation_id`.
-
-<Note>
-  The agent must have `public_access` enabled and `status` set to `active`. If the agent is inactive, this endpoint returns a `400` error.
-</Note>
-
-```bash
-curl -X POST https://app.botsmith.ai/api/public/chat/CHATBOT_ID \
-  -H "Content-Type: application/json" \
-  -d '{
-    "message": "What are your business hours?",
-    "session_id": "sess_xyz789",
-    "conversation_id": "conv_abc123"
-  }'
-```
-
-**Path parameters:**
-
-<ParamField path="chatbot_id" type="string" required>
-  The unique ID of the agent to chat with.
-</ParamField>
-
-**Request body:**
-
-<ParamField body="message" type="string" required>
-  The user's message text.
-</ParamField>
-
-<ParamField body="session_id" type="string" required>
-  A client-generated session identifier to track the user's session. Use a consistent ID for the same user across multiple messages so the agent retains conversation context.
-</ParamField>
-
-<ParamField body="conversation_id" type="string">
-  The ID of an existing conversation to continue. Omit this field to start a new conversation.
-</ParamField>
-
-<ParamField body="user_name" type="string">
-  Optional display name for the user. Useful for personalising the conversation.
-</ParamField>
-
-<ParamField body="user_email" type="string">
-  Optional email address for the user. Stored against the conversation for your records.
-</ParamField>
-
-**Response:**
-
-```json
-{
-  "message": "We are open Monday through Friday, 9am to 6pm Eastern Time.",
-  "conversation_id": "conv_abc123",
-  "session_id": "sess_xyz789"
-}
-```
-
-<ResponseField name="message" type="string">
-  The agent's reply to the user's message.
-</ResponseField>
-
-<ResponseField name="conversation_id" type="string">
-  The conversation ID. Pass this back as `conversation_id` in your next request to continue the same conversation thread.
-</ResponseField>
-
-<ResponseField name="session_id" type="string">
-  The session ID echoed back from the request.
-</ResponseField>
-
----
 
 ## Public: Get Agent Info
 
@@ -96,11 +22,11 @@ curl https://app.botsmith.ai/api/public/chatbot/CHATBOT_ID
   The unique ID of the agent.
 </ParamField>
 
-**Response:**
+**Response (`200 OK`):**
 
 ```json
 {
-  "id": "bot_abc123",
+  "id": "abc123",
   "name": "Support Bot",
   "welcome_message": "Hi! How can I help you today?",
   "primary_color": "#7c3aed",
@@ -115,9 +41,18 @@ curl https://app.botsmith.ai/api/public/chatbot/CHATBOT_ID
   "widget_position": "bottom-right",
   "widget_size": "medium",
   "auto_expand": false,
-  "lead_capture_enabled": true
+  "lead_capture_enabled": true,
+  "powered_by_text": null
 }
 ```
+
+<ResponseField name="id" type="string">
+  The agent's unique identifier.
+</ResponseField>
+
+<ResponseField name="name" type="string">
+  The agent's display name.
+</ResponseField>
 
 <ResponseField name="welcome_message" type="string">
   The first message shown to users when the chat widget opens.
@@ -128,11 +63,86 @@ curl https://app.botsmith.ai/api/public/chatbot/CHATBOT_ID
 </ResponseField>
 
 <ResponseField name="widget_position" type="string">
-  Where the widget appears on the page: `bottom-right`, `bottom-left`, `top-right`, or `top-left`.
+  Where the widget appears on the page: `"bottom-right"`, `"bottom-left"`, `"top-right"`, or `"top-left"`.
 </ResponseField>
 
 <ResponseField name="lead_capture_enabled" type="boolean">
-  Whether the widget shows a lead capture form before starting a chat.
+  Whether the widget shows a lead capture form before the first message.
+</ResponseField>
+
+<ResponseField name="powered_by_text" type="string | null">
+  Custom branding text shown at the bottom of the widget (available on paid plans), or `null` to show the default branding.
+</ResponseField>
+
+---
+
+## Public: Send a Message
+
+**`POST /api/public/chat/{chatbot_id}`**
+
+Sends a message to a publicly accessible agent. No authentication required — this endpoint is designed for end-users visiting your website.
+
+To maintain conversation context across multiple messages, pass the same `session_id` in every request for a given user session. BotSmith uses the `session_id` to group messages into a single conversation thread.
+
+<Note>
+  The agent must have `public_access` enabled and `status` set to `"active"`. If the agent is inactive, this endpoint returns a `400` error.
+</Note>
+
+```bash
+curl -X POST https://app.botsmith.ai/api/public/chat/CHATBOT_ID \
+  -H "Content-Type: application/json" \
+  -d '{
+    "message": "What are your business hours?",
+    "session_id": "sess_xyz789",
+    "user_name": "Jane Smith",
+    "user_email": "jane@example.com"
+  }'
+```
+
+**Path parameters:**
+
+<ParamField path="chatbot_id" type="string" required>
+  The unique ID of the agent to chat with.
+</ParamField>
+
+**Request body:**
+
+<ParamField body="message" type="string" required>
+  The user's message text.
+</ParamField>
+
+<ParamField body="session_id" type="string" required>
+  A client-generated session identifier. Use the same value across all messages from the same user session so the agent retains conversation context. Generate a UUID on first load and store it for the duration of the session.
+</ParamField>
+
+<ParamField body="user_name" type="string">
+  Optional display name for the user. Stored against the conversation for reference.
+</ParamField>
+
+<ParamField body="user_email" type="string">
+  Optional email address for the user. Stored against the conversation for reference.
+</ParamField>
+
+**Response (`200 OK`):**
+
+```json
+{
+  "message": "We are open Monday through Friday, 9am to 6pm Eastern Time.",
+  "conversation_id": "conv_abc123",
+  "session_id": "sess_xyz789"
+}
+```
+
+<ResponseField name="message" type="string">
+  The agent's reply to the user's message.
+</ResponseField>
+
+<ResponseField name="conversation_id" type="string">
+  The unique ID of the conversation this message belongs to.
+</ResponseField>
+
+<ResponseField name="session_id" type="string">
+  The session ID echoed back from the request.
 </ResponseField>
 
 ---
@@ -141,7 +151,7 @@ curl https://app.botsmith.ai/api/public/chatbot/CHATBOT_ID
 
 **`POST /api/chat`**
 
-Sends a message to an agent from a server-side or authenticated context. Requires a valid Bearer token.
+Sends a message to an agent from a server-side or authenticated context. Requires a valid Bearer token. Use the same `session_id` across requests to maintain conversation context.
 
 ```bash
 curl -X POST https://app.botsmith.ai/api/chat \
@@ -149,7 +159,7 @@ curl -X POST https://app.botsmith.ai/api/chat \
   -H "Content-Type: application/json" \
   -d '{
     "message": "Summarise our return policy.",
-    "chatbot_id": "bot_abc123",
+    "chatbot_id": "abc123",
     "session_id": "sess_dashboard_001"
   }'
 ```
@@ -164,15 +174,19 @@ curl -X POST https://app.botsmith.ai/api/chat \
   The unique ID of the agent to send the message to.
 </ParamField>
 
-<ParamField body="session_id" type="string" required>
+<ParamField body="session_id" type="string">
   A session identifier. Use a consistent value across messages to maintain conversation context.
 </ParamField>
 
-<ParamField body="conversation_id" type="string">
-  An existing conversation ID to continue. Omit to start a new conversation.
+<ParamField body="user_name" type="string">
+  Optional display name for the user.
 </ParamField>
 
-**Response:**
+<ParamField body="user_email" type="string">
+  Optional email address for the user.
+</ParamField>
+
+**Response (`200 OK`):**
 
 ```json
 {
@@ -201,19 +215,20 @@ curl -H "Authorization: Bearer TOKEN" \
   The unique ID of the agent whose conversations you want to list.
 </ParamField>
 
-**Response:**
+**Response (`200 OK`):**
 
 ```json
 [
   {
     "id": "conv_abc123",
-    "chatbot_id": "bot_abc123",
+    "chatbot_id": "abc123",
     "session_id": "sess_xyz789",
     "user_name": "Jane Smith",
     "user_email": "jane@example.com",
     "status": "active",
     "rating": null,
     "message_count": 6,
+    "messages_count": 6,
     "created_at": "2024-06-01T09:00:00Z",
     "updated_at": "2024-06-01T09:05:00Z"
   }
@@ -224,12 +239,20 @@ curl -H "Authorization: Bearer TOKEN" \
   Unique identifier for the conversation.
 </ResponseField>
 
-<ResponseField name="session_id" type="string">
+<ResponseField name="session_id" type="string | null">
   The session ID associated with this conversation.
 </ResponseField>
 
+<ResponseField name="user_name" type="string | null">
+  The name of the user who started the conversation, if provided.
+</ResponseField>
+
+<ResponseField name="user_email" type="string | null">
+  The email of the user, if provided.
+</ResponseField>
+
 <ResponseField name="status" type="string">
-  Conversation status: `active`, `resolved`, or `escalated`.
+  Conversation status: `"active"`, `"resolved"`, or `"escalated"`.
 </ResponseField>
 
 <ResponseField name="rating" type="integer | null">
@@ -259,7 +282,7 @@ curl -H "Authorization: Bearer TOKEN" \
   The unique ID of the conversation to fetch messages from.
 </ParamField>
 
-**Response:**
+**Response (`200 OK`):**
 
 ```json
 [
@@ -283,7 +306,7 @@ curl -H "Authorization: Bearer TOKEN" \
 </ResponseField>
 
 <ResponseField name="role" type="string">
-  Who sent the message: `user` or `assistant`.
+  Who sent the message: `"user"` or `"assistant"`.
 </ResponseField>
 
 <ResponseField name="content" type="string">

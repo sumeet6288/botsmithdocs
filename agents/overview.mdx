@@ -1,7 +1,7 @@
 ---
 title: "AI Agents in BotSmith: Create and Manage Your Bots"
 sidebarTitle: "Overview"
-description: "Learn what BotSmith agents are, how to create and manage them from your dashboard, and which AI models you can choose from."
+description: "Learn what BotSmith agents are, how to create and manage them from your dashboard, choose AI models, and control agent status in real time."
 ---
 
 A BotSmith agent is an AI chatbot trained on your own content. From your dashboard you create agents, configure their behavior and appearance, enable or disable them at any time, and delete them when you no longer need them. Each agent you build can be deployed across multiple channels — your website, WhatsApp, Slack, and more — while drawing answers exclusively from the knowledge base you define.
@@ -31,7 +31,8 @@ When the builder opens, head to the **Settings** tab to fill in the core fields:
 |---|---|---|
 | `name` | String | The display name shown in the widget header and your dashboard |
 | `model` | Dropdown | The AI model that powers this agent (see [Choosing an AI Model](#choosing-an-ai-model)) |
-| `system_message` | Text area | The persona and instructions given to the model at the start of every conversation |
+| `instructions` | Text area | The persona and instructions given to the model at the start of every conversation |
+| `welcome_message` | String | The first message visitors see when the chat widget opens |
 
 **Example system message:**
 

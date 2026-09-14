@@ -3,9 +3,8 @@
   "name": "BotSmith",
   "theme": "almond",
   "colors": {
-    "primary": "#7c3aed",
-    "light": "#a78bfa",
-    "dark": "#5b21b6"
+    "primary": "#ffffff",
+    "light": "#040404"
   },
   "favicon": "https://media.brand.dev/d0db0452-5993-42b3-a301-7c98ed60e0a4.png",
   "navigation": {

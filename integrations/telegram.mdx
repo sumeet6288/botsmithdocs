@@ -1,34 +1,33 @@
 ---
-title: "Deploy Your BotSmith Agent as a Telegram Bot"
+title: "Deploy Your BotSmith Agent as a Telegram Bot Account"
 sidebarTitle: "Telegram"
-description: "Connect BotSmith to Telegram by creating a bot with BotFather and entering the bot token, so users can chat with your agent on Telegram."
+description: "Connect BotSmith to Telegram by creating a bot with BotFather, entering your bot token, and setting up a webhook so users can chat with your agent."
 ---
 
-BotSmith can power a Telegram bot. You create a bot via Telegram's BotFather — the official bot management tool — then paste the bot token into BotSmith. From that point on, your BotSmith agent handles every message sent to your Telegram bot automatically.
+BotSmith can power a Telegram bot. You create a bot through Telegram's official BotFather tool, paste the bot token into BotSmith, and then trigger webhook setup from the integration panel. From that point on, your BotSmith agent handles every message sent to your Telegram bot automatically.
 
 ## Step 1: Create a Telegram Bot
 
-1. Open Telegram and search for **`@BotFather`** (the verified account with a blue checkmark).
+1. Open Telegram and search for **`@BotFather`** (look for the verified account with a blue checkmark).
 2. Start a chat and send the command `/newbot`.
 3. BotFather asks for a **display name** — enter any friendly name (for example, `Acme Support Bot`).
 4. BotFather then asks for a **username** — it must be unique and end in `bot` (for example, `acme_support_bot`).
-5. BotFather replies with your new bot's **API token** (a string that looks like `123456789:ABCdefGhIJKlmNoPQRstuVWXyz`). Copy it immediately.
+5. BotFather replies with your bot's **API token**, a string that looks like `123456789:ABCdefGhIJKlmNoPQRstuVWXyz`. Copy it.
 
 <Tip>
-  Set a description and profile picture for your Telegram bot via BotFather to
-  make it look professional. Use `/setdescription` to add a short bio that users
-  see when they open the bot for the first time, and `/setuserpic` to upload a
-  profile photo.
+  Use `/setdescription` in BotFather to add a short bio that users see when they
+  first open your bot, and `/setuserpic` to upload a profile photo. These small
+  touches make your bot look professional.
 </Tip>
 
 ## Step 2: Connect to BotSmith
 
 <Steps>
   <Step title="Open the Integrations tab">
-    In the BotSmith agent builder, click the **Integrations** tab.
+    In the BotSmith chatbot editor, click the **Integrations** tab.
   </Step>
   <Step title="Open Telegram configuration">
-    Find the **Telegram** card and click **Configure**.
+    Find the **Telegram** card and click **Setup**.
   </Step>
   <Step title="Enter your bot details">
     Fill in the following fields:
@@ -37,21 +36,32 @@ BotSmith can power a Telegram bot. You create a bot via Telegram's BotFather —
     - **Bot Username** *(optional)* — Enter your bot's username without the `@` symbol (for example, `acme_support_bot`).
   </Step>
   <Step title="Save the integration">
-    Click **Save**. BotSmith registers a webhook with Telegram automatically — no additional setup needed.
+    Click **Save Integration**.
+  </Step>
+  <Step title="Enable the integration">
+    Toggle **Enable Integration** on.
+  </Step>
+  <Step title="Set up the webhook">
+    Click the **⚡ webhook setup button** (the lightning bolt icon next to your saved integration). BotSmith registers a webhook with Telegram so it can receive messages in real time. You will see a confirmation toast when the webhook is set up successfully.
   </Step>
 </Steps>
 
-## Step 3: Testing
+## Step 3: Test the Integration
 
 1. Open Telegram and search for your bot's username (for example, `@acme_support_bot`).
 2. Open the chat and tap **Start** or send the `/start` command.
 3. Send a message to the bot.
 4. Your BotSmith agent should reply within a few seconds.
 
-If the bot doesn't respond, confirm that your agent is set to **Active** in BotSmith and that you pasted the correct token (check for extra spaces or line breaks).
+If the bot does not respond, check that:
+
+- Your chatbot is set to **Active** in BotSmith settings.
+- The integration is toggled **on** in the integrations panel.
+- The webhook was set up successfully (look for the success notification after clicking the lightning bolt button).
+- You pasted the correct bot token (check for extra spaces or line breaks).
 
 ## Managing the Bot
 
-- **Disable** — Toggle the Telegram integration off in BotSmith at any time. The bot remains on Telegram but stops responding to messages.
-- **Re-enable** — Toggle it back on to resume responses instantly.
-- **Update the token** — If you ever reset your bot token in BotFather, come back to this integration panel and paste the new token, then save again.
+- **Disable** — Toggle the Telegram integration off in BotSmith at any time. The bot remains visible on Telegram but stops responding to messages.
+- **Re-enable** — Toggle it back on to resume responses.
+- **Update the token** — If you reset your bot token in BotFather, paste the new token in this integration panel, save, and click the webhook setup button again.

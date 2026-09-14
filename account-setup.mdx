@@ -1,35 +1,47 @@
 ---
-title: "Account Setup and Authentication for BotSmith"
+title: "BotSmith Account Setup, Sign-In, and Profile Settings"
 sidebarTitle: "Account Setup"
-description: "Learn how to create your BotSmith account, verify your email, sign in with Google, and manage your profile and security settings."
+description: "Learn how to create your BotSmith account with Google OAuth, sign in securely, update your profile name and email, and manage account settings."
 ---
 
 This guide covers everything you need to get your BotSmith account up and running — from registering for the first time to keeping your profile information current.
 
 ## Creating Your Account
 
-1. Go to [botsmith.ai/signup](https://botsmith.ai/signup).
-2. Click **Continue with Google** and select the Google account you want to associate with BotSmith.
-3. Grant the requested permissions. BotSmith uses your Google profile to populate your name and email address automatically.
-4. You'll land on your dashboard, ready to create your first agent.
+BotSmith uses Google OAuth as its sole sign-up method, so you need a Google account to get started.
+
+<Steps>
+  <Step title="Go to the sign-up page">
+    Visit [botsmith.ai/signup](https://botsmith.ai/signup).
+  </Step>
+  <Step title="Sign in with Google">
+    Click **Continue with Google** and select the Google account you want to associate with BotSmith.
+  </Step>
+  <Step title="Grant permissions">
+    Grant the requested permissions. BotSmith uses your Google profile to populate your name and email address automatically.
+  </Step>
+  <Step title="Start building">
+    You'll land on your dashboard, ready to create your first agent.
+  </Step>
+</Steps>
 
 <Note>
-  BotSmith verifies your identity through Google at sign-up. You must complete the Google authentication flow before you can create or manage agents.
+  BotSmith authenticates through Google at sign-up. You must complete the Google OAuth flow before you can create or manage agents.
 </Note>
 
-## Sign In with Google
+## Signing In
 
-BotSmith uses Google OAuth as its sole authentication method, so there are no separate passwords to manage.
+Because BotSmith uses Google OAuth, there are no separate passwords to manage.
 
 1. Go to [botsmith.ai/signin](https://botsmith.ai/signin).
 2. Click **Continue with Google**.
 3. Select your Google account. If your browser already has an active Google session, you'll be signed in immediately.
 
 <Tip>
-  Signing in with Google means you never need to remember a separate BotSmith password. Your Google account's existing security settings — including two-factor authentication — automatically protect your BotSmith account.
+  Signing in with Google means your Google account's existing security settings — including two-factor authentication — automatically protect your BotSmith account.
 </Tip>
 
-## Resetting Your Password
+## Recovering Access
 
 Because BotSmith authenticates exclusively through Google, there is no separate BotSmith password to reset. If you can't sign in, the issue is with your Google account credentials.
 
@@ -45,19 +57,27 @@ You can update your display name and email address from Account Settings at any 
 
 1. Click your profile avatar in the top-right corner of any page.
 2. Select **Account Settings**.
-3. Under **Profile Information**, update your **Name** in the text field.
-4. Click **Save changes**.
+3. Under **Profile Information**, update your **Name** in the text field and click **Save changes**.
 
 To update the email address associated with your account:
 
 1. In **Account Settings**, scroll to the **Email** section.
 2. Enter your new email address and click **Save**.
 
-Your profile avatar is generated automatically from the initial letter of your name — no upload required.
+<Note>
+  Your profile avatar is generated automatically from the initial letter of your name — no image upload is required.
+</Note>
 
-## Changing Your Password
+## Deleting Your Account
 
-BotSmith does not use password-based authentication. All sign-ins go through Google OAuth, so there is no BotSmith password to change. To update the security credentials tied to your account, manage your password directly in [Google Account settings](https://myaccount.google.com/security).
+You can permanently delete your BotSmith account from Account Settings. This action removes all your agents, training sources, conversation history, and profile data and cannot be undone.
+
+1. In **Account Settings**, scroll to the **Danger Zone** section.
+2. Click **Delete Account** and confirm when prompted.
+
+<Warning>
+  Deleting your account is permanent. All agents, uploaded sources, and conversation history will be removed immediately and cannot be recovered.
+</Warning>
 
 ## API Access Tokens
 

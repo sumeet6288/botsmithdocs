@@ -1,15 +1,15 @@
 ---
 title: "Leads API Endpoints for Managing Captured Contacts"
 sidebarTitle: "Leads API"
-description: "Retrieve, create, and manage leads captured by your BotSmith chat widget using the Leads REST API."
+description: "Retrieve, create, update, and delete leads captured by your BotSmith chat widget or added manually using the Leads REST API endpoints."
 ---
 
 The Leads API lets you retrieve and manage the contacts captured by your BotSmith widget's lead form. Use it to sync leads with your CRM, export them to other systems, or create leads manually from your own application.
 
 BotSmith has two types of leads:
 
-- **Widget leads** — contacts captured through an agent's embedded chat widget lead form (name + phone). Stored against a specific agent.
-- **Account leads** — contacts you manage directly in your BotSmith account (name + contact info + notes + status). Used for your own CRM-style tracking.
+- **Widget leads** — contacts captured through an agent's embedded chat widget lead form (`name` + `phone`). Stored against a specific agent. No authentication required to submit.
+- **Account leads** — contacts you manage directly in your BotSmith account (`name` + `contact` + `notes` + `status`). Used for your own CRM-style tracking. Requires authentication.
 
 ---
 
@@ -19,7 +19,7 @@ BotSmith has two types of leads:
 
 Submits a lead captured through an agent's widget lead form. No authentication required — this endpoint is called by the embedded widget on your visitors' behalf.
 
-BotSmith deduplicates rapid or duplicate submissions: if the same name and phone number are submitted for the same agent within 15 seconds, the existing lead record is returned instead of creating a duplicate.
+BotSmith deduplicates rapid submissions: if the same name and phone number are submitted for the same agent within 15 seconds, the existing lead record is returned instead of creating a duplicate.
 
 ```bash
 curl -X POST https://app.botsmith.ai/api/public/lead/CHATBOT_ID \
@@ -46,7 +46,7 @@ curl -X POST https://app.botsmith.ai/api/public/lead/CHATBOT_ID \
   The contact's phone number in any format (e.g., `"+1-555-0100"`, `"07911 123456"`).
 </ParamField>
 
-**Response (`201 Created`):**
+**Response (`200 OK`):**
 
 ```json
 {
@@ -97,7 +97,7 @@ curl -H "Authorization: Bearer TOKEN" \
   The unique ID of the agent whose widget leads you want to list.
 </ParamField>
 
-**Response:**
+**Response (`200 OK`):**
 
 ```json
 [
@@ -131,7 +131,7 @@ curl -H "Authorization: Bearer TOKEN" \
   https://app.botsmith.ai/api/leads
 ```
 
-**Response:**
+**Response (`200 OK`):**
 
 ```json
 [
@@ -152,6 +152,10 @@ curl -H "Authorization: Bearer TOKEN" \
   Unique identifier for the lead.
 </ResponseField>
 
+<ResponseField name="user_id" type="string">
+  The ID of the account that owns this lead.
+</ResponseField>
+
 <ResponseField name="name" type="string">
   The contact's name.
 </ResponseField>
@@ -161,11 +165,19 @@ curl -H "Authorization: Bearer TOKEN" \
 </ResponseField>
 
 <ResponseField name="status" type="string">
-  Lead status: `New`, `Contacted`, or `Closed`.
+  Lead status: `"New"`, `"Contacted"`, or `"Closed"`.
 </ResponseField>
 
 <ResponseField name="notes" type="string | null">
   Optional free-text notes about the lead.
+</ResponseField>
+
+<ResponseField name="created_at" type="string">
+  ISO 8601 timestamp of when the lead was created.
+</ResponseField>
+
+<ResponseField name="updated_at" type="string">
+  ISO 8601 timestamp of the last update to the lead.
 </ResponseField>
 
 ---
@@ -174,7 +186,7 @@ curl -H "Authorization: Bearer TOKEN" \
 
 **`POST /api/leads`**
 
-Manually creates a new account-level lead. Your plan determines how many leads you can store — a `403` response means you've reached your limit.
+Manually creates a new account-level lead. Your plan determines how many leads you can store — a `403` response means you have reached your limit.
 
 ```bash
 curl -X POST https://app.botsmith.ai/api/leads \
@@ -202,7 +214,7 @@ curl -X POST https://app.botsmith.ai/api/leads \
 </ParamField>
 
 <ParamField body="status" type="string">
-  Initial status for the lead. One of: `New` (default), `Contacted`, `Closed`.
+  Initial status for the lead. One of: `"New"` (default), `"Contacted"`, `"Closed"`.
 </ParamField>
 
 **Response (`200 OK`):**
@@ -222,11 +234,55 @@ curl -X POST https://app.botsmith.ai/api/leads \
 
 ---
 
+## Update an Account Lead
+
+**`PUT /api/leads/{lead_id}`**
+
+Updates one or more fields on an existing account-level lead. Only include the fields you want to change.
+
+```bash
+curl -X PUT https://app.botsmith.ai/api/leads/LEAD_ID \
+  -H "Authorization: Bearer TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "status": "Contacted",
+    "notes": "Called on 2024-06-02, interested in annual plan"
+  }'
+```
+
+**Path parameters:**
+
+<ParamField path="lead_id" type="string" required>
+  The unique ID of the lead to update.
+</ParamField>
+
+**Request body (all optional):**
+
+<ParamField body="name" type="string">
+  Updated contact name.
+</ParamField>
+
+<ParamField body="contact" type="string">
+  Updated contact information.
+</ParamField>
+
+<ParamField body="status" type="string">
+  Updated lead status: `"New"`, `"Contacted"`, or `"Closed"`.
+</ParamField>
+
+<ParamField body="notes" type="string">
+  Updated notes.
+</ParamField>
+
+**Response (`200 OK`):** The updated lead object (same structure as [List Account Leads](#list-account-leads)).
+
+---
+
 ## Delete an Account Lead
 
 **`DELETE /api/leads/{lead_id}`**
 
-Permanently deletes an account-level lead. Returns `200 OK` with a confirmation object on success. You can only delete leads that belong to your account.
+Permanently deletes an account-level lead. Returns a confirmation object on success. You can only delete leads that belong to your account.
 
 ```bash
 curl -X DELETE \
@@ -240,7 +296,7 @@ curl -X DELETE \
   The unique ID of the lead to delete.
 </ParamField>
 
-**Response:**
+**Response (`200 OK`):**
 
 ```json
 {
@@ -252,6 +308,10 @@ curl -X DELETE \
 
 <ResponseField name="success" type="boolean">
   `true` when the lead was successfully deleted.
+</ResponseField>
+
+<ResponseField name="message" type="string">
+  Human-readable confirmation message.
 </ResponseField>
 
 <ResponseField name="lead_id" type="string">

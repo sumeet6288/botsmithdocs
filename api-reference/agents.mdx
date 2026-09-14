@@ -1,7 +1,7 @@
 ---
-title: "REST API Endpoints for Managing BotSmith Agents"
+title: "BotSmith Agents API: Create, Update, and Delete Agents"
 sidebarTitle: "Agents API"
-description: "Create, retrieve, update, delete, and toggle BotSmith agents using the REST API. Includes request/response examples for each endpoint."
+description: "Create, retrieve, update, delete, and toggle BotSmith agents using the REST API. Includes request and response examples for each endpoint."
 ---
 
 The Agents API lets you manage your AI agents programmatically. Use it to create agents, update their configuration, toggle their active status, and delete them. All endpoints require authentication.
@@ -17,22 +17,31 @@ curl -H "Authorization: Bearer TOKEN" \
   https://app.botsmith.ai/api/chatbots
 ```
 
-**Response:**
+**Response (`200 OK`):**
 
 ```json
 [
   {
-    "id": "bot_abc123",
+    "id": "abc123",
+    "user_id": "user_001",
     "name": "Support Bot",
+    "description": null,
     "model": "gpt-4o-mini",
     "provider": "openai",
-    "status": "active",
     "temperature": 0.7,
+    "max_tokens": 500,
+    "status": "active",
+    "public_access": true,
     "messages_count": 342,
     "conversations_count": 57,
-    "public_access": true,
     "primary_color": "#7c3aed",
+    "secondary_color": "#ec4899",
+    "accent_color": "#ec4899",
     "welcome_message": "Hi! I'm your AI assistant. How can I help you today?",
+    "widget_position": "bottom-right",
+    "widget_theme": "auto",
+    "widget_size": "medium",
+    "lead_capture_enabled": true,
     "created_at": "2024-03-15T10:00:00Z",
     "updated_at": "2024-06-01T09:00:00Z"
   }
@@ -47,20 +56,36 @@ curl -H "Authorization: Bearer TOKEN" \
   The agent's display name.
 </ResponseField>
 
+<ResponseField name="description" type="string | null">
+  Optional description of the agent's purpose.
+</ResponseField>
+
 <ResponseField name="model" type="string">
-  The AI model the agent uses (e.g., `gpt-4o-mini`).
+  The AI model the agent uses (e.g., `"gpt-4o-mini"`, `"gpt-4o"`).
 </ResponseField>
 
 <ResponseField name="provider" type="string">
-  The AI provider: `openai`, `anthropic`, or `google`.
+  The AI provider: `"openai"`, `"anthropic"`, or `"google"`.
+</ResponseField>
+
+<ResponseField name="temperature" type="number">
+  Response creativity setting between `0.0` (deterministic) and `1.0` (creative).
+</ResponseField>
+
+<ResponseField name="max_tokens" type="integer">
+  Maximum number of tokens in the agent's response.
 </ResponseField>
 
 <ResponseField name="status" type="string">
-  Agent status: `active` or `inactive`.
+  Agent status: `"active"` or `"inactive"`.
 </ResponseField>
 
 <ResponseField name="conversations_count" type="integer">
   Total number of conversations started with this agent.
+</ResponseField>
+
+<ResponseField name="messages_count" type="integer">
+  Total number of messages exchanged with this agent.
 </ResponseField>
 
 <ResponseField name="created_at" type="string">
@@ -73,7 +98,7 @@ curl -H "Authorization: Bearer TOKEN" \
 
 **`POST /api/chatbots`**
 
-Creates a new agent. Returns `201 Created` with the new agent object. Your plan determines how many agents you can create — a `403` response indicates you've reached your plan limit.
+Creates a new agent. Returns `201 Created` with the new agent object. Your plan determines how many agents you can create — a `403` response indicates you have reached your plan limit.
 
 ```bash
 curl -X POST https://app.botsmith.ai/api/chatbots \
@@ -82,7 +107,10 @@ curl -X POST https://app.botsmith.ai/api/chatbots \
   -d '{
     "name": "Support Bot",
     "model": "gpt-4o-mini",
-    "instructions": "You are a helpful support agent for Acme Corp."
+    "provider": "openai",
+    "instructions": "You are a helpful support agent for Acme Corp.",
+    "welcome_message": "Hi! How can I help you today?",
+    "temperature": 0.7
   }'
 ```
 
@@ -92,44 +120,60 @@ curl -X POST https://app.botsmith.ai/api/chatbots \
   The agent's display name. Shown in the dashboard and the chat widget.
 </ParamField>
 
-<ParamField body="model" type="string" required>
-  The AI model to use. Common values: `gpt-4o-mini`, `gpt-4o`. Defaults to `gpt-4o-mini`.
+<ParamField body="model" type="string">
+  The AI model to use. Common values: `"gpt-4o-mini"`, `"gpt-4o"`. Defaults to `"gpt-4o-mini"`.
 </ParamField>
 
 <ParamField body="provider" type="string">
-  The AI provider: `openai` (default), `anthropic`, or `google`.
+  The AI provider: `"openai"` (default), `"anthropic"`, or `"google"`.
 </ParamField>
 
 <ParamField body="instructions" type="string">
-  System prompt / instructions that define the agent's persona and behavior. If omitted, a default customer-support prompt is applied.
+  System prompt that defines the agent's persona and behaviour. Also accepted as `system_message`. If omitted, a default customer-support prompt is applied.
 </ParamField>
 
 <ParamField body="welcome_message" type="string">
-  The first message the agent shows when a chat window opens. Defaults to `"Hi! I'm your AI assistant. How can I help you today?"`.
+  The first message shown when a chat window opens. Defaults to `"Hi! I'm your AI assistant. How can I help you today?"`.
 </ParamField>
 
 <ParamField body="temperature" type="number">
-  Response creativity, between `0.0` (deterministic) and `1.0` (creative). Defaults to `0.7`.
+  Response creativity between `0.0` (deterministic) and `1.0` (creative). Defaults to `0.7`.
 </ParamField>
 
-**Response:**
+<ParamField body="max_tokens" type="integer">
+  Maximum number of tokens per response. Defaults to `500`.
+</ParamField>
+
+<ParamField body="description" type="string">
+  Optional description of the agent's purpose.
+</ParamField>
+
+**Response (`201 Created`):**
 
 ```json
 {
-  "id": "bot_abc123",
+  "id": "abc123",
+  "user_id": "user_001",
   "name": "Support Bot",
+  "description": null,
   "model": "gpt-4o-mini",
   "provider": "openai",
-  "status": "active",
   "temperature": 0.7,
+  "max_tokens": 500,
+  "system_message": "You are a helpful support agent for Acme Corp.",
   "instructions": "You are a helpful support agent for Acme Corp.",
-  "welcome_message": "Hi! I'm your AI assistant. How can I help you today?",
+  "status": "active",
+  "public_access": true,
   "messages_count": 0,
   "conversations_count": 0,
-  "public_access": true,
   "primary_color": "#7c3aed",
   "secondary_color": "#ec4899",
   "accent_color": "#ec4899",
+  "welcome_message": "Hi! How can I help you today?",
+  "widget_position": "bottom-right",
+  "widget_theme": "auto",
+  "widget_size": "medium",
+  "lead_capture_enabled": true,
   "created_at": "2024-06-01T09:00:00Z",
   "updated_at": "2024-06-01T09:00:00Z"
 }
@@ -145,7 +189,7 @@ Returns details for a single agent. Returns `404` if the agent does not exist or
 
 ```bash
 curl -H "Authorization: Bearer TOKEN" \
-  https://app.botsmith.ai/api/chatbots/bot_abc123
+  https://app.botsmith.ai/api/chatbots/abc123
 ```
 
 **Path parameters:**
@@ -162,10 +206,10 @@ curl -H "Authorization: Bearer TOKEN" \
 
 **`PUT /api/chatbots/{chatbot_id}`**
 
-Updates one or more fields on an existing agent. You only need to include the fields you want to change — omitted fields remain unchanged.
+Updates one or more fields on an existing agent. Only include the fields you want to change — omitted fields remain unchanged.
 
 ```bash
-curl -X PUT https://app.botsmith.ai/api/chatbots/bot_abc123 \
+curl -X PUT https://app.botsmith.ai/api/chatbots/abc123 \
   -H "Authorization: Bearer TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -187,16 +231,20 @@ curl -X PUT https://app.botsmith.ai/api/chatbots/bot_abc123 \
   Updated display name.
 </ParamField>
 
+<ParamField body="description" type="string">
+  Updated description.
+</ParamField>
+
 <ParamField body="model" type="string">
-  Updated AI model (e.g., `gpt-4o-mini`, `gpt-4o`).
+  Updated AI model (e.g., `"gpt-4o-mini"`, `"gpt-4o"`).
 </ParamField>
 
 <ParamField body="provider" type="string">
-  Updated AI provider: `openai`, `anthropic`, or `google`.
+  Updated AI provider: `"openai"`, `"anthropic"`, or `"google"`.
 </ParamField>
 
 <ParamField body="instructions" type="string">
-  Updated system prompt. Also writable as `system_message`.
+  Updated system prompt. Also accepted as `system_message`.
 </ParamField>
 
 <ParamField body="welcome_message" type="string">
@@ -207,8 +255,12 @@ curl -X PUT https://app.botsmith.ai/api/chatbots/bot_abc123 \
   Updated temperature value between `0.0` and `1.0`.
 </ParamField>
 
+<ParamField body="max_tokens" type="integer">
+  Updated maximum tokens per response.
+</ParamField>
+
 <ParamField body="status" type="string">
-  Set to `active` or `inactive` to change the agent's state.
+  Set to `"active"` or `"inactive"` to manually change the agent's state. Use [Toggle](#toggle-agent-status) for a simple flip.
 </ParamField>
 
 <ParamField body="public_access" type="boolean">
@@ -228,14 +280,38 @@ curl -X PUT https://app.botsmith.ai/api/chatbots/bot_abc123 \
 </ParamField>
 
 <ParamField body="widget_position" type="string">
-  Widget position on the page: `bottom-right`, `bottom-left`, `top-right`, or `top-left`.
+  Widget position on the page: `"bottom-right"`, `"bottom-left"`, `"top-right"`, or `"top-left"`.
 </ParamField>
 
 <ParamField body="widget_theme" type="string">
-  Widget color theme: `light` or `dark`.
+  Widget color theme: `"light"`, `"dark"`, or `"auto"`.
 </ParamField>
 
-**Response:** The updated agent object.
+<ParamField body="widget_size" type="string">
+  Widget size: `"small"`, `"medium"`, or `"large"`.
+</ParamField>
+
+<ParamField body="lead_capture_enabled" type="boolean">
+  Whether the widget shows a lead capture form before the first message.
+</ParamField>
+
+<ParamField body="email_alerts_enabled" type="boolean">
+  Whether email alerts are sent when a new lead is captured.
+</ParamField>
+
+<ParamField body="email_alert_address" type="string">
+  Email address to receive lead capture alerts. Required if `email_alerts_enabled` is `true`.
+</ParamField>
+
+<ParamField body="rate_limit_enabled" type="boolean">
+  Whether per-session rate limiting is enabled on the widget.
+</ParamField>
+
+<ParamField body="messages_per_hour" type="integer">
+  Maximum messages a single session can send per hour when `rate_limit_enabled` is `true`. Defaults to `60`.
+</ParamField>
+
+**Response (`200 OK`):** The updated agent object (same structure as the create response).
 
 ---
 
@@ -252,7 +328,7 @@ Permanently deletes an agent and all associated data — sources, conversations,
 ```bash
 curl -X DELETE \
   -H "Authorization: Bearer TOKEN" \
-  https://app.botsmith.ai/api/chatbots/bot_abc123
+  https://app.botsmith.ai/api/chatbots/abc123
 ```
 
 **Path parameters:**
@@ -269,12 +345,12 @@ curl -X DELETE \
 
 **`PATCH /api/chatbots/{chatbot_id}/toggle`**
 
-Flips the agent's status between `active` and `inactive`. When an agent is `inactive`, the public chat endpoint returns a `400` error, preventing end-users from chatting with it.
+Flips the agent's status between `"active"` and `"inactive"`. When an agent is `"inactive"`, the public chat endpoint returns a `400` error, preventing end-users from chatting with it.
 
 ```bash
 curl -X PATCH \
   -H "Authorization: Bearer TOKEN" \
-  https://app.botsmith.ai/api/chatbots/bot_abc123/toggle
+  https://app.botsmith.ai/api/chatbots/abc123/toggle
 ```
 
 **Path parameters:**
@@ -283,11 +359,11 @@ curl -X PATCH \
   The unique ID of the agent to toggle.
 </ParamField>
 
-**Response:**
+**Response (`200 OK`):**
 
 ```json
 {
-  "id": "bot_abc123",
+  "id": "abc123",
   "name": "Support Bot",
   "status": "inactive",
   "updated_at": "2024-06-01T10:30:00Z"
@@ -295,5 +371,5 @@ curl -X PATCH \
 ```
 
 <ResponseField name="status" type="string">
-  The new status after toggling: `active` or `inactive`.
+  The new status after toggling: `"active"` or `"inactive"`.
 </ResponseField>
