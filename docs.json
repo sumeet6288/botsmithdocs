@@ -93,5 +93,10 @@
   },
   "icons": {
     "library": "lucide"
+  },
+  "background": {
+    "color": {
+      "light": "#FCFBFA"
+    }
   }
 }
