@@ -1,7 +1,7 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "name": "BotSmith",
-  "theme": "almond",
+  "theme": "mint",
   "colors": {
     "primary": "#ffffff",
     "light": "#040404"
