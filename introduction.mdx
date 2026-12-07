@@ -1,62 +1,69 @@
 ---
-title: "BotSmith: No-Code AI Agent Builder for Every Channel"
+title: "Build AI agents with BotSmith"
 sidebarTitle: "Introduction"
-description: "BotSmith lets you build, train, and deploy custom AI agents on your own content—then put them on your website, WhatsApp, Slack, Telegram, and more."
+description: "Turn your knowledge into AI-powered conversations across the channels your users already love."
+icon: "house"
 ---
 
-BotSmith is a no-code platform for building AI-powered chat agents trained on your business content. Upload documents, add websites, or paste text to train your agent—then deploy it as a chat widget, a public link, or through integrations with messaging platforms like WhatsApp, Slack, Telegram, and Discord. No engineering team required.
+<div className="bs-hero">
+  <img className="bs-flow" src="/images/botsmith-flow-animation.gif" alt="Documents, web pages and plain text flow into BotSmith and connect to websites, messaging and the REST API." width="883" height="291" />
+
+  <div className="bs-actions">
+    <a className="bs-primary" href="/quickstart">Build your first agent →</a>
+    <a className="bs-secondary" href="/api-reference/overview">Explore the API</a>
+  </div>
+</div>
+
+## Start building
 
 <CardGroup cols={2}>
-  <Card title="Quick Start" icon="rocket" href="/quickstart">
-    Build and deploy your first AI agent in under 5 minutes
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Create, train, test and launch your first agent.
   </Card>
-  <Card title="Building Agents" icon="robot" href="/agents/overview">
-    Learn how to create, train, and configure your agents
+  <Card title="Build agents" icon="bot" href="/agents/overview">
+    Choose a model and shape your agent’s behavior.
   </Card>
-  <Card title="Channels & Integrations" icon="plug" href="/integrations/website-widget">
-    Deploy your agent to websites, WhatsApp, Slack, and more
+  <Card title="Connect channels" icon="blocks" href="/integrations/website-widget">
+    Bring your agent to websites and messaging apps.
   </Card>
-  <Card title="API Reference" icon="code" href="/api-reference/overview">
-    Integrate BotSmith programmatically into your own applications
+  <Card title="API reference" icon="code" href="/api-reference/overview">
+    Build custom integrations with REST endpoints.
   </Card>
 </CardGroup>
 
-## How BotSmith Works
+## How BotSmith works
 
 <Steps>
-  <Step title="Create an Agent">
-    Sign up for a BotSmith account and create your first agent. Give it a name, choose an AI model from OpenAI, Anthropic, or Google, and write a system prompt that defines its persona.
+  <Step title="Create">
+    Choose a name, model and instructions for your agent.
   </Step>
-  <Step title="Train on Your Content">
-    Add training sources: upload PDF, DOCX, or TXT files; scrape websites; or paste plain text. BotSmith processes and indexes your content automatically using RAG (Retrieval-Augmented Generation).
+  <Step title="Train">
+    Add files, web pages or text to its knowledge base. BotSmith uses retrieval-augmented generation (RAG) to retrieve relevant content.
   </Step>
-  <Step title="Customize the Experience">
-    Tailor the chat widget's colors, logo, avatar, and position to match your brand. Configure lead capture forms, fallback messages, and conversation starters.
+  <Step title="Customize">
+    Set the welcome message, appearance and visitor experience.
   </Step>
-  <Step title="Deploy Everywhere">
-    Embed the widget on your website with a single code snippet, share a public chat link, or connect to WhatsApp, Slack, Telegram, Discord, Microsoft Teams, or Zapier.
+  <Step title="Deploy">
+    Use an embedded widget, public link or messaging integration.
   </Step>
 </Steps>
 
-## Key Features
+## Explore the platform
 
-<CardGroup cols={3}>
-  <Card title="Multi-Provider AI" icon="brain">
-    Choose from OpenAI GPT, Anthropic Claude, or Google Gemini models for every agent
+<CardGroup cols={2}>
+  <Card title="Training sources" icon="database" href="/agents/training-sources">
+    Ground answers in your business content.
   </Card>
-  <Card title="RAG Knowledge Base" icon="database">
-    Upload files and scrape websites to give your agent accurate, up-to-date knowledge
+
+  <Card title="Appearance" icon="palette" href="/agents/appearance">
+    Make the chat experience feel like your brand.
   </Card>
-  <Card title="Multi-Channel Deploy" icon="share-nodes">
-    One agent, deployed to website, WhatsApp, Slack, Telegram, Discord, and Teams
+
+  <Card title="Analytics" icon="chart-no-axes-combined" href="/analytics/dashboard">
+    Understand usage and response performance.
   </Card>
-  <Card title="Lead Capture" icon="address-card">
-    Collect visitor name and contact details directly inside the chat widget
-  </Card>
-  <Card title="Analytics Dashboard" icon="chart-bar">
-    Monitor conversations, messages, and leads with built-in analytics
-  </Card>
-  <Card title="REST API Access" icon="terminal">
-    Integrate BotSmith into any application using the public REST API
+
+  <Card title="Lead capture" icon="contact" href="/analytics/leads">
+    Collect and manage visitor contact information.
   </Card>
 </CardGroup>
