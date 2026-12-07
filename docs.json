@@ -4,8 +4,8 @@
   "theme": "mint",
   "colors": {
     "primary": "#7842D8",
-    "light": "#7842D8",
-    "dark": "#A78BFA"
+    "light": "#A78BFA",
+    "dark": "#7842D8"
   },
   "favicon": "https://media.brand.dev/d0db0452-5993-42b3-a301-7c98ed60e0a4.png",
   "navigation": {
@@ -96,7 +96,8 @@
   },
   "background": {
     "color": {
-      "light": "#FCFBFA"
+      "light": "#FCFBFA",
+      "dark": "#111111"
     }
   },
   "fonts": {
