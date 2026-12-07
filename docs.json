@@ -98,5 +98,13 @@
     "color": {
       "light": "#FCFBFA"
     }
+  },
+  "fonts": {
+    "heading": {
+      "family": "Inter"
+    },
+    "body": {
+      "family": "Inter"
+    }
   }
 }
