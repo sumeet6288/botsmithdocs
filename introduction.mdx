@@ -6,45 +6,67 @@ icon: "house"
 ---
 
 <div className="bs-hero">
-  <img className="bs-flow" src="/images/botsmith-flow-hd.gif" alt="BotSmith AI Agent workflow" width="1920" height="568" style={{ width: "100%", height: "auto" }} />
+  <img
+    className="bs-flow"
+    src="/images/botsmith-flow-hd.gif"
+    alt="BotSmith AI Agent workflow"
+    width="1920"
+    height="568"
+    style={{
+    width: "100%",
+    height: "auto",
+    display: "block",
+    borderRadius: "20px",
+    margin: "0"
+  }}
+  />
 
   <div className="bs-actions">
-    <a className="bs-primary" href="/quickstart">Build your first agent →</a>
-    <a className="bs-secondary" href="/api-reference/overview">Explore the API</a>
+    <a className="bs-primary" href="/quickstart">
+      Build your first agent →
+    </a>
+
+    <a className="bs-secondary" href="/api-reference/overview">
+      Explore the API
+    </a>
   </div>
 </div>
 
 ## Start building
 
+Everything you need to create, train, and deploy intelligent AI agents.
+
 <CardGroup cols={2}>
-  <Card title="Quick start" icon="rocket" href="/quickstart">
-    Create, train, test and launch your first agent.
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Create, train, test and launch your first AI agent.
   </Card>
   <Card title="Build agents" icon="bot" href="/agents/overview">
-    Choose a model and shape your agent’s behavior.
+    Choose a model and shape your agent's behavior.
   </Card>
   <Card title="Connect channels" icon="blocks" href="/integrations/website-widget">
-    Bring your agent to websites and messaging apps.
+    Bring your AI agent to websites and messaging apps.
   </Card>
   <Card title="API reference" icon="code" href="/api-reference/overview">
-    Build custom integrations with REST endpoints.
+    Build custom integrations with BotSmith REST APIs.
   </Card>
 </CardGroup>
 
 ## How BotSmith works
 
+From your knowledge to intelligent conversations in four simple steps.
+
 <Steps>
-  <Step title="Create">
-    Choose a name, model and instructions for your agent.
+  <Step title="Create your agent">
+    Choose a name, AI model and instructions for your agent.
   </Step>
-  <Step title="Train">
-    Add files, web pages or text to its knowledge base. BotSmith uses retrieval-augmented generation (RAG) to retrieve relevant content.
+  <Step title="Train with your knowledge">
+    Add documents, web pages or plain text to your agent's knowledge base. BotSmith uses retrieval-augmented generation (RAG) to retrieve relevant content.
   </Step>
-  <Step title="Customize">
-    Set the welcome message, appearance and visitor experience.
+  <Step title="Make it yours">
+    Customize the welcome message, appearance and visitor experience to match your brand.
   </Step>
-  <Step title="Deploy">
-    Use an embedded widget, public link or messaging integration.
+  <Step title="Deploy everywhere">
+    Connect your agent using an embedded website widget, public link or messaging integration.
   </Step>
 </Steps>
 
@@ -52,11 +74,11 @@ icon: "house"
 
 <CardGroup cols={2}>
   <Card title="Training sources" icon="database" href="/agents/training-sources">
-    Ground answers in your business content.
+    Ground your AI agent's answers in your business content.
   </Card>
 
   <Card title="Appearance" icon="palette" href="/agents/appearance">
-    Make the chat experience feel like your brand.
+    Design a chat experience that feels like your brand.
   </Card>
 
   <Card title="Analytics" icon="chart-no-axes-combined" href="/analytics/dashboard">
@@ -67,3 +89,9 @@ icon: "house"
     Collect and manage visitor contact information.
   </Card>
 </CardGroup>
+
+---
+
+<Card title="Ready to build?" icon="zap" href="/quickstart">
+  Turn your knowledge into intelligent conversations. Get started with BotSmith today.
+</Card>
