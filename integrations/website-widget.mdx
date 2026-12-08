@@ -1,71 +1,249 @@
 ---
-title: "Embed the BotSmith Chat Widget on Your Website Now"
+title: "Connect your website"
 sidebarTitle: "Website Widget"
-description: "Add the BotSmith chat widget to any website with a one-line JavaScript snippet from your chatbot's Share tab — works on any platform or CMS."
+description: "Deploy your BotSmith AI agent on any website using a lightweight JavaScript snippet or a publicly shareable chat link."
+icon: "globe"
 ---
 
-The chat widget is the primary way to deploy your BotSmith agent on a website. A small JavaScript snippet loads a floating chat button on your page; visitors click it to open a full chat window powered by your agent. Both the snippet and a shareable public chat link are available from your chatbot's **Share** tab.
+Bring AI-powered conversations directly to your website.
 
-## Getting the Embed Code
+The BotSmith chat widget adds a floating chat launcher to your website, allowing visitors to interact with your AI agent without leaving the page.
+
+## How it works
+
+```mermaid
+flowchart LR
+    A["BotSmith Agent"] --> B["Embed Script"]
+    B --> C["Your Website"]
+    C --> D["Visitor Conversation"]
+
+    classDef agent fill:#F3E8FF,stroke:#7C3AED,color:#6D28D9,stroke-width:2px
+    classDef node fill:#FAF7FF,stroke:#C4B5FD,color:#4C1D95
+
+    class A agent
+    class B,C,D node
+```
+
+<CardGroup cols={2}>
+  <Card title="Website embed" icon="code" href="#deployment-options">
+    Add a floating AI chat widget directly to your website using a JavaScript snippet.
+  </Card>
+
+  <Card title="Public chat link" icon="link" href="#deployment-options">
+    Share a standalone AI chat page without installing any code.
+  </Card>
+</CardGroup>
+
+## Get your integration code
 
 <Steps>
-  <Step title="Open your chatbot in BotSmith">
-    Go to the BotSmith dashboard and open the chatbot you want to embed.
+  <Step title="Open your AI agent">
+    Sign in to your BotSmith dashboard and open the chatbot you want to deploy.
   </Step>
-  <Step title="Click the Share tab">
-    Click the **Share** tab at the top of the chatbot editor.
+  <Step title="Open the Share tab">
+    Navigate to the **Share** tab at the top of your chatbot editor.
   </Step>
-  <Step title="Copy the embed snippet">
-    Under **Embed on Your Website**, click **Copy** to copy the JavaScript snippet to your clipboard.
+  <Step title="Copy your integration code">
+    Under **Embed on Your Website**, click **Copy** to copy your generated JavaScript snippet.
+
+    You can also copy your public chat URL from the same tab.
   </Step>
 </Steps>
 
-## JavaScript Embed Snippet
+## Deployment options
 
-The JavaScript snippet loads the BotSmith widget asynchronously so it never slows down your page. Paste it just before the closing `</body>` tag on every page where you want the widget to appear.
+Choose how you want visitors to interact with your AI agent.
 
-```html
-<!-- BotSmith Chat Widget -->
-<script
-  src="https://app.botsmith.ai/widget.js"
-  chatbot-id="YOUR_CHATBOT_ID"
-  domain="https://app.botsmith.ai"
-  defer>
-</script>
-```
+<Tabs>
+  <Tab title="Website embed" icon="code">
+    ### Install the chat widget
 
-Replace `YOUR_CHATBOT_ID` with the chatbot ID shown in your **Share** tab. The widget appears as a floating chat button in the corner of the page. Visitors click it to open the chat window and start a conversation with your agent.
+    Add the following JavaScript snippet immediately before the closing `</body>` tag on every page where you want the widget to appear.
 
-<Note>
-  The exact snippet shown in your Share tab already has your chatbot ID filled in
-  — copy it directly from there rather than editing the snippet manually.
-</Note>
+    ```html
+    <!-- BotSmith Chat Widget -->
+    <script
+      src="https://app.botsmith.ai/widget.js"
+      chatbot-id="YOUR_CHATBOT_ID"
+      domain="https://app.botsmith.ai"
+      defer>
+    </script>
+    ```
 
-## Public Share Link
+    Replace `YOUR_CHATBOT_ID` with your actual chatbot ID.
 
-If you want to share a standalone chat page rather than embed the widget, use the public chat link. It is also shown in your **Share** tab:
+    | Parameter | Description |
+    | --- | --- |
+    | `src` | Loads the BotSmith widget script. |
+    | `chatbot-id` | Identifies the AI agent to deploy. |
+    | `domain` | Specifies the BotSmith application domain. |
+    | `defer` | Defers script execution until the HTML document has been parsed. |
 
-```
-https://app.botsmith.ai/public-chat/YOUR_CHATBOT_ID
-```
+    <Tip>
+      The generated snippet in your Share tab already contains your chatbot ID. Copy it directly instead of manually replacing the placeholder.
+    </Tip>
 
-Send this URL in an email, a help article, or a social media post. Users open the link and start chatting immediately — no installation needed on their end.
+    ### What happens after installation?
 
-## Testing Your Widget
+    - A floating chat launcher appears on your website.
+    - Visitors click the launcher to open the chat window.
+    - Your AI agent responds to visitor messages.
 
-1. Open your website in a browser after adding the snippet.
-2. The chat bubble should appear in the corner of the page.
-3. Click the bubble to open the chat window.
-4. Send a test message and confirm your agent replies correctly.
+    No additional frontend framework is required.
+  </Tab>
+  <Tab title="Public chat link" icon="link">
+    ### Share your AI agent directly
 
-If the widget does not appear, check the following:
+    Make your agent available through a standalone chat page without embedding it on a website.
 
-- `YOUR_CHATBOT_ID` is replaced with your actual chatbot ID (no extra spaces or quotes).
-- The `<script>` tag is placed before the closing `</body>` tag.
-- Your chatbot is set to **Active** in BotSmith settings.
+    Your public chat URL is available in the **Share** tab.
+
+    ```text
+    https://app.botsmith.ai/public-chat/YOUR_CHATBOT_ID
+    ```
+
+    Copy your actual public chat URL and share it with your audience.
+
+    <CardGroup cols={2}>
+      <Card title="Email" icon="mail">
+        Include your AI agent's link in customer support emails.
+      </Card>
+
+      <Card title="Help centre" icon="book-open">
+        Add a direct support link to your documentation.
+      </Card>
+
+      <Card title="Social media" icon="share-2">
+        Share your AI agent with your online audience.
+      </Card>
+
+      <Card title="Internal teams" icon="users">
+        Share the link with colleagues and beta testers.
+      </Card>
+    </CardGroup>
+
+    No installation is required. Visitors simply open the link to access the chat page.
+  </Tab>
+</Tabs>
+
+---
+
+## Customise your widget
+
+Make your AI chat experience consistent with your website's branding.
+
+<CardGroup cols={2}>
+  <Card title="Brand colours" icon="palette">
+    Match your widget colours to your brand identity.
+  </Card>
+
+  <Card title="Logo and avatar" icon="image">
+    Display your brand logo and a personalised agent avatar.
+  </Card>
+
+  <Card title="Widget position" icon="layout-template">
+    Control where the chat launcher appears on your website.
+  </Card>
+
+  <Card title="Typography and theme" icon="type">
+    Personalise fonts, message bubbles and the widget theme.
+  </Card>
+</CardGroup>
+
+<Card title="Explore widget appearance settings" icon="settings" href="/agents/appearance">
+  Learn how to fully customise your chat widget without writing additional code.
+</Card>
+
+---
+
+## Test your installation
+
+Verify that your AI agent is working correctly before sharing it with website visitors.
+
+<Steps>
+  <Step title="Open your website">
+    Visit your website in a browser after adding the embed snippet.
+  </Step>
+  <Step title="Locate the chat launcher">
+    Confirm that the BotSmith chat bubble appears in the selected corner of the page.
+  </Step>
+  <Step title="Open the chat window">
+    Click the launcher to open your AI agent's chat interface.
+  </Step>
+  <Step title="Start a test conversation">
+    Send a test message and confirm that your agent responds correctly.
+  </Step>
+</Steps>
+
+<Tip>
+  Test your widget on desktop and mobile devices to ensure it displays correctly and does not obstruct important website elements.
+</Tip>
+
+---
+
+## Troubleshooting
+
+Use the following checks if your widget is not displaying or responding as expected.
+
+<AccordionGroup>
+  <Accordion title="The chat widget is not appearing" icon="circle-alert">
+    Verify the following:
+
+    - Your actual chatbot ID is used instead of `YOUR_CHATBOT_ID`.
+    - The chatbot ID does not contain unintended spaces or extra quotation marks.
+    - The complete script snippet is installed.
+    - The script is placed before the closing `</body>` tag.
+
+    Copy the original generated embed code from the **Share** tab if you are unsure.
+  </Accordion>
+
+  <Accordion title="The widget opens but the agent does not respond" icon="message-circle">
+    Open your BotSmith agent builder and check that the agent's status is set to **Active**.
+
+    Confirm that **Public Access** is enabled in the Share tab.
+
+    Test the agent again after verifying these settings.
+  </Accordion>
+
+  <Accordion title="I cannot find my chatbot ID" icon="key">
+    Open your chatbot editor and navigate to the **Share** tab.
+
+    The generated embed snippet already includes your chatbot ID.
+
+    Copy the complete snippet directly from BotSmith.
+  </Accordion>
+
+  <Accordion title="I want to share my agent without a website" icon="link">
+    Copy your public chat URL from the **Share** tab.
+
+    You can share this link directly with customers, teammates or other visitors without installing the website widget.
+  </Accordion>
+</AccordionGroup>
 
 <Warning>
-  Your chatbot must be set to **Active** and have **Public Access** enabled in
-  the Share tab before the widget can respond. Visitors will see an error if
-  either setting is off.
+  Your chatbot must be **Active** and have **Public Access** enabled in the Share tab before it can respond through the website widget.
+
+  Visitors may see an error if the required settings are disabled.
 </Warning>
+
+---
+
+## Explore more
+
+<CardGroup cols={2}>
+  <Card title="Agent appearance" icon="palette" href="/agents/appearance">
+    Create a chat experience that matches your website's branding.
+  </Card>
+
+  <Card title="Agent configuration" icon="settings" href="/agents/configuration">
+    Configure your AI model, persona and welcome message.
+  </Card>
+
+  <Card title="Training sources" icon="database" href="/agents/training-sources">
+    Improve your agent's knowledge with documents, websites and text.
+  </Card>
+
+  <Card title="Analytics dashboard" icon="chart-bar" href="/analytics/dashboard">
+    Monitor conversations, message volume and visitor engagement.
+  </Card>
+</CardGroup>
