@@ -1,5 +1,184 @@
 ---
-title: "Quick Start: Build Your First AI Agent with BotSmith"
+title: "Build your first AI agent"
 sidebarTitle: "Quick Start"
-description: "Create your first BotSmith AI agent, train it on your documents or website, and embed it on your site — all in under five minutes, no coding needed."
+description: "Create, train and deploy your first BotSmith AI agent in under five minutes — no coding required."
 ---
+
+Turn your documents, website and knowledge into an AI-powered conversational agent.
+
+Connect your content, test your agent and deploy it wherever your users need it.
+
+## Get up and running
+
+Build, train and launch your first AI agent in five simple steps. Select any step below to get started.
+
+<AccordionGroup>
+  <Accordion title="01 — Create your account" icon="user-plus">
+    Get started with BotSmith using your Google account.
+
+    1. Open [BotSmith](https://app.botsmith.pro).
+    2. Click **Sign up**.
+    3. Select **Continue with Google**.
+    4. Choose your Google account.
+
+    No passwords or complicated setup required.
+
+    <Card title="Get started with BotSmith" icon="arrow-up-right-from-square" href="https://app.botsmith.pro">
+      Open BotSmith and create your account.
+    </Card>
+  </Accordion>
+
+  <Accordion title="02 — Build your AI agent" icon="robot">
+    From your dashboard, click **Create New Agent**.
+
+    Give your agent a recognisable name and open the **Settings** tab to choose your AI model.
+
+    <Tabs>
+      <Tab title="GPT-4o">
+        Best for complex reasoning and nuanced answers.
+      </Tab>
+      <Tab title="Claude Haiku 4.5">
+        Best for fast, concise responses.
+      </Tab>
+      <Tab title="Gemini 2.5 Flash">
+        Best for high-speed, cost-efficient conversations.
+      </Tab>
+    </Tabs>
+
+    Your agent starts with a helpful customer support persona, a balanced temperature setting and a default welcome message:
+
+    `Hello! How can I help you today?`
+
+    You can customise these settings at any time from the **Settings** tab.
+  </Accordion>
+
+  <Accordion title="03 — Connect your knowledge" icon="database">
+    Open the **Sources** tab and click **Add Source**.
+
+    Choose how you want to train your AI agent.
+
+    <Tabs>
+      <Tab title="Documents" icon="file-lines">
+        Upload PDF, DOCX or TXT files.
+
+        Ideal for:
+
+        - Product manuals
+        - Frequently asked questions
+        - Knowledge bases
+        - Policy documents
+      </Tab>
+      <Tab title="Website" icon="globe">
+        Enter a website URL and BotSmith will automatically extract its page content.
+
+        Ideal for help centres, blogs and marketing websites.
+      </Tab>
+      <Tab title="Plain text" icon="align-left">
+        Paste your content directly into the editor.
+
+        Ideal for quick answers, business information and unpublished content.
+      </Tab>
+    </Tabs>
+
+    You can add as many sources as your plan allows.
+
+    <Note>
+      Wait until each source displays the **processed** status before testing your agent.
+    </Note>
+  </Accordion>
+
+  <Accordion title="04 — Preview and test" icon="comments">
+    Click **Preview** in the top navigation bar to open the built-in chat window.
+
+    Ask questions that your real users might ask.
+
+    - Check the accuracy of responses.
+    - Review your agent's tone.
+    - Identify missing information.
+    - Refine your training sources.
+
+    If necessary, return to **Sources** to update your content or adjust the system instructions in **Settings**.
+
+    Test your agent again before deployment.
+  </Accordion>
+
+  <Accordion title="05 — Deploy and go live" icon="rocket">
+    Once you are happy with your agent's responses, open the **Widget** tab.
+
+    Choose how you want users to interact with your agent.
+
+    <Tabs>
+      <Tab title="Chat widget" icon="comment">
+        Add a floating AI chat bubble to your website.
+
+        This is the recommended deployment method for websites.
+
+        Copy your widget script and paste it before the closing `</body>` tag of your website's HTML.
+
+        ```html
+        <!-- BotSmith Widget Script -->
+        <script>
+          window.botsmithConfig = {
+            chatbotId: "YOUR_AGENT_ID",
+            domain: "https://app.botsmith.pro"
+          };
+        </script>
+        <script
+          src="https://app.botsmith.pro/fast-widget.js"
+          chatbot-id="YOUR_AGENT_ID"
+          domain="https://app.botsmith.pro"
+          defer>
+        </script>
+        ```
+
+        Replace `YOUR_AGENT_ID` with your actual agent ID.
+
+        A floating chat bubble will appear in the bottom-right corner of your website.
+
+        <Card title="Explore widget configuration" icon="code" href="/integrations/website-widget">
+          Learn how to customise your website widget.
+        </Card>
+      </Tab>
+      <Tab title="Iframe" icon="window-maximize">
+        Embed your AI agent directly inside a webpage using a standard iframe.
+
+        Ideal for dedicated support and help centre pages.
+      </Tab>
+      <Tab title="Public link" icon="link">
+        Share your agent using its direct public chat URL.
+
+        No website or additional integration required.
+
+        Ideal for beta testers, internal teams and social sharing.
+      </Tab>
+    </Tabs>
+
+    <Note>
+      All agents are publicly accessible by default.
+    </Note>
+  </Accordion>
+</AccordionGroup>
+
+<Check>
+  Once you have completed all five steps, your first BotSmith AI agent is ready to use.
+</Check>
+
+## Explore what's next
+
+<CardGroup cols={2}>
+  <Card title="Customize appearance" icon="palette" href="/agents/appearance">
+    Personalise your agent's colours, avatar, chat bubble and welcome screen.
+  </Card>
+
+  <Card title="Website widget" icon="code" href="/integrations/website-widget">
+    Explore advanced widget configuration, positioning and trigger behaviour.
+  </Card>
+
+  <Card title="Connect Slack" icon="slack" href="/integrations/slack">
+    Bring your AI agent directly into your team's Slack workspace.
+  </Card>
+
+  <Card title="View analytics" icon="chart-bar" href="/analytics/dashboard">
+    Track conversations, message volume and user engagement.
+  </Card>
+</CardGroup>
