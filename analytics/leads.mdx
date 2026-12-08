@@ -1,112 +1,439 @@
 ---
-title: "Capture and Manage Leads from Your BotSmith Widget"
+title: "Capture and manage your leads"
 sidebarTitle: "Leads"
-description: "Enable lead capture in your BotSmith widget to collect visitor name and phone number, then view and manage leads from the Leads dashboard."
+description: "Turn AI conversations into business opportunities by capturing visitor contact information, managing leads, configuring notifications and connecting external applications."
+icon: "users-round"
 ---
 
-BotSmith can capture lead information — name and phone number — directly inside your chat widget. Leads are stored in your account and can be viewed and searched from the Leads dashboard.
+Turn website conversations into valuable business opportunities.
+
+BotSmith captures visitor contact information directly through your chat widget, allowing you to collect names and phone numbers and manage them from a central Leads dashboard.
 
 <Note>
-  The Leads dashboard is available on the Starter plan and higher. Free plan accounts must upgrade to access lead management features.
+  The Leads dashboard is available on the **Starter plan and higher**. Free plan accounts must upgrade to access lead management features.
 </Note>
 
-## Enabling Lead Capture
+<CardGroup cols={2}>
+  <Card title="Lead capture" icon="contact" href="#enable-lead-capture">
+    Collect visitor contact information directly inside your chat widget.
+  </Card>
+
+  <Card title="Lead management" icon="users-round" href="#manage-your-leads">
+    Browse and search captured leads across your AI agents.
+  </Card>
+
+  <Card title="Email notifications" icon="bell" href="#configure-lead-alerts">
+    Notify your team whenever a new lead is captured.
+  </Card>
+
+  <Card title="Developer access" icon="code" href="#leads-api">
+    Retrieve and submit lead information through the REST API.
+  </Card>
+</CardGroup>
+
+## How lead capture works
+
+```mermaid
+flowchart TD
+    A["Website Visitor"] --> B["Open Chat Widget"]
+    B --> C["Complete Lead Form"]
+    C --> D["BotSmith Lead Storage"]
+    C --> E["Continue Conversation"]
+    D --> F["Leads Dashboard"]
+    D --> G["Email Alert - If Enabled"]
+
+    classDef node fill:#FAF7FF,stroke:#C4B5FD,color:#4C1D95
+    classDef primary fill:#F3E8FF,stroke:#7C3AED,color:#6D28D9,stroke-width:2px
+
+    class A,B,C,E,F,G node
+    class D primary
+```
+
+Visitors provide their contact details before continuing into the chat. BotSmith captures the information in the background and stores it in your account, subject to your plan's storage limit.
+
+---
+
+## Enable lead capture
+
+Configure lead capture for the AI agent deployed on your website.
 
 <Steps>
-  <Step title="Open the agent builder">
-    Navigate to your agent from the **Dashboard** and click to open it.
+  <Step title="Open your AI agent">
+    Navigate to your BotSmith **Dashboard**.
+
+    Select the agent for which you want to enable lead capture.
   </Step>
-  <Step title="Go to Settings">
-    Click the **Settings** tab in the agent builder.
+  <Step title="Open Settings">
+    Click the **Settings** tab inside the agent builder.
   </Step>
-  <Step title="Toggle on Lead Capture">
-    Scroll to **Lead Capture Form** and toggle it **On**.
+  <Step title="Enable the lead form">
+    Scroll to the **Lead Capture Form** section.
+
+    Toggle the setting **On**.
+  </Step>
+  <Step title="Test your widget">
+    Open your chat widget and verify that the lead capture form appears.
+
+    The form activates immediately and will be displayed the next time visitors open your widget.
   </Step>
 </Steps>
 
-The lead form activates immediately. Visitors will see it the next time they open your widget.
+## Visitor experience
 
-## What Visitors See
+When lead capture is enabled, visitors are prompted to complete a short contact form before starting their conversation.
 
-When lead capture is enabled, a short form appears inside the chat widget prompting visitors to enter their **name** and **phone number**. Both fields are required — the form cannot be submitted until both are filled in.
+<CardGroup cols={2}>
+  <Card title="Full name" icon="user">
+    **Required**
 
-Once a visitor submits the form, they continue seamlessly into the chat. The lead is captured in the background and added to your account instantly.
+    Collect the name entered by your visitor.
 
-## Viewing Leads
+    Example: Jane Smith
+  </Card>
 
-Navigate to **Leads** in the sidebar to see all leads captured across your agents. Each row in the leads table shows:
+  <Card title="Phone number" icon="phone">
+    **Required**
 
-| Column | Description |
-|---|---|
-| **Name** | The name the visitor entered in the lead form |
-| **Phone** | The phone number the visitor entered |
-| **Agent** | Which of your agents captured the lead |
-| **Date & Time** | The exact timestamp when the form was submitted |
+    Collect the visitor's contact number.
 
-## Lead Alerts
+    Example: +1-555-0100
+  </Card>
+</CardGroup>
 
-BotSmith can send you an email notification each time a new lead is captured. To configure the address that receives these alerts:
+### Example visitor form
+
+<Frame caption="Illustrative example of the contact information collected by the BotSmith widget.">
+  <Card title="Start a conversation" icon="message-circle">
+    Please provide your contact details to continue.
+
+    **Full name**
+
+    `Jane Smith`
+
+    **Phone number**
+
+    `+1-555-0100`
+
+    Both fields are required.
+  </Card>
+</Frame>
+
+Once both fields are completed and the visitor submits the form:
+
+- The visitor continues into the chat conversation.
+- BotSmith captures the contact information in the background.
+- A new lead is added to your account if storage capacity is available.
+- An email notification is sent if lead alerts are enabled.
+
+<Tip>
+  Keep the lead capture experience simple. Clearly explain why you collect contact information and how it will be used.
+</Tip>
+
+---
+
+## Manage your leads
+
+Navigate to **Leads** in the BotSmith sidebar to access captured contacts across your AI agents.
+
+The Leads dashboard allows you to browse and search your stored lead information.
+
+### Example leads dashboard
+
+<CardGroup cols={2}>
+  <Card title="Captured leads" icon="users-round">
+    ## 47
+
+    Example total number of stored leads.
+  </Card>
+
+  <Card title="Available storage" icon="database">
+    ## 53
+
+    Example remaining capacity on the Starter plan.
+  </Card>
+</CardGroup>
+
+### Lead records
+
+| Name | Phone | Agent | Date & Time |
+| --- | --- | --- | --- |
+| Jane Smith | +1-555-0100 | Support Bot | Jan 15, 2025, 10:30 AM |
+| Alex Morgan | +1-555-0101 | Sales Assistant | Jan 15, 2025, 9:45 AM |
+| Sarah Wilson | +1-555-0102 | Support Bot | Jan 14, 2025, 2:15 PM |
+
+<Note>
+  The contacts and metrics above are fictional examples. Your actual Leads dashboard displays information captured by your AI agents.
+</Note>
+
+### Understand your lead information
+
+<AccordionGroup>
+  <Accordion title="Name" icon="user">
+    The name entered by the visitor in the lead capture form.
+  </Accordion>
+
+  <Accordion title="Phone" icon="phone">
+    The phone number entered by the visitor during lead capture.
+  </Accordion>
+
+  <Accordion title="Agent" icon="bot">
+    Identifies which of your BotSmith AI agents captured the lead.
+
+    This helps you understand where each business enquiry originated.
+  </Accordion>
+
+  <Accordion title="Date and time" icon="clock">
+    The exact timestamp when the visitor submitted the lead capture form.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## Configure lead alerts
+
+Receive email notifications whenever a new lead is captured by your AI agent.
 
 <Steps>
-  <Step title="Open Lead Capture settings">
-    In the agent builder, go to **Settings** and find the **Lead Capture Form** section.
+  <Step title="Open lead capture settings">
+    Open your AI agent in BotSmith.
+
+    Navigate to **Settings → Lead Capture Form**.
   </Step>
   <Step title="Enable email alerts">
-    Toggle on **Email Alerts** and enter the email address you want notifications sent to.
+    Toggle **Email Alerts** on.
   </Step>
-  <Step title="Save">
-    Click **Save** to apply the changes.
+  <Step title="Enter your notification address">
+    Enter the email address where you want to receive lead notifications.
+
+    Example:
+
+    ```text
+    sales@example.com
+    ```
+  </Step>
+  <Step title="Save your configuration">
+    Click **Save** to apply your changes.
   </Step>
 </Steps>
 
-Each agent can have its own alert address, so you can route notifications to different team members.
+### Notification routing
 
-## Plan Limits
+Each AI agent can have its own lead alert email address.
 
-The number of leads you can store depends on your plan. When you reach your limit, the lead form continues to work for visitors, but new submissions are rejected until you upgrade.
+<CardGroup cols={2}>
+  <Card title="Sales enquiries" icon="briefcase">
+    Route notifications from your sales agent to your sales team.
 
-| Plan | Lead Storage |
-|---|---|
-| **Free** | Not available — upgrade to access leads |
-| **Starter** | 100 leads |
-| **Professional** | 500 leads |
+    `sales@example.com`
+  </Card>
 
-To view your current usage, check the **Leads Used** counter in the top-right of the Leads page.
+  <Card title="Support enquiries" icon="headphones">
+    Route notifications from your support agent to your customer service team.
 
-## Lead API
+    `support@example.com`
+  </Card>
+</CardGroup>
 
-You can retrieve and create leads programmatically via the REST API. See the [Leads API Reference](/api-reference/leads) for full details.
+These addresses are illustrative examples. Configure each agent using the actual email address of the appropriate recipient.
 
-To retrieve all leads for your account:
+<Tip>
+  Use agent-specific notification addresses to direct new enquiries to the team responsible for following up.
+</Tip>
+
+---
+
+## Lead storage and plan limits
+
+Your available lead storage depends on your BotSmith subscription.
+
+<CardGroup cols={3}>
+  <Card title="Free" icon="circle">
+    **Lead management unavailable**
+
+    Upgrade your subscription to access the Leads dashboard.
+  </Card>
+
+  <Card title="Starter" icon="zap">
+    ## 100 leads
+
+    Lead storage and management for growing businesses.
+  </Card>
+
+  <Card title="Professional" icon="briefcase">
+    ## 500 leads
+
+    Increased lead storage for higher-volume businesses.
+  </Card>
+</CardGroup>
+
+### Check your storage usage
+
+Navigate to the **Leads** page and locate the **Leads Used** counter in the top-right corner.
+
+<Tabs>
+  <Tab title="Starter">
+    ### Example storage usage
+
+    **47 / 100 leads used**
+
+    | Metric | Value |
+    | --- | --- |
+    | Stored leads | 47 |
+    | Storage limit | 100 |
+    | Remaining capacity | 53 |
+    | Usage | 47% |
+
+    Your account can store 53 additional leads in this example.
+  </Tab>
+  <Tab title="Professional">
+    ### Example storage usage
+
+    **47 / 500 leads used**
+
+    | Metric | Value |
+    | --- | --- |
+    | Stored leads | 47 |
+    | Storage limit | 500 |
+    | Remaining capacity | 453 |
+    | Usage | 9.4% |
+
+    Your account can store 453 additional leads in this example.
+  </Tab>
+</Tabs>
+
+<Warning>
+  When your lead storage limit is reached, the lead form continues to appear for visitors, but new lead submissions are rejected until you upgrade your subscription.
+</Warning>
+
+<Card title="Explore subscription plans" icon="credit-card" href="/account/plans">
+  Review available plans and increase your lead storage capacity.
+</Card>
+
+---
+
+## Leads API
+
+Retrieve and create leads programmatically using the BotSmith REST API.
+
+<CardGroup cols={2}>
+  <Card title="Retrieve leads" icon="list">
+    Access stored lead records using an authenticated API request.
+  </Card>
+
+  <Card title="Capture leads" icon="user-plus">
+    Submit contact information from a custom website widget or external application.
+  </Card>
+</CardGroup>
+
+### Available endpoints
+
+| Method | Endpoint | Authentication |
+| --- | --- | --- |
+| GET | `/api/leads` | Bearer token |
+| POST | `/api/public/lead/YOUR_CHATBOT_ID` | No API token required |
+
+## Retrieve your leads
+
+Retrieve all captured leads associated with your BotSmith account.
+
+```text
+GET /api/leads
+```
+
+### Authentication
+
+Retrieve your API token from **Account → API Keys**.
+
+Include the token in your request's Authorization header.
+
+```text
+Authorization: Bearer YOUR_TOKEN
+```
+
+<Warning>
+  Keep your API token private. Never expose actual API credentials in public documentation, shared screenshots or client-side code.
+</Warning>
+
+### Request example
 
 ```bash
 curl -H "Authorization: Bearer YOUR_TOKEN" \
   "https://app.botsmith.ai/api/leads"
 ```
 
-Each lead in the response includes:
+Replace `YOUR_TOKEN` with your actual BotSmith API token.
+
+### Lead response fields
+
+Each lead returned by the API includes the following fields.
 
 | Field | Type | Description |
-|---|---|---|
-| `id` | string | Unique lead identifier |
-| `name` | string | Visitor's name |
-| `phone` | string | Visitor's phone number |
-| `chatbot_id` | string | The agent that captured the lead |
-| `created_at` | datetime | When the lead was captured |
+| --- | --- | --- |
+| `id` | string | Unique lead identifier. |
+| `name` | string | Visitor's name. |
+| `phone` | string | Visitor's phone number. |
+| `chatbot_id` | string | The AI agent that captured the lead. |
+| `created_at` | datetime | Timestamp when the lead was captured. |
 
-## Public Lead Capture Endpoint
+Use these fields to integrate your lead records into external reporting or contact management applications.
 
-To submit a lead directly from a custom integration — for example, a hand-coded widget or a native mobile app — use the public lead capture endpoint. No authentication token is required; BotSmith validates the chatbot ID server-side:
+---
 
-```bash
+## Public lead capture endpoint
+
+Submit lead information directly to BotSmith from a custom integration.
+
+The public endpoint is useful when building your own website widget, native mobile application or contact capture interface.
+
+```text
+POST /api/public/lead/YOUR_CHATBOT_ID
+```
+
+No authentication token is required for this endpoint. BotSmith validates the chatbot ID on the server.
+
+### Request configuration
+
+<Tabs>
+  <Tab title="Endpoint" icon="globe">
+    Send an HTTP POST request to:
+
+    ```text
+    https://app.botsmith.ai/api/public/lead/YOUR_CHATBOT_ID
+    ```
+
+    Replace `YOUR_CHATBOT_ID` with your agent's ID, available in the agent builder URL.
+  </Tab>
+  <Tab title="Headers" icon="settings">
+    Set the request content type to JSON.
+
+    ```text
+    Content-Type: application/json
+    ```
+
+    An Authorization bearer token is not required for this public endpoint.
+  </Tab>
+  <Tab title="Request fields" icon="code">
+    Both contact fields are required.
+
+    | Field | Type | Required |
+    | --- | --- | --- |
+    | `name` | string | Yes |
+    | `phone` | string | Yes |
+
+    Submit both fields in the JSON request body.
+  </Tab>
+</Tabs>
+
+### Request and response examples
+
+<CodeGroup>
+
+```bash cURL request
 curl -X POST https://app.botsmith.ai/api/public/lead/YOUR_CHATBOT_ID \
   -H "Content-Type: application/json" \
   -d '{"name": "Jane Smith", "phone": "+1-555-0100"}'
 ```
 
-Replace `YOUR_CHATBOT_ID` with the agent's ID from the agent builder URL.
-
-<CodeGroup>
 ```json Request body
 {
   "name": "Jane Smith",
@@ -123,10 +450,191 @@ Replace `YOUR_CHATBOT_ID` with the agent's ID from the agent builder URL.
   "created_at": "2025-01-15T10:30:00Z"
 }
 ```
+
 </CodeGroup>
 
-Both `name` and `phone` are required. Duplicate submissions with the same chatbot, name, and phone number within 15 seconds are deduplicated automatically and return the existing lead record.
+### Response reference
 
-<Tip>
-  Connect lead capture to Zapier to automatically add new leads to your CRM, email list, or any other tool in your stack. See [Zapier Integration](/integrations/zapier) to get started.
-</Tip>
+| Field | Description |
+| --- | --- |
+| `id` | Unique identifier assigned to the captured lead. |
+| `chatbot_id` | The agent associated with the lead. |
+| `name` | The visitor's submitted name. |
+| `phone` | The visitor's submitted phone number. |
+| `created_at` | Timestamp when the lead was captured. |
+
+<Note>
+  The request and response examples contain fictional contact information.
+</Note>
+
+---
+
+## Duplicate lead prevention
+
+BotSmith automatically deduplicates repeated submissions when the same chatbot, visitor name and phone number are submitted within 15 seconds.
+
+```mermaid
+flowchart TD
+    A["Lead Submission"] --> B{"Matching submission within 15 seconds?"}
+    B -->|Yes| C["Return Existing Lead"]
+    B -->|No| D["Process New Lead Submission"]
+
+    classDef node fill:#FAF7FF,stroke:#C4B5FD,color:#4C1D95
+    classDef primary fill:#F3E8FF,stroke:#7C3AED,color:#6D28D9,stroke-width:2px
+
+    class A,C,D node
+    class B primary
+```
+
+<CardGroup cols={2}>
+  <Card title="Duplicate within 15 seconds" icon="copy">
+    Returns the existing lead record instead of creating another identical lead.
+  </Card>
+
+  <Card title="New submission" icon="user-plus">
+    A submission outside the deduplication window is processed as a new request, subject to applicable validation and storage limits.
+  </Card>
+</CardGroup>
+
+<Note>
+  Deduplication applies to submissions containing the same chatbot, name and phone number within the specified 15-second window. It is not a permanent contact uniqueness rule.
+</Note>
+
+---
+
+## Automate your lead workflows
+
+Connect BotSmith to external business applications using Zapier.
+
+<CardGroup cols={3}>
+  <Card title="CRM workflows" icon="users-round">
+    Transfer available visitor information into your contact management workflows.
+  </Card>
+
+  <Card title="Spreadsheet logging" icon="table-2">
+    Record relevant conversation information for reporting and review.
+  </Card>
+
+  <Card title="Team notifications" icon="bell">
+    Notify your team when relevant conversation events occur.
+  </Card>
+</CardGroup>
+
+```mermaid
+flowchart LR
+    A["BotSmith Conversation"] --> B["Zapier Webhook"]
+    B --> C["Filter and Map Data"]
+    C --> D["Business Application"]
+
+    classDef node fill:#FAF7FF,stroke:#C4B5FD,color:#4C1D95
+    classDef primary fill:#F3E8FF,stroke:#7C3AED,color:#6D28D9,stroke-width:2px
+
+    class A,C,D node
+    class B primary
+```
+
+<Note>
+  The Zapier integration sends events after completed conversation turns. Verify which contact fields are available in your webhook payload before configuring a CRM or mailing-list workflow.
+
+  Use the Leads API when your workflow requires stored lead records.
+</Note>
+
+<Card title="Connect to Zapier" icon="zap" href="/integrations/zapier">
+  Explore webhook configuration, automated workflows and external application integrations.
+</Card>
+
+---
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="The lead capture form is not appearing" icon="contact">
+    Open your agent builder and navigate to **Settings → Lead Capture Form**.
+
+    Confirm that lead capture is enabled.
+
+    Reopen your chat widget to test whether the form appears.
+  </Accordion>
+
+  <Accordion title="I cannot access the Leads dashboard" icon="lock">
+    Lead management requires the Starter plan or higher.
+
+    If you are using the Free plan, review the available subscription options under [Account & Plans](/account/plans).
+  </Accordion>
+
+  <Accordion title="New leads are not being stored" icon="database">
+    Check the **Leads Used** counter on your Leads page.
+
+    If you have reached your plan's lead storage limit, new lead submissions will be rejected until you upgrade.
+  </Accordion>
+
+  <Accordion title="I am not receiving lead notification emails" icon="mail">
+    Open the Lead Capture Form settings for the appropriate agent.
+
+    Confirm that:
+
+    - Email Alerts is enabled.
+    - The notification email address is correct.
+    - Your configuration has been saved.
+
+    Check your email's spam or junk folder if necessary.
+  </Accordion>
+
+  <Accordion title="My public lead capture request is unsuccessful" icon="code">
+    Verify the following:
+
+    - The request uses the POST method.
+    - The chatbot ID is correct.
+    - The request body contains valid JSON.
+    - Both `name` and `phone` are provided.
+    - Your account has sufficient lead storage capacity.
+  </Accordion>
+
+  <Accordion title="Repeated submissions return the same lead" icon="copy">
+    BotSmith automatically deduplicates matching submissions within 15 seconds.
+
+    If the chatbot, name and phone number match a recent submission, the existing lead record is returned.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## Lead management best practices
+
+<CardGroup cols={2}>
+  <Card title="Protect visitor information" icon="shield-check">
+    Restrict access to contact records and share information only with authorised recipients.
+  </Card>
+
+  <Card title="Monitor storage usage" icon="database">
+    Regularly review your Leads Used counter to avoid reaching your storage limit.
+  </Card>
+
+  <Card title="Route enquiries effectively" icon="mail">
+    Configure agent-specific email notifications for the appropriate team.
+  </Card>
+
+  <Card title="Use responsible follow-ups" icon="message-circle">
+    Contact visitors according to the purpose for which their information was collected and any applicable consent requirements.
+  </Card>
+</CardGroup>
+
+## Explore more
+
+<CardGroup cols={2}>
+  <Card title="Analytics dashboard" icon="chart-no-axes-combined" href="/analytics/dashboard">
+    Monitor captured lead totals, conversation activity and agent performance.
+  </Card>
+
+  <Card title="Website widget" icon="globe" href="/integrations/website-widget">
+    Deploy your AI agent and lead capture experience on your website.
+  </Card>
+
+  <Card title="Leads API Reference" icon="code" href="/api-reference/leads">
+    Explore the full request and response schemas for lead management.
+  </Card>
+
+  <Card title="Subscription plans" icon="credit-card" href="/account/plans">
+    Review lead storage limits and available subscription features.
+  </Card>
+</CardGroup>
