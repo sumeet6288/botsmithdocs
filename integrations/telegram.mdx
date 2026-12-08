@@ -1,67 +1,343 @@
 ---
-title: "Deploy Your BotSmith Agent as a Telegram Bot Account"
+title: "Connect your Telegram bot"
 sidebarTitle: "Telegram"
-description: "Connect BotSmith to Telegram by creating a bot with BotFather, entering your bot token, and setting up a webhook so users can chat with your agent."
+description: "Connect your BotSmith AI agent to Telegram using BotFather, your bot token and automatic webhook registration."
+icon: "send"
 ---
 
-BotSmith can power a Telegram bot. You create a bot through Telegram's official BotFather tool, paste the bot token into BotSmith, and then trigger webhook setup from the integration panel. From that point on, your BotSmith agent handles every message sent to your Telegram bot automatically.
+Bring your AI agent directly into Telegram conversations.
 
-## Step 1: Create a Telegram Bot
+Create a Telegram bot, connect it to BotSmith and automatically respond to incoming messages using your agent's knowledge base and configured instructions.
 
-1. Open Telegram and search for **`@BotFather`** (look for the verified account with a blue checkmark).
-2. Start a chat and send the command `/newbot`.
-3. BotFather asks for a **display name** — enter any friendly name (for example, `Acme Support Bot`).
-4. BotFather then asks for a **username** — it must be unique and end in `bot` (for example, `acme_support_bot`).
-5. BotFather replies with your bot's **API token**, a string that looks like `123456789:ABCdefGhIJKlmNoPQRstuVWXyz`. Copy it.
+## How it works
 
-<Tip>
-  Use `/setdescription` in BotFather to add a short bio that users see when they
-  first open your bot, and `/setuserpic` to upload a profile photo. These small
-  touches make your bot look professional.
-</Tip>
+```mermaid
+flowchart LR
+    A["BotFather"] --> B["Telegram Bot"]
+    B --> C["BotSmith Integration"]
+    C --> D["AI Agent"]
+    D --> B
 
-## Step 2: Connect to BotSmith
+    classDef node fill:#FAF7FF,stroke:#C4B5FD,color:#4C1D95
+    classDef agent fill:#F3E8FF,stroke:#7C3AED,color:#6D28D9,stroke-width:2px
+
+    class A,B,C node
+    class D agent
+```
+
+<CardGroup cols={3}>
+  <Card title="Create" icon="bot">
+    Create your Telegram bot through BotFather.
+  </Card>
+
+  <Card title="Connect" icon="plug">
+    Add your bot token and activate the webhook.
+  </Card>
+
+  <Card title="Chat" icon="message-circle">
+    Let users interact with your AI agent through Telegram.
+  </Card>
+</CardGroup>
+
+## Before you connect
+
+Make sure you have:
+
+- An active Telegram account.
+- Access to the official BotFather account.
+- A BotSmith AI agent ready to connect.
+
+<Card title="Open BotFather" icon="external-link" href="https://t.me/BotFather">
+  Create and manage your Telegram bots using Telegram's official bot management tool.
+</Card>
+
+---
+
+## Set up your integration
 
 <Steps>
-  <Step title="Open the Integrations tab">
-    In the BotSmith chatbot editor, click the **Integrations** tab.
-  </Step>
-  <Step title="Open Telegram configuration">
-    Find the **Telegram** card and click **Setup**.
-  </Step>
-  <Step title="Enter your bot details">
-    Fill in the following fields:
+  <Step title="Create your Telegram bot">
+    Open Telegram and search for **@BotFather**.
 
-    - **Bot Token** — Paste the API token you received from BotFather.
-    - **Bot Username** *(optional)* — Enter your bot's username without the `@` symbol (for example, `acme_support_bot`).
+    Make sure you select the official verified account with a blue checkmark.
+
+    ### Create a new bot
+
+    Start a conversation with BotFather and send:
+
+    ```text
+    /newbot
+    ```
+
+    BotFather will ask you to configure two details.
+
+    | Field | Example |
+    | --- | --- |
+    | Display name | Acme Support Bot |
+    | Bot username | acme_support_bot |
+
+    Your display name can be any friendly, recognisable name.
+
+    Your username must be unique and end in `bot`.
+
+    ### Get your bot token
+
+    After creating your bot, BotFather provides an API token.
+
+    The token follows this general format:
+
+    ```text
+    YOUR_BOT_ID:YOUR_SECRET_TOKEN
+    ```
+
+    Copy your actual token for the next step.
+
+    <Warning>
+      Your Telegram bot token is a sensitive credential. Never share it publicly or expose it in screenshots, documentation or client-side code.
+    </Warning>
   </Step>
-  <Step title="Save the integration">
-    Click **Save Integration**.
-  </Step>
-  <Step title="Enable the integration">
+  <Step title="Connect your bot to BotSmith">
+    Open your BotSmith chatbot editor and navigate to the **Integrations** tab.
+
+    Locate the **Telegram** integration card and click **Setup**.
+
+    ### Integration credentials
+
+    <Tabs>
+      <Tab title="Bot Token" icon="key">
+        **Required**
+
+        Paste the API token provided by BotFather into the **Bot Token** field.
+
+        This token authorises BotSmith to communicate with your Telegram bot.
+
+        Make sure the complete token is copied without additional spaces or line breaks.
+      </Tab>
+      <Tab title="Bot Username" icon="at-sign">
+        **Optional**
+
+        Enter your Telegram bot's username without the `@` symbol.
+
+        For example:
+
+        ```text
+        acme_support_bot
+        ```
+      </Tab>
+    </Tabs>
+
+    ### Save and enable
+
+    Click **Save Integration** to store your bot configuration.
+
     Toggle **Enable Integration** on.
+
+    ### Register your webhook
+
+    <Card title="Activate your Telegram webhook" icon="zap">
+      Click the lightning bolt webhook setup button next to your saved Telegram integration.
+    </Card>
+
+    BotSmith automatically registers a webhook with Telegram, allowing incoming messages to reach your AI agent in real time.
+
+    <Check>
+      A confirmation notification appears when the webhook has been registered successfully.
+    </Check>
+
+    No manual webhook URL configuration is required for the setup described in this guide.
   </Step>
-  <Step title="Set up the webhook">
-    Click the **⚡ webhook setup button** (the lightning bolt icon next to your saved integration). BotSmith registers a webhook with Telegram so it can receive messages in real time. You will see a confirmation toast when the webhook is set up successfully.
+  <Step title="Test your Telegram bot">
+    Once your integration is enabled and the webhook is registered, open Telegram.
+
+    1. Search for your bot's username.
+    2. Open the conversation.
+    3. Tap **Start** or send the following command:
+
+    ```text
+    /start
+    ```
+
+    Send a test message related to your agent's knowledge base.
+
+    Your BotSmith agent should respond within a few seconds.
+
+    ### Example conversation
+
+    **Customer**
+
+    Hi! How can I get help with my account?
+
+    **AI agent**
+
+    Hello! I'd be happy to help. What would you like to know about your account?
+
+    <Note>
+      This is an illustrative conversation. Actual responses depend on your agent's training sources and system instructions.
+    </Note>
   </Step>
 </Steps>
 
-## Step 3: Test the Integration
+---
 
-1. Open Telegram and search for your bot's username (for example, `@acme_support_bot`).
-2. Open the chat and tap **Start** or send the `/start` command.
-3. Send a message to the bot.
-4. Your BotSmith agent should reply within a few seconds.
+## BotFather command reference
 
-If the bot does not respond, check that:
+Use the following commands to create and personalise your Telegram bot.
 
-- Your chatbot is set to **Active** in BotSmith settings.
-- The integration is toggled **on** in the integrations panel.
-- The webhook was set up successfully (look for the success notification after clicking the lightning bolt button).
-- You pasted the correct bot token (check for extra spaces or line breaks).
+<AccordionGroup>
+  <Accordion title="Create a new bot" icon="bot">
+    ```text
+    /newbot
+    ```
 
-## Managing the Bot
+    Creates a new Telegram bot and generates its API token.
 
-- **Disable** — Toggle the Telegram integration off in BotSmith at any time. The bot remains visible on Telegram but stops responding to messages.
-- **Re-enable** — Toggle it back on to resume responses.
-- **Update the token** — If you reset your bot token in BotFather, paste the new token in this integration panel, save, and click the webhook setup button again.
+    Follow BotFather's instructions to configure your display name and username.
+  </Accordion>
+
+  <Accordion title="Set your bot description" icon="align-left">
+    ```text
+    /setdescription
+    ```
+
+    Add a short description that users see when they first open your bot.
+
+    Explain what your assistant does and which questions it can help answer.
+  </Accordion>
+
+  <Accordion title="Set your bot profile photo" icon="image">
+    ```text
+    /setuserpic
+    ```
+
+    Upload a profile image or brand logo to personalise your Telegram bot.
+  </Accordion>
+</AccordionGroup>
+
+<Tip>
+  Use a recognisable profile image, clear display name and helpful description to create a professional Telegram bot experience.
+</Tip>
+
+---
+
+## Manage your Telegram integration
+
+Control your bot's connection directly from the BotSmith integration panel.
+
+<Tabs>
+  <Tab title="Disable" icon="toggle-left">
+    ### Temporarily disable your bot
+
+    1. Open your BotSmith agent builder.
+    2. Navigate to **Integrations**.
+    3. Locate your Telegram integration.
+    4. Toggle **Enable Integration** off.
+
+    Your bot remains visible on Telegram but stops responding to incoming messages.
+  </Tab>
+  <Tab title="Re-enable" icon="toggle-right">
+    ### Resume automated responses
+
+    Return to your Telegram integration settings and toggle **Enable Integration** on.
+
+    Your BotSmith agent resumes handling incoming Telegram messages.
+  </Tab>
+  <Tab title="Update token" icon="refresh-cw">
+    ### Replace your bot token
+
+    If you reset your Telegram bot token through BotFather, update the saved credentials in BotSmith.
+
+    <Steps>
+      <Step title="Copy your new token">
+        Obtain the updated API token from BotFather.
+      </Step>
+      <Step title="Update BotSmith">
+        Open your Telegram integration and replace the existing Bot Token with the new token.
+      </Step>
+      <Step title="Save your integration">
+        Click **Save Integration**.
+      </Step>
+      <Step title="Register the webhook again">
+        Click the lightning bolt webhook setup button to register the webhook using your updated token.
+      </Step>
+    </Steps>
+
+    Send a test message to confirm that the connection works.
+  </Tab>
+</Tabs>
+
+---
+
+## Troubleshooting
+
+If your Telegram bot does not respond, use the following troubleshooting guide.
+
+<AccordionGroup>
+  <Accordion title="My Telegram bot is not responding" icon="message-circle">
+    Open your BotSmith agent builder and confirm that:
+
+    - Your chatbot status is set to **Active**.
+    - The Telegram integration is enabled.
+    - Your bot token is correct.
+    - The webhook has been registered successfully.
+
+    Send another message after checking these settings.
+  </Accordion>
+
+  <Accordion title="Webhook setup is unsuccessful" icon="zap">
+    Confirm that your Telegram bot token is correct.
+
+    Save your integration and click the lightning bolt webhook setup button again.
+
+    Check for the successful webhook registration notification before testing your bot.
+  </Accordion>
+
+  <Accordion title="My bot token is invalid" icon="key">
+    Return to BotFather and verify your current API token.
+
+    Make sure you have copied the entire token without additional spaces or line breaks.
+
+    Update the token in BotSmith, save your integration and register the webhook again.
+  </Accordion>
+
+  <Accordion title="My bot stopped responding after a token reset" icon="refresh-cw">
+    Resetting your bot token requires updating your BotSmith integration.
+
+    Paste the new token into the Bot Token field, click **Save Integration** and run the webhook setup again.
+
+    Confirm that the integration remains enabled.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## Integration checklist
+
+Before sharing your Telegram bot with users, confirm that:
+
+- Your Telegram bot has been created through BotFather.
+- Your bot token is configured in BotSmith.
+- Your Telegram integration has been saved.
+- Enable Integration is toggled on.
+- Webhook registration has completed successfully.
+- Your BotSmith agent is set to Active.
+- A test conversation has completed successfully.
+
+## Explore more
+
+<CardGroup cols={2}>
+  <Card title="Agent configuration" icon="settings" href="/agents/configuration">
+    Customise your agent's instructions, personality and responses.
+  </Card>
+
+  <Card title="Training sources" icon="database" href="/agents/training-sources">
+    Connect relevant business knowledge to improve your agent's responses.
+  </Card>
+
+  <Card title="WhatsApp integration" icon="message-circle" href="/integrations/whatsapp">
+    Bring your AI agent to WhatsApp Business conversations.
+  </Card>
+
+  <Card title="Slack integration" icon="slack" href="/integrations/slack">
+    Connect your AI agent to your team's Slack workspace.
+  </Card>
+</CardGroup>
