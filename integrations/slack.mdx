@@ -1,84 +1,473 @@
 ---
-title: "Add Your BotSmith AI Chatbot to Your Slack Workspace"
+title: "Connect your Slack workspace"
 sidebarTitle: "Slack"
-description: "Deploy your BotSmith agent as a Slack bot so your team can ask questions in any channel or DM — no need to leave Slack to get answers."
+description: "Bring your BotSmith AI agent into Slack channels and direct messages with secure workspace integration and automated responses."
+icon: "slack"
 ---
 
-The Slack integration lets your BotSmith agent respond to messages posted in Slack channels and direct messages. You create a Slack app, connect it to BotSmith with your bot token, then invite the bot to the channels where you want it active. Your team can then chat with your agent without leaving Slack.
+Give your team instant access to your BotSmith AI agent without leaving Slack.
 
-## Step 1: Create a Slack App
+Connect your agent to your Slack workspace so team members can ask questions, access your knowledge base and receive automated responses directly within their conversations.
 
-1. Go to [api.slack.com/apps](https://api.slack.com/apps) and sign in to your Slack account.
-2. Click **Create New App** → **From scratch**.
-3. Give your app a name (this becomes the bot's display name in Slack) and select the workspace where you want to deploy it.
-4. Click **Create App**.
+## How it works
 
-## Step 2: Add Bot Scopes and Install the App
+```mermaid
+flowchart LR
+    A["Slack Workspace"] --> B["Slack Events API"]
+    B --> C["BotSmith Webhook"]
+    C --> D["BotSmith AI Agent"]
+    D --> A
 
-Your bot needs permission to read and send messages in channels, direct messages, and private channels.
+    classDef node fill:#FAF7FF,stroke:#C4B5FD,color:#4C1D95
+    classDef agent fill:#F3E8FF,stroke:#7C3AED,color:#6D28D9,stroke-width:2px
 
-1. In your app settings, go to **OAuth & Permissions**.
-2. Under **Scopes → Bot Token Scopes**, add all of the following:
-   - `chat:write` — to post messages.
-   - `channels:history` — to read messages in public channels.
-   - `im:history` — to read direct messages.
-   - `groups:history` — to read messages in private channels.
-3. Scroll to the top of the **OAuth & Permissions** page and click **Install to Workspace**, then approve the requested permissions.
-4. Copy the **Bot User OAuth Token** that appears — it starts with `xoxb-`.
+    class A,B,C node
+    class D agent
+```
 
-## Step 3: Get Your Signing Secret
+<CardGroup cols={3}>
+  <Card title="Public channels" icon="hash">
+    Make your AI agent available in shared team channels.
+  </Card>
 
-1. In your app settings, go to **Basic Information**.
-2. Under **App Credentials**, copy the **Signing Secret**.
+  <Card title="Private channels" icon="lock">
+    Connect your agent to selected private conversations.
+  </Card>
 
-## Step 4: Connect to BotSmith
+  <Card title="Direct messages" icon="message-circle">
+    Let team members interact directly with your AI agent.
+  </Card>
+</CardGroup>
+
+## Before you connect
+
+Make sure you have:
+
+- Access to your Slack workspace.
+- Permission to create and install Slack apps.
+- A BotSmith AI agent ready to connect.
+
+<Card title="Slack Developer Portal" icon="external-link" href="https://api.slack.com/apps">
+  Create, configure and manage your Slack application.
+</Card>
+
+---
+
+## Set up your integration
+
+Complete the following six stages to connect your BotSmith agent to Slack.
+
+<AccordionGroup>
+  <Accordion title="01 — Create your Slack app" defaultOpen icon="plus-square">
+    Create a dedicated Slack application for your BotSmith agent.
+
+    <Steps>
+      <Step title="Open the Slack Developer Portal">
+        Visit [api.slack.com/apps](https://api.slack.com/apps) and sign in to your Slack account.
+      </Step>
+      <Step title="Create a new application">
+        Click **Create New App** and select **From scratch**.
+      </Step>
+      <Step title="Configure your app">
+        Enter a name for your application.
+
+        This becomes your bot's display name in Slack.
+
+        Select the workspace where you want to deploy your agent.
+      </Step>
+      <Step title="Create your app">
+        Click **Create App**.
+      </Step>
+    </Steps>
+  </Accordion>
+
+  <Accordion title="02 — Configure permissions and install" icon="shield-check">
+    Your Slack bot requires permissions to read incoming messages and send responses.
+
+    Open your Slack app settings and navigate to **OAuth & Permissions**.
+
+    Under **Scopes → Bot Token Scopes**, add all four permissions listed below.
+
+    | Bot token scope | Purpose |
+    | --- | --- |
+    | `chat:write` | Send messages and automated responses. |
+    | `channels:history` | Read messages in public channels. |
+    | `im:history` | Read direct messages. |
+    | `groups:history` | Read messages in private channels. |
+
+    ### Install your application
+
+    1. Scroll to the top of the **OAuth & Permissions** page.
+    2. Click **Install to Workspace**.
+    3. Review and approve the requested permissions.
+    4. Copy the **Bot User OAuth Token**.
+
+    Your bot token starts with the following prefix:
+
+    ```text
+    xoxb-
+    ```
+
+    <Warning>
+      Your Bot User OAuth Token is a sensitive credential. Never expose it in public documentation, screenshots or client-side code.
+    </Warning>
+  </Accordion>
+
+  <Accordion title="03 — Get your signing secret" icon="key">
+    Locate your Slack application's signing secret.
+
+    1. Open your Slack app settings.
+    2. Navigate to **Basic Information**.
+    3. Locate the **App Credentials** section.
+    4. Copy the **Signing Secret**.
+
+    The signing secret is used to verify that incoming requests originate from Slack.
+
+    <Tip>
+      Store your signing secret securely and use it when configuring your BotSmith integration.
+    </Tip>
+  </Accordion>
+
+  <Accordion title="04 — Connect your BotSmith agent" icon="plug">
+    Open the BotSmith chatbot editor for the agent you want to connect.
+
+    <Steps>
+      <Step title="Open Integrations">
+        Select the **Integrations** tab inside your chatbot editor.
+      </Step>
+      <Step title="Configure Slack">
+        Locate the **Slack** integration card and click **Setup**.
+      </Step>
+      <Step title="Enter your credentials">
+        Complete the integration fields using the credentials from your Slack application.
+      </Step>
+    </Steps>
+
+    ### Integration credentials
+
+    <Tabs>
+      <Tab title="Bot Token" icon="key">
+        **Required**
+
+        Paste the Bot User OAuth Token from your Slack application's **OAuth & Permissions** page.
+
+        The token begins with `xoxb-`.
+
+        This credential allows BotSmith to communicate with Slack using your bot's permissions.
+      </Tab>
+      <Tab title="Workspace URL" icon="globe">
+        **Optional**
+
+        Enter the URL of your Slack workspace.
+
+        Example:
+
+        ```text
+        https://yourcompany.slack.com
+        ```
+      </Tab>
+      <Tab title="Signing Secret" icon="shield-check">
+        **Optional — recommended for security**
+
+        Paste the signing secret from the **Basic Information → App Credentials** section of your Slack application.
+
+        This credential supports verification of incoming Slack requests.
+      </Tab>
+    </Tabs>
+
+    ### Save your connection
+
+    Click **Save Integration**.
+
+    BotSmith generates and displays your unique **Slack Webhook URL**.
+
+    Copy this URL for the next stage.
+
+    Toggle **Enable Integration** on to activate the connection.
+  </Accordion>
+
+  <Accordion title="05 — Register Slack events" icon="webhook">
+    Event subscriptions allow Slack to forward incoming messages to your BotSmith agent.
+
+    <Steps>
+      <Step title="Open Event Subscriptions">
+        Navigate to **Event Subscriptions** in your Slack app settings.
+      </Step>
+      <Step title="Enable events">
+        Toggle **Enable Events** on.
+      </Step>
+      <Step title="Register your webhook">
+        Paste your BotSmith Slack Webhook URL into the **Request URL** field.
+
+        Slack sends a verification request, which BotSmith confirms automatically.
+      </Step>
+      <Step title="Subscribe to bot events">
+        Under **Subscribe to Bot Events**, click **Add Bot User Event**.
+
+        Add all three events listed below.
+      </Step>
+    </Steps>
+
+    | Event | Purpose |
+    | --- | --- |
+    | `message.channels` | Receive messages from public channels. |
+    | `message.im` | Receive direct messages sent to the bot. |
+    | `message.groups` | Receive messages from private channels. |
+
+    Click **Save Changes**.
+
+    <Note>
+      If Slack prompts you to reinstall your application after updating its permissions or events, click **Reinstall your app** and approve the requested permissions again.
+    </Note>
+  </Accordion>
+
+  <Accordion title="06 — Invite your bot to Slack" icon="users">
+    Your bot only responds in channels where it has been invited.
+
+    1. Open the Slack channel where you want your AI agent to be available.
+    2. Enter the following command in the message field:
+
+    ```text
+    /invite @YourBotName
+    ```
+
+    3. Replace `YourBotName` with your actual Slack bot username.
+    4. Press **Enter**.
+
+    Your bot joins the channel and can begin responding to incoming messages.
+
+    <Check>
+      Your BotSmith agent is now connected to the selected Slack channel.
+    </Check>
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## Permissions and events reference
+
+Explore how Slack permissions and event subscriptions work together for each conversation type.
+
+<Tabs>
+  <Tab title="Public channels" icon="hash">
+    Allow your AI agent to receive and respond to messages in public Slack channels where it is a member.
+
+    ### Bot token scopes
+
+    ```text
+    chat:write
+    channels:history
+    ```
+
+    ### Bot event
+
+    ```text
+    message.channels
+    ```
+
+    Invite your bot to the desired public channel before testing.
+  </Tab>
+  <Tab title="Private channels" icon="lock">
+    Connect your AI agent to selected private Slack channels.
+
+    ### Bot token scopes
+
+    ```text
+    chat:write
+    groups:history
+    ```
+
+    ### Bot event
+
+    ```text
+    message.groups
+    ```
+
+    The bot must be invited to the private channel before it can participate.
+  </Tab>
+  <Tab title="Direct messages" icon="message-circle">
+    Let team members communicate directly with your AI agent.
+
+    ### Bot token scopes
+
+    ```text
+    chat:write
+    im:history
+    ```
+
+    ### Bot event
+
+    ```text
+    message.im
+    ```
+
+    Open a direct conversation with your installed Slack bot to test its responses.
+  </Tab>
+</Tabs>
+
+<Note>
+  The permissions above are grouped by conversation type for reference. To complete the full integration described in this guide, configure all four bot token scopes and all three bot events.
+</Note>
+
+---
+
+## Response mode
+
+Control when your AI agent participates in Slack channel conversations.
+
+<CardGroup cols={2}>
+  <Card title="Every message" icon="messages-square">
+    Your agent responds to messages posted in channels where it has been invited.
+
+    Suitable for dedicated AI support channels.
+  </Card>
+
+  <Card title="Direct mentions" icon="at-sign">
+    Your agent responds when it is directly mentioned.
+
+    Suitable for shared team channels where unnecessary automated replies should be avoided.
+  </Card>
+</CardGroup>
+
+To change this behaviour, open your chatbot's **Settings** tab in BotSmith and adjust the **Response Mode**.
+
+<Tip>
+  Use mention-based responses in busy team channels to avoid interrupting unrelated conversations.
+</Tip>
+
+---
+
+## Test your integration
+
+Verify that your Slack connection works before introducing the agent to your team.
 
 <Steps>
-  <Step title="Open the Integrations tab">
-    In the BotSmith chatbot editor, click the **Integrations** tab.
+  <Step title="Open your connected channel">
+    Navigate to a Slack channel where your bot has been invited.
   </Step>
-  <Step title="Open Slack configuration">
-    Find the **Slack** card and click **Setup**.
-  </Step>
-  <Step title="Enter your Slack credentials">
-    Fill in the following fields:
+  <Step title="Ask a test question">
+    Send a question related to your agent's knowledge base.
 
-    - **Bot Token** — Paste the `xoxb-` token from **OAuth & Permissions**.
-    - **Workspace URL** *(optional)* — Your Slack workspace URL (for example, `https://yourcompany.slack.com`).
-    - **Signing Secret** *(optional)* — Paste the signing secret from **Basic Information**.
+    If mention-based responses are configured, mention your bot in the message.
   </Step>
-  <Step title="Save the integration">
-    Click **Save Integration**. The integration panel displays your unique **Slack Webhook URL** — copy it for the next step.
-  </Step>
-  <Step title="Enable the integration">
-    Toggle **Enable Integration** on.
+  <Step title="Review the response">
+    Confirm that your BotSmith agent receives the message and provides a relevant answer in Slack.
   </Step>
 </Steps>
 
-## Step 5: Set Up Event Subscriptions
+### Example conversation
 
-Event subscriptions tell Slack to forward messages to BotSmith when someone posts in a channel where the bot is present.
+**Team member**
 
-1. In your Slack app settings, go to **Event Subscriptions**.
-2. Toggle **Enable Events** to on.
-3. In the **Request URL** field, paste the BotSmith Slack webhook URL from the integration panel. Slack sends a verification request; BotSmith confirms it automatically.
-4. Under **Subscribe to Bot Events**, click **Add Bot User Event** and add:
-   - `message.channels` — messages in public channels.
-   - `message.im` — direct messages to the bot.
-   - `message.groups` — messages in private channels.
-5. Click **Save Changes**.
-6. If Slack prompts you to reinstall the app, click **Reinstall your app** and approve the permissions again.
+How do I add a new training source?
 
-## Step 6: Invite the Bot to a Channel
+**BotSmith assistant**
 
-Your bot only responds in channels it has been invited to.
+Open your agent builder, select the Sources tab, and click Add Source. You can upload documents, connect website URLs or add plain text.
 
-1. Open the Slack channel where you want the agent to be active.
-2. Type `/invite @YourBotName` and press **Enter** (replace `YourBotName` with your app's bot username).
-3. The bot joins the channel and begins responding to every message posted there.
+<Note>
+  This conversation is an illustrative example. Actual responses depend on your agent's training sources and system instructions.
+</Note>
 
-<Tip>
-  To have the bot respond only when directly mentioned rather than to every
-  message, adjust the **Response Mode** in your chatbot's **Settings** tab in
-  BotSmith.
-</Tip>
+---
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="Slack webhook verification fails" icon="webhook">
+    Verify that the Request URL in your Slack app matches the unique Slack Webhook URL generated by BotSmith.
+
+    Confirm that you have saved your integration and enabled events in Slack.
+
+    If you configured a signing secret, check that it matches your Slack application's current signing secret.
+  </Accordion>
+
+  <Accordion title="The bot does not respond in channels" icon="message-circle">
+    Check the following:
+
+    - The bot has been invited to the channel.
+    - The required bot token scopes have been added.
+    - The corresponding message event has been subscribed.
+    - **Enable Integration** is toggled on in BotSmith.
+    - Your BotSmith agent is set to **Active**.
+
+    Also check your configured Response Mode and mention the bot if required.
+  </Accordion>
+
+  <Accordion title="The bot cannot access private channels" icon="lock">
+    Confirm that your Slack application includes the following scope:
+
+    ```text
+    groups:history
+    ```
+
+    Verify that the following bot event is subscribed:
+
+    ```text
+    message.groups
+    ```
+
+    Invite the bot to the private channel and test again.
+  </Accordion>
+
+  <Accordion title="Direct messages receive no response" icon="messages-square">
+    Confirm that your Slack application has the required scope:
+
+    ```text
+    im:history
+    ```
+
+    Check that the following event is subscribed:
+
+    ```text
+    message.im
+    ```
+
+    Verify that you are messaging the correct Slack bot.
+  </Accordion>
+
+  <Accordion title="Permissions were updated but the bot still does not work" icon="refresh-cw">
+    Open your Slack application and navigate to **OAuth & Permissions**.
+
+    If Slack requests reinstallation, reinstall your application and approve the updated permissions.
+
+    If your bot token has changed, update the Bot Token field in BotSmith and click **Save Integration**.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## Integration checklist
+
+Before making your Slack integration available to your team, confirm that:
+
+- Your Slack application has been created.
+- All four bot token scopes are configured.
+- The application is installed in your workspace.
+- Your Bot User OAuth Token is configured in BotSmith.
+- Your signing secret has been configured if applicable.
+- Your Slack webhook URL is registered and verified.
+- All three message events are subscribed.
+- The BotSmith integration is enabled.
+- Your bot has been invited to the appropriate channels.
+- A test conversation has completed successfully.
+
+## Explore more
+
+<CardGroup cols={2}>
+  <Card title="Agent configuration" icon="settings" href="/agents/configuration">
+    Customise your agent's instructions, personality and response behaviour.
+  </Card>
+
+  <Card title="Training sources" icon="database" href="/agents/training-sources">
+    Connect the business knowledge your team needs to access.
+  </Card>
+
+  <Card title="WhatsApp integration" icon="message-circle" href="/integrations/whatsapp">
+    Connect your AI agent to WhatsApp Business conversations.
+  </Card>
+
+  <Card title="Analytics dashboard" icon="chart-bar" href="/analytics/dashboard">
+    Explore agent conversations and engagement metrics.
+  </Card>
+</CardGroup>
