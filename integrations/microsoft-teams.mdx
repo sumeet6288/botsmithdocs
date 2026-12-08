@@ -1,79 +1,509 @@
 ---
-title: "Deploy Your BotSmith AI Chatbot in Microsoft Teams"
+title: "Connect to Microsoft Teams"
 sidebarTitle: "Microsoft Teams"
-description: "Connect BotSmith to Microsoft Teams via Azure Bot Service so your agent can respond to messages in Teams channels and one-on-one chats."
+description: "Bring your BotSmith AI agent into Microsoft Teams through Azure Bot Service, cloud messaging endpoints and secure application credentials."
+icon: "users-round"
 ---
 
-BotSmith integrates with Microsoft Teams through Azure Bot Service. Once connected, your BotSmith agent can respond to messages in Teams channels and one-on-one chats — giving your team an AI assistant inside the tools they already use every day.
+Bring AI-powered assistance directly into your organisation's Microsoft Teams workspace.
 
-## Prerequisites
+BotSmith integrates with Microsoft Teams through Azure Bot Service, allowing your AI agent to respond to messages in Teams channels and one-on-one conversations.
 
-Before you begin, make sure you have:
+## How it works
 
-- A **Microsoft Azure account** with permission to create resources. Sign up at [azure.microsoft.com](https://azure.microsoft.com) if you don't have one.
-- **Microsoft Teams admin permissions** to install apps in your organization's Teams environment (or use a personal Teams account for testing).
+```mermaid
+flowchart TD
+    A["Microsoft Teams"] <--> B["Azure Bot Service"]
+    B <--> C["BotSmith Messaging Endpoint"]
+    C <--> D["BotSmith AI Agent"]
+    D <--> E["Knowledge Base"]
 
-## Step 1: Register an Azure Bot
+    classDef node fill:#FAF7FF,stroke:#C4B5FD,color:#4C1D95
+    classDef agent fill:#F3E8FF,stroke:#7C3AED,color:#6D28D9,stroke-width:2px
 
-1. Sign in to the [Azure portal](https://portal.azure.com).
-2. In the search bar, type **Azure Bot** and select it from the results.
-3. Click **Create** and fill in the resource details (subscription, resource group, bot handle, and region).
-4. Under **Microsoft App ID**, choose **Create new Microsoft App ID**.
-5. Click **Review + Create**, then **Create**.
-6. Once deployment is complete, open the new Azure Bot resource.
-7. Go to **Configuration** and note the **Microsoft App ID** — this is your Bot App ID.
-8. Click **Manage** next to the App ID to open the App Registration. Go to **Certificates & secrets → New client secret**, add a description, and click **Add**. Copy the secret **Value** immediately — it will not be shown again. This is your App Password.
+    class A,B,C,E node
+    class D agent
+```
 
-## Step 2: Connect to BotSmith
+<CardGroup cols={2}>
+  <Card title="Team channels" icon="users-round">
+    Make your AI agent available within shared team conversations.
+  </Card>
+
+  <Card title="One-on-one chats" icon="message-circle">
+    Allow team members to interact directly with your AI assistant.
+  </Card>
+
+  <Card title="Azure connectivity" icon="cloud">
+    Connect Microsoft Teams to your agent through Azure Bot Service.
+  </Card>
+
+  <Card title="Connected knowledge" icon="database">
+    Use your agent's existing training sources to answer relevant business questions.
+  </Card>
+</CardGroup>
+
+## Before you connect
+
+Make sure you have the required accounts and permissions.
+
+<CardGroup cols={3}>
+  <Card title="Microsoft Azure" icon="cloud" href="https://portal.azure.com">
+    An Azure account with permission to create and configure resources.
+  </Card>
+
+  <Card title="Microsoft Teams" icon="users-round" href="https://admin.teams.microsoft.com">
+    A Teams environment with permission to install custom applications.
+  </Card>
+
+  <Card title="BotSmith agent" icon="bot">
+    An existing AI agent ready to connect to Microsoft Teams.
+  </Card>
+</CardGroup>
+
+<Note>
+  If your organisation restricts custom Teams applications, contact your Microsoft Teams administrator before proceeding.
+</Note>
+
+---
+
+## Deployment roadmap
+
+Complete the following four stages to connect your BotSmith agent to Microsoft Teams.
+
+<AccordionGroup>
+  <Accordion title="01 — Register an Azure Bot" defaultOpen icon="cloud">
+    Create an Azure Bot resource to connect Microsoft Teams with your BotSmith agent.
+
+    <Steps>
+      <Step title="Open the Azure portal">
+        Sign in to the [Azure portal](https://portal.azure.com).
+
+        Search for **Azure Bot** using the search bar.
+      </Step>
+      <Step title="Create your Azure Bot">
+        Select **Azure Bot** and click **Create**.
+
+        Configure the resource details:
+
+        - Subscription
+        - Resource group
+        - Bot handle
+        - Region or location, where applicable
+      </Step>
+      <Step title="Configure the Microsoft App ID">
+        Create a new Microsoft App ID using the available registration options.
+
+        Select an application type compatible with your BotSmith integration.
+
+        For a new single-tenant registration, retain your Microsoft Entra Tenant ID.
+      </Step>
+      <Step title="Deploy your Azure resource">
+        Click **Review + Create**, then click **Create**.
+
+        After deployment completes, open your Azure Bot resource.
+      </Step>
+      <Step title="Copy your Bot App ID">
+        Open **Configuration**.
+
+        Locate and copy your **Microsoft App ID**.
+
+        This is the Bot App ID required by BotSmith.
+      </Step>
+      <Step title="Generate your App Password">
+        Click **Manage** next to the Microsoft App ID, or open the associated Microsoft Entra app registration.
+
+        Navigate to:
+
+        **Certificates & secrets → New client secret**
+
+        Enter a description, select an expiry period and click **Add**.
+
+        Copy the generated client secret **Value** immediately.
+      </Step>
+    </Steps>
+
+    <Warning>
+      Copy the client secret Value, not the Secret ID. The secret Value will not be displayed again after leaving the page.
+
+      Keep this credential private and never expose it in screenshots, public documentation or client-side code.
+    </Warning>
+
+    <Note>
+      Microsoft discontinued new registrations using the legacy multi-tenant Azure Bot type after July 31, 2025. Confirm that your selected Azure identity type is supported by BotSmith.
+    </Note>
+  </Accordion>
+
+  <Accordion title="02 — Connect your BotSmith agent" icon="plug">
+    Open your BotSmith chatbot editor.
+
+    <Steps>
+      <Step title="Open Integrations">
+        Select the **Integrations** tab inside your agent builder.
+      </Step>
+      <Step title="Configure Microsoft Teams">
+        Locate the **Microsoft Teams** integration card and click **Setup**.
+      </Step>
+      <Step title="Enter your Azure credentials">
+        Complete the integration fields using the credentials from your Azure Bot resource.
+      </Step>
+    </Steps>
+
+    ### Integration credentials
+
+    <Tabs>
+      <Tab title="Bot App ID" icon="fingerprint">
+        **Required**
+
+        Enter the Microsoft App ID associated with your Azure Bot resource.
+
+        ### Where to find it
+
+        1. Open your Azure Bot resource.
+        2. Navigate to **Configuration**.
+        3. Locate **Microsoft App ID**.
+        4. Copy the value into the Bot App ID field in BotSmith.
+
+        Example format:
+
+        ```text
+        xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
+        ```
+      </Tab>
+      <Tab title="App Password" icon="key">
+        **Required**
+
+        Enter the client secret Value generated for your Microsoft Entra application.
+
+        ### Where to find it
+
+        1. Open your associated App Registration.
+        2. Navigate to **Certificates & secrets**.
+        3. Create a client secret if required.
+        4. Copy its Value into the App Password field in BotSmith.
+
+        <Warning>
+          Never share your App Password publicly.
+
+          If you lose the secret Value, generate a replacement and update your BotSmith integration.
+        </Warning>
+      </Tab>
+      <Tab title="Tenant ID" icon="building-2">
+        **Optional field in BotSmith**
+
+        The Tenant ID identifies your organisation's Microsoft Entra directory, previously known as Azure Active Directory.
+
+        ### Where to find it
+
+        1. Open the Azure portal.
+        2. Navigate to **Microsoft Entra ID**.
+        3. Open **Overview**.
+        4. Copy your **Tenant ID**.
+        5. Paste it into the Tenant ID field in BotSmith.
+
+        Example format:
+
+        ```text
+        xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
+        ```
+
+        <Note>
+          For single-tenant bot registrations, provide the corresponding Tenant ID. Leaving this field empty does not automatically enable cross-tenant access.
+        </Note>
+      </Tab>
+    </Tabs>
+
+    ### Save your connection
+
+    Click **Save Integration** to store your configuration.
+
+    BotSmith displays your unique **Teams Messaging Endpoint URL**.
+
+    Copy this URL for the next stage.
+
+    Toggle **Enable Integration** on.
+  </Accordion>
+
+  <Accordion title="03 — Configure Azure messaging" icon="webhook">
+    Configure Azure to forward incoming Teams messages to your BotSmith AI agent.
+
+    <Steps>
+      <Step title="Open your Azure Bot">
+        Return to the [Azure portal](https://portal.azure.com) and open your Azure Bot resource.
+      </Step>
+      <Step title="Open Configuration">
+        Navigate to the **Configuration** section.
+      </Step>
+      <Step title="Register your messaging endpoint">
+        Locate the **Messaging endpoint** field.
+
+        Paste the Teams Messaging Endpoint URL generated by BotSmith.
+      </Step>
+      <Step title="Apply your configuration">
+        Click **Apply** to save the messaging endpoint.
+      </Step>
+      <Step title="Enable the Microsoft Teams channel">
+        Open **Channels** in your Azure Bot resource.
+
+        Select **Microsoft Teams**, review and accept any required terms, and apply the appropriate channel configuration.
+      </Step>
+    </Steps>
+
+    <Note>
+      Copy your exact messaging endpoint directly from BotSmith. Do not manually construct or modify the generated URL.
+    </Note>
+
+    <Card title="Microsoft Teams channel configuration" icon="external-link" href="https://learn.microsoft.com/en-us/azure/bot-service/channel-connect-teams">
+      View Microsoft's official instructions for connecting an Azure bot to Teams.
+    </Card>
+  </Accordion>
+
+  <Accordion title="04 — Deploy your bot to Microsoft Teams" icon="users-round">
+    Make your configured AI agent available to team members.
+
+    Your bot must be associated with an installable Teams application before users can add it to their teams or chats.
+
+    If the Teams application has not been created, configure its app manifest and package using the Teams Developer Portal. Reference the Microsoft App ID of your Azure Bot and configure the intended conversation scopes.
+
+    <Tabs>
+      <Tab title="Admin centre" icon="shield-check">
+        Install or approve your Teams application through the organisation's administration interface.
+
+        1. Open the [Microsoft Teams admin center](https://admin.teams.microsoft.com).
+        2. Navigate to **Teams apps → Manage apps**.
+        3. Locate your registered Teams application by name.
+        4. Approve or make the application available according to your organisation's policies.
+        5. Install the application into the permitted team or chat using Teams.
+      </Tab>
+      <Tab title="Teams application" icon="monitor">
+        Add your configured bot directly through Microsoft Teams.
+
+        1. Open Microsoft Teams.
+        2. Navigate to **Apps**.
+        3. Search for your available Teams application.
+        4. Select the application.
+        5. Add it to your preferred team or chat.
+
+        If the application is not listed, an authorised custom app upload or administrator approval may be required.
+      </Tab>
+    </Tabs>
+
+    <Card title="Teams Developer Portal" icon="external-link" href="https://dev.teams.microsoft.com">
+      Configure your Teams application and prepare its installation package.
+    </Card>
+
+    <Card title="Install a custom Teams application" icon="external-link" href="https://learn.microsoft.com/en-us/microsoftteams/platform/concepts/deploy-and-publish/apps-upload">
+      Learn how to upload and install custom applications in Microsoft Teams.
+    </Card>
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## Configuration reference
+
+Use this reference to understand which values connect Azure, BotSmith and Microsoft Teams.
+
+| Configuration | Where to find it | Where to enter it |
+| --- | --- | --- |
+| Microsoft App ID | Azure Bot → Configuration | BotSmith → Bot App ID |
+| Client secret Value | App Registration → Certificates & secrets | BotSmith → App Password |
+| Tenant ID | Microsoft Entra ID → Overview | BotSmith → Tenant ID |
+| Teams Messaging Endpoint URL | BotSmith → Microsoft Teams integration | Azure Bot → Messaging endpoint |
+
+<Note>
+  The Microsoft App ID identifies your Azure bot's application registration. It is not necessarily the same as the Teams app package ID.
+</Note>
+
+---
+
+## Test your integration
+
+After installing your application in Microsoft Teams, verify that your BotSmith agent receives messages and responds correctly.
+
+<Tabs>
+  <Tab title="Direct conversation" icon="message-circle">
+    ### Test a one-on-one chat
+
+    1. Open Microsoft Teams.
+    2. Locate your installed bot.
+    3. Open a direct conversation.
+    4. Send a question related to your agent's knowledge base.
+    5. Confirm that your agent responds.
+
+    **Example question**
+
+    How do I configure my AI agent?
+  </Tab>
+  <Tab title="Team channel" icon="users-round">
+    ### Test a channel conversation
+
+    1. Open a team where your bot has been installed.
+    2. Navigate to an accessible channel.
+    3. Mention your bot in a message.
+    4. Ask a question related to your knowledge base.
+    5. Confirm that your agent responds in Teams.
+
+    **Example question**
+
+    @BotSmith How do I configure my AI agent?
+  </Tab>
+</Tabs>
+
+Your BotSmith agent should respond within a few seconds when the integration is correctly configured.
+
+### Example response
+
+Your agent might respond with:
+
+> Open your BotSmith dashboard, select your agent and navigate to Settings. From there, you can customise your AI model, persona and response behaviour.
+
+<Note>
+  This is an illustrative conversation. Actual responses depend on your agent's training sources and configured instructions.
+</Note>
+
+---
+
+## Maintain your integration
+
+Keep your Azure credentials and BotSmith connection up to date.
+
+<CardGroup cols={2}>
+  <Card title="Credential management" icon="key">
+    Monitor your application secret's expiry date and replace it before it expires.
+  </Card>
+
+  <Card title="Integration availability" icon="activity">
+    Verify that your integration is enabled and your AI agent is Active.
+  </Card>
+</CardGroup>
+
+### Replace an expired App Password
 
 <Steps>
-  <Step title="Open the Integrations tab">
-    In the BotSmith chatbot editor, click the **Integrations** tab.
-  </Step>
-  <Step title="Open Microsoft Teams configuration">
-    Find the **Microsoft Teams** card and click **Setup**.
-  </Step>
-  <Step title="Enter your Azure Bot credentials">
-    Fill in the following fields:
+  <Step title="Create a replacement secret">
+    Open your Microsoft Entra app registration.
 
-    - **Bot App ID** — Paste the Microsoft App ID from your Azure Bot resource's **Configuration** page.
-    - **App Password** — Paste the client secret value you copied from the App Registration.
-    - **Tenant ID** *(optional)* — Your Azure Active Directory tenant ID. Find it in the Azure portal under **Azure Active Directory → Overview**. Leave blank to allow the bot to work across multiple tenants.
+    Navigate to **Certificates & secrets** and create a new client secret.
   </Step>
-  <Step title="Save the integration">
-    Click **Save Integration**. The integration panel displays your **Teams Messaging Endpoint URL** — copy it for the next step.
+  <Step title="Update BotSmith">
+    Open your Microsoft Teams integration settings.
+
+    Replace the existing App Password with the new client secret Value.
   </Step>
-  <Step title="Enable the integration">
-    Toggle **Enable Integration** on.
+  <Step title="Save your integration">
+    Click **Save Integration**.
+
+    Confirm that the integration remains enabled.
+  </Step>
+  <Step title="Test your connection">
+    Send another message to your agent in Microsoft Teams and confirm that the connection works.
   </Step>
 </Steps>
 
-## Step 3: Set the Messaging Endpoint in Azure
+---
 
-Tell Azure where to forward incoming Teams messages.
+## Troubleshooting
 
-1. In the Azure portal, open your **Azure Bot** resource.
-2. Go to **Configuration**.
-3. In the **Messaging endpoint** field, paste the BotSmith Teams webhook URL shown in the integration panel.
-4. Click **Apply**.
+Use the following checks if your Microsoft Teams integration is not working as expected.
 
-## Step 4: Add the Bot to Teams
+<AccordionGroup>
+  <Accordion title="My Teams bot is not responding" icon="message-circle">
+    Verify that:
 
-1. In the [Microsoft Teams admin center](https://admin.teams.microsoft.com), go to **Teams apps → Manage apps**.
-2. Search for your bot by name (the bot handle you registered in Azure).
-3. Install the bot into the team or chat where you want it active.
+    - The Microsoft Teams integration is enabled in BotSmith.
+    - Your AI agent is set to **Active**.
+    - Your Azure Bot credentials are correct.
+    - The messaging endpoint matches the URL generated by BotSmith.
+    - The Microsoft Teams channel is enabled in Azure.
+    - Your Teams application is installed in the relevant team or chat.
 
-Alternatively, in the Microsoft Teams app, open the **Apps** section, search for your bot by name, and add it to a team or chat directly.
+    Send another test message after checking these settings.
+  </Accordion>
 
-Once installed, team members can open a direct chat with the bot or mention it in a channel to start a conversation.
+  <Accordion title="The messaging endpoint is incorrect" icon="webhook">
+    Open your Microsoft Teams integration in BotSmith.
 
-## Testing the Integration
+    Copy the current Teams Messaging Endpoint URL.
 
-After adding the bot to Teams, send it a direct message or mention it in a channel. Your BotSmith agent should reply within a few seconds.
+    Return to your Azure Bot resource and open **Configuration**.
 
-If the bot does not respond, check that:
+    Replace the existing Messaging endpoint with the exact URL copied from BotSmith and click **Apply**.
+  </Accordion>
 
-- The **Messaging endpoint** in Azure matches the URL shown in BotSmith exactly.
-- The **Bot App ID** and **App Password** you entered in BotSmith are correct and have not expired.
-- The integration is toggled **on** in BotSmith.
-- Your chatbot is set to **Active** in BotSmith settings.
+  <Accordion title="My App Password is invalid or expired" icon="key">
+    Open the associated Microsoft Entra app registration.
+
+    Navigate to **Certificates & secrets** and verify whether your client secret is still valid.
+
+    If the secret has expired or is unavailable, create a replacement.
+
+    Update the App Password field in BotSmith using the new secret Value and save your integration.
+  </Accordion>
+
+  <Accordion title="I cannot find my Tenant ID" icon="building-2">
+    Open the Azure portal and navigate to:
+
+    **Microsoft Entra ID → Overview**
+
+    Locate your Tenant ID and copy it into the corresponding BotSmith integration field.
+
+    Make sure it belongs to the directory associated with your Azure Bot registration.
+  </Accordion>
+
+  <Accordion title="My bot does not appear in Microsoft Teams" icon="users-round">
+    Confirm that:
+
+    - The Microsoft Teams channel is enabled on your Azure Bot.
+    - A Teams application referencing your bot has been configured.
+    - Your organisation permits the application to be installed.
+    - Any required application approval has been completed.
+
+    Contact your Teams administrator if application installation is restricted.
+  </Accordion>
+
+  <Accordion title="The bot works in direct chats but not in channels" icon="lock">
+    Check that the Teams application supports the team conversation scope.
+
+    Verify that the application is installed in the relevant team.
+
+    Mention your bot directly in a channel message and check whether it responds.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## Integration checklist
+
+Before making your AI agent available to your organisation, confirm that:
+
+- Your Azure Bot resource has been created.
+- The Microsoft App ID is configured in BotSmith.
+- Your App Password is valid.
+- Your Tenant ID is configured where required.
+- The BotSmith integration is saved and enabled.
+- Your messaging endpoint is registered in Azure.
+- The Microsoft Teams channel is enabled.
+- Your Teams application is configured and installed.
+- Your BotSmith agent is set to Active.
+- A test conversation has completed successfully.
+
+## Explore more
+
+<CardGroup cols={2}>
+  <Card title="Agent configuration" icon="settings" href="/agents/configuration">
+    Define your agent's instructions, personality and response behaviour.
+  </Card>
+
+  <Card title="Training sources" icon="database" href="/agents/training-sources">
+    Connect relevant business knowledge to your AI assistant.
+  </Card>
+
+  <Card title="Slack integration" icon="slack" href="/integrations/slack">
+    Bring your AI agent into your team's Slack workspace.
+  </Card>
+
+  <Card title="Discord integration" icon="gamepad-2" href="/integrations/discord">
+    Connect your AI agent to Discord community conversations.
+  </Card>
+</CardGroup>
