@@ -1,86 +1,162 @@
 ---
-title: "BotSmith Account Setup, Sign-In, and Profile Settings"
+title: "Manage your BotSmith account"
 sidebarTitle: "Account Setup"
-description: "Learn how to create your BotSmith account with Google OAuth, sign in securely, update your profile name and email, and manage account settings."
+description: "Everything you need to access, personalise and secure your BotSmith account."
+icon: "circle-user"
 ---
 
-This guide covers everything you need to get your BotSmith account up and running — from registering for the first time to keeping your profile information current.
+<Card title="Simple and secure authentication" icon="shield-check">
+  BotSmith uses Google OAuth for secure authentication. Access your account using your Google credentials, without creating or managing a separate password.
+</Card>
 
-## Creating Your Account
+## Access your account
 
-BotSmith uses Google OAuth as its sole sign-up method, so you need a Google account to get started.
+Whether you are getting started, returning to BotSmith or recovering access, select an option below.
 
-<Steps>
-  <Step title="Go to the sign-up page">
-    Visit [botsmith.ai/signup](https://botsmith.ai/signup).
-  </Step>
-  <Step title="Sign in with Google">
-    Click **Continue with Google** and select the Google account you want to associate with BotSmith.
-  </Step>
-  <Step title="Grant permissions">
-    Grant the requested permissions. BotSmith uses your Google profile to populate your name and email address automatically.
-  </Step>
-  <Step title="Start building">
-    You'll land on your dashboard, ready to create your first agent.
-  </Step>
-</Steps>
+<Tabs>
+  <Tab title="Sign up" icon="user-plus">
+    ### Create your account
 
-<Note>
-  BotSmith authenticates through Google at sign-up. You must complete the Google OAuth flow before you can create or manage agents.
-</Note>
+    You only need a Google account to get started.
 
-## Signing In
+    <Steps>
+      <Step title="Open BotSmith">
+        Visit the BotSmith sign-up page.
+      </Step>
+      <Step title="Connect your Google account">
+        Click **Continue with Google** and choose the Google account you want to associate with BotSmith.
+      </Step>
+      <Step title="Grant permissions">
+        Approve the requested permissions. BotSmith automatically uses your Google profile to populate your name and email address.
+      </Step>
+      <Step title="Start building">
+        You will arrive at your dashboard, ready to create your first AI agent.
+      </Step>
+    </Steps>
 
-Because BotSmith uses Google OAuth, there are no separate passwords to manage.
+    <Card title="Create your account" icon="arrow-up-right-from-square" href="https://botsmith.ai/signup">
+      Get started with BotSmith.
+    </Card>
 
-1. Go to [botsmith.ai/signin](https://botsmith.ai/signin).
-2. Click **Continue with Google**.
-3. Select your Google account. If your browser already has an active Google session, you'll be signed in immediately.
+    <Note>
+      Complete the Google OAuth authentication process before creating or managing agents.
+    </Note>
+  </Tab>
+  <Tab title="Sign in" icon="right-to-bracket">
+    ### Welcome back
+
+    Access your existing BotSmith account in three simple steps.
+
+    1. Visit the BotSmith sign-in page.
+    2. Click **Continue with Google**.
+    3. Select the Google account associated with your BotSmith account.
+
+    If your browser already has an active Google session, you may be signed in immediately.
+
+    <Card title="Sign in to BotSmith" icon="arrow-up-right-from-square" href="https://botsmith.ai/signin">
+      Access your dashboard and manage your AI agents.
+    </Card>
+  </Tab>
+  <Tab title="Recover access" icon="key">
+    ### Recover your account
+
+    BotSmith does not have a separate password reset process because authentication is handled through Google.
+
+    If you have lost access to your Google account:
+
+    1. Visit [Google Accounts](https://accounts.google.com).
+    2. Select **Forgot password?**.
+    3. Follow Google's account recovery instructions.
+    4. Return to BotSmith and select **Continue with Google**.
+
+    <Card title="Recover your Google account" icon="arrow-up-right-from-square" href="https://accounts.google.com/signin/recovery">
+      Restore access to your Google account.
+    </Card>
+
+    If you can access your Google account but still cannot sign in to BotSmith, there may be another authentication issue.
+  </Tab>
+</Tabs>
 
 <Tip>
-  Signing in with Google means your Google account's existing security settings — including two-factor authentication — automatically protect your BotSmith account.
+  Keep two-factor authentication enabled on your Google account for an additional layer of security.
 </Tip>
 
-## Recovering Access
+---
 
-Because BotSmith authenticates exclusively through Google, there is no separate BotSmith password to reset. If you can't sign in, the issue is with your Google account credentials.
+## Personalise your profile
 
-To recover access:
+Manage your personal information directly from **Account Settings**.
 
-1. Visit [accounts.google.com](https://accounts.google.com) and click **Forgot password?**.
-2. Follow Google's account recovery steps.
-3. Once your Google account is restored, return to BotSmith and sign in with **Continue with Google** as normal.
+<CardGroup cols={2}>
+  <Card title="Display name" icon="user">
+    Update the name associated with your BotSmith account.
+  </Card>
 
-## Updating Your Profile
+  <Card title="Email address" icon="envelope">
+    Manage your account's associated email address.
+  </Card>
+</CardGroup>
 
-You can update your display name and email address from Account Settings at any time.
+### Update your information
 
-1. Click your profile avatar in the top-right corner of any page.
-2. Select **Account Settings**.
-3. Under **Profile Information**, update your **Name** in the text field and click **Save changes**.
+<Tabs>
+  <Tab title="Change name" icon="user">
+    1. Click your profile avatar in the top-right corner.
+    2. Select **Account Settings**.
+    3. Locate **Profile Information**.
+    4. Enter your preferred name in the **Name** field.
+    5. Click **Save changes**.
+  </Tab>
+  <Tab title="Change email" icon="envelope">
+    1. Open **Account Settings**.
+    2. Scroll to the **Email** section.
+    3. Enter your new email address.
+    4. Click **Save**.
+  </Tab>
+</Tabs>
 
-To update the email address associated with your account:
+<Card title="Automatic profile avatar" icon="circle-user">
+  Your profile avatar is automatically generated using the first letter of your name. No image upload is required.
+</Card>
 
-1. In **Account Settings**, scroll to the **Email** section.
-2. Enter your new email address and click **Save**.
+---
 
-<Note>
-  Your profile avatar is generated automatically from the initial letter of your name — no image upload is required.
-</Note>
+## Developer access
 
-## Deleting Your Account
+Connect BotSmith to your own applications, backend services and automated workflows using API access tokens.
 
-You can permanently delete your BotSmith account from Account Settings. This action removes all your agents, training sources, conversation history, and profile data and cannot be undone.
+<Card title="API access tokens" icon="key" href="/api-reference/authentication">
+  Learn how to generate and manage secure API tokens without exposing your Google credentials.
+</Card>
 
-1. In **Account Settings**, scroll to the **Danger Zone** section.
-2. Click **Delete Account** and confirm when prompted.
+API tokens can be used to:
 
-<Warning>
-  Deleting your account is permanent. All agents, uploaded sources, and conversation history will be removed immediately and cannot be recovered.
-</Warning>
+- Query your AI agents programmatically.
+- Automate training source management.
+- Integrate BotSmith into your own applications.
 
-## API Access Tokens
+---
 
-If you want to integrate BotSmith programmatically — for example, to query your agent from a backend service or automate training source management — you can generate API access tokens.
+## Danger zone
 
-Tokens give your scripts and applications secure access to BotSmith's API without exposing your Google credentials. To learn how to create and manage tokens, see the [Authentication](/api-reference/authentication) reference.
+<Accordion title="Permanently delete your account" icon="trash">
+  You can permanently remove your BotSmith account from Account Settings.
+
+  Deleting your account removes:
+
+  - All AI agents
+  - Uploaded files and training sources
+  - Conversation history
+  - Account and profile data
+
+  ### How to delete your account
+
+  1. Open **Account Settings**.
+  2. Scroll to the **Danger Zone** section.
+  3. Click **Delete Account**.
+  4. Confirm your decision when prompted.
+
+  <Warning>
+    Account deletion is permanent. Your agents, training sources, conversation history and profile data cannot be recovered after deletion.
+  </Warning>
+</Accordion>

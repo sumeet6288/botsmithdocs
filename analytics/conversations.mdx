@@ -1,111 +1,550 @@
 ---
-title: "Browse and Search Agent Chat Conversations in BotSmith"
+title: "Explore your agent conversations"
 sidebarTitle: "Conversations"
-description: "Browse every conversation your BotSmith agents have had, read full message transcripts, and retrieve conversation data programmatically via the REST API."
+description: "Browse conversation history, review complete chat transcripts, understand session metadata and retrieve conversation data through the BotSmith REST API."
+icon: "messages-square"
 ---
 
-BotSmith stores every conversation your agents have. From the Conversations view in your agent builder, you can browse conversation history, read full transcripts, and monitor response quality.
+Understand every conversation your AI agent has with your visitors.
 
-## Accessing Conversations
+BotSmith stores conversation history so you can review visitor questions, inspect your agent's responses and identify opportunities to improve your customer experience.
+
+<CardGroup cols={2}>
+  <Card title="Conversation history" icon="history" href="#access-your-conversations">
+    Browse previous chat sessions for an individual AI agent.
+  </Card>
+
+  <Card title="Message transcripts" icon="messages-square" href="#read-conversation-transcripts">
+    Review visitor messages and AI-generated responses.
+  </Card>
+
+  <Card title="Session information" icon="database" href="#conversation-metadata">
+    Understand visitor details, conversation status and ratings.
+  </Card>
+
+  <Card title="Developer access" icon="code" href="#conversations-api">
+    Retrieve conversation history and messages programmatically.
+  </Card>
+</CardGroup>
+
+## Access your conversations
 
 <Steps>
-  <Step title="Open the agent builder">
-    Navigate to your agent from the **Dashboard** and click to open it.
+  <Step title="Open your AI agent">
+    Navigate to your BotSmith **Dashboard**.
+
+    Select the agent whose conversation history you want to explore.
   </Step>
-  <Step title="Click the Conversations tab">
-    Select **Conversations** in the top navigation of the agent builder.
+  <Step title="Open Conversations">
+    Select the **Conversations** tab in the top navigation of the agent builder.
+  </Step>
+  <Step title="Select a conversation">
+    Browse the available conversation sessions.
+
+    Conversations are sorted by most recent first.
+
+    Each row displays a preview of the first visitor message alongside the session timestamp.
+  </Step>
+  <Step title="Review the conversation">
+    Click any conversation to open its complete message transcript.
   </Step>
 </Steps>
 
-A list of all chat sessions for that agent appears, sorted by most recent first. Each row shows a short preview of the first user message alongside the session timestamp.
+---
 
-## Reading a Transcript
+## Read conversation transcripts
 
-Click any conversation in the list to open the full message exchange. The transcript view displays:
+The transcript view displays the full exchange between a visitor and your BotSmith AI agent in chronological order.
 
-- **User messages** — aligned to the right, showing exactly what visitors typed.
-- **Agent responses** — aligned to the left, showing exactly what your agent replied.
+<CardGroup cols={2}>
+  <Card title="Visitor messages" icon="user">
+    Messages are aligned to the right.
 
-Scroll through the thread from top to bottom to follow the conversation in chronological order.
+    Review exactly what the visitor submitted during the conversation.
+  </Card>
 
-## Conversation Metadata
+  <Card title="Agent responses" icon="bot">
+    Responses are aligned to the left.
 
-Every conversation entry surfaces the following fields:
+    Review exactly what your AI agent replied.
+  </Card>
+</CardGroup>
 
-| Field | Description |
-|---|---|
-| **id** | Unique conversation identifier |
-| **chatbot_id** | The agent this conversation belongs to |
-| **session_id** | The visitor's browser session identifier (if available) |
-| **user_name** | The visitor's name, if provided during the chat |
-| **user_email** | The visitor's email address, if provided during the chat |
-| **status** | Conversation status: `active`, `resolved`, or `escalated` |
-| **rating** | Optional 1–5 star rating submitted by the visitor |
-| **created_at** | Timestamp when the first message was sent |
-| **updated_at** | Timestamp of the most recent message |
-| **message_count** | Total number of messages exchanged in this session |
+### Example transcript
 
-## Understanding Conversation IDs
+<Frame caption="Illustrative conversation between a visitor and a BotSmith AI agent.">
+  <CardGroup cols={1}>
+    <Card title="Jane Smith" icon="user">
+      **Visitor message**
 
-Each conversation is assigned a unique identifier. This ID is:
+      What are your business hours?
 
-- Used as the path parameter when querying conversations and messages via the REST API.
-- Included in webhook payloads when you configure outbound webhooks for your agent.
+      10:30:00 AM
+    </Card>
 
-Keep the conversation ID handy whenever you need to reference a specific session in integrations or support queries.
+    <Card title="BotSmith Assistant" icon="bot">
+      **Agent response**
 
-## API Access to Conversations
+      We're open Monday–Friday, 9 AM to 6 PM EST.
 
-You can retrieve conversations and their messages programmatically using the BotSmith REST API. See the [Chat API Reference](/api-reference/chat) for full request and response schemas.
+      10:30:02 AM
+    </Card>
+  </CardGroup>
+</Frame>
 
-To fetch all conversations for a specific agent, send a `GET` request with your bearer token:
+Scroll through the transcript from top to bottom to follow the complete conversation in chronological order.
 
-```bash
-curl -H "Authorization: Bearer YOUR_TOKEN" \
-  "https://app.botsmith.ai/api/chat/conversations/YOUR_CHATBOT_ID"
+<Note>
+  The conversation above is an illustrative example, not actual visitor data. Your agent's responses depend on its training sources and configured instructions.
+</Note>
+
+### Review response quality
+
+Use conversation transcripts to understand:
+
+- Which questions visitors are asking.
+- Whether your agent provides relevant answers.
+- Where additional training information may be needed.
+- How your agent handles common customer enquiries.
+- Whether instructions and responses are consistent.
+
+<Tip>
+  Review conversations alongside your agent's most frequently asked questions in Analytics to identify useful additions to your knowledge base.
+</Tip>
+
+---
+
+## Conversation status
+
+Every conversation has a status field that can contain one of the following values.
+
+<CardGroup cols={3}>
+  <Card title="Active" icon="activity">
+    `active`
+
+    Active conversation status.
+  </Card>
+
+  <Card title="Resolved" icon="circle-check">
+    `resolved`
+
+    Resolved conversation status.
+  </Card>
+
+  <Card title="Escalated" icon="arrow-up-right">
+    `escalated`
+
+    Escalated conversation status.
+  </Card>
+</CardGroup>
+
+These values are available through the conversation metadata and REST API.
+
+<Note>
+  Conversation status is separate from the Active, Inactive or Draft status of your AI agent.
+</Note>
+
+---
+
+## Conversation metadata
+
+Each conversation contains information about the session, associated agent, visitor and message activity.
+
+Explore the following categories to understand the available metadata fields.
+
+<Tabs>
+  <Tab title="Identifiers" icon="fingerprint">
+    ### Conversation identifiers
+
+    | Field | Description |
+    | --- | --- |
+    | `id` | Unique conversation identifier. |
+    | `chatbot_id` | The AI agent associated with this conversation. |
+    | `session_id` | The visitor's browser session identifier, if available. |
+
+    These identifiers help reference individual conversations and associate them with the correct agent.
+
+    **Example**
+
+    ```json
+    {
+      "id": "c1a2b3c4-d5e6-7890-abcd-ef1234567890",
+      "chatbot_id": "bot_abc123",
+      "session_id": "sess_xyz789"
+    }
+    ```
+  </Tab>
+  <Tab title="Visitor details" icon="user">
+    ### Visitor information
+
+    | Field | Description |
+    | --- | --- |
+    | `user_name` | Visitor's name, if provided during the conversation. |
+    | `user_email` | Visitor's email address, if provided during the conversation. |
+
+    **Example**
+
+    ```json
+    {
+      "user_name": "Jane Smith",
+      "user_email": "jane@example.com"
+    }
+    ```
+
+    <Note>
+      Visitor information may not be available for every conversation. These fields depend on the information provided during the chat.
+    </Note>
+  </Tab>
+  <Tab title="Status and rating" icon="star">
+    ### Conversation feedback
+
+    | Field | Description |
+    | --- | --- |
+    | `status` | Conversation status: `active`, `resolved`, or `escalated`. |
+    | `rating` | Optional visitor satisfaction rating from 1 to 5 stars. |
+
+    **Example**
+
+    ```json
+    {
+      "status": "active",
+      "rating": 5
+    }
+    ```
+
+    Ratings are available when visitors submit feedback after interacting with your AI agent.
+  </Tab>
+  <Tab title="Activity" icon="clock">
+    ### Conversation activity
+
+    | Field | Description |
+    | --- | --- |
+    | `created_at` | Timestamp when the first message was sent. |
+    | `updated_at` | Timestamp of the most recent message. |
+    | `message_count` | Total number of individual messages exchanged during the session. |
+
+    **Example**
+
+    ```json
+    {
+      "created_at": "2025-01-15T10:30:00Z",
+      "updated_at": "2025-01-15T10:45:00Z",
+      "message_count": 8
+    }
+    ```
+
+    Use these fields to understand when a conversation started, when it was last updated and how many messages it contains.
+  </Tab>
+</Tabs>
+
+---
+
+## Understanding conversation IDs
+
+Every conversation is assigned a unique identifier.
+
+Example conversation ID:
+
+```text
+c1a2b3c4-d5e6-7890-abcd-ef1234567890
 ```
 
-Replace `YOUR_TOKEN` with your API token from **Account → API Keys** and `YOUR_CHATBOT_ID` with the agent's ID, visible in the agent builder URL.
+The conversation ID connects a conversation session to its individual messages and external integration events.
 
-To fetch all messages within a specific conversation, use the conversation's ID:
+```mermaid
+flowchart TD
+    A["BotSmith AI Agent"] --> B["Conversation Session"]
+    B --> C["Conversation ID"]
+    C --> D["Message History"]
+    C --> E["REST API Requests"]
+    C --> F["Outbound Webhooks"]
 
-```bash
-curl -H "Authorization: Bearer YOUR_TOKEN" \
-  "https://app.botsmith.ai/api/chat/messages/YOUR_CONVERSATION_ID"
+    classDef node fill:#FAF7FF,stroke:#C4B5FD,color:#4C1D95
+    classDef primary fill:#F3E8FF,stroke:#7C3AED,color:#6D28D9,stroke-width:2px
+
+    class A,B,D,E,F node
+    class C primary
 ```
 
-<CodeGroup>
-```json Conversation list response (example)
-[
-  {
-    "id": "c1a2b3c4-d5e6-7890-abcd-ef1234567890",
-    "chatbot_id": "bot_abc123",
-    "session_id": "sess_xyz789",
-    "user_name": "Jane Smith",
-    "user_email": "jane@example.com",
-    "status": "active",
-    "rating": 5,
-    "created_at": "2025-01-15T10:30:00Z",
-    "updated_at": "2025-01-15T10:45:00Z",
-    "message_count": 8
-  }
-]
+<CardGroup cols={2}>
+  <Card title="REST API" icon="code">
+    Use the conversation ID as a path parameter when retrieving the messages belonging to a specific session.
+  </Card>
+
+  <Card title="Webhook events" icon="webhook">
+    Reference the conversation ID included in your agent's outgoing webhook payloads.
+  </Card>
+</CardGroup>
+
+<Tip>
+  Keep the relevant conversation ID available when investigating an integration issue or contacting support about a specific chat session.
+</Tip>
+
+---
+
+## Understand conversation activity
+
+<AccordionGroup>
+  <Accordion title="What counts as a conversation?" icon="messages-square">
+    A conversation represents an individual chat session associated with an AI agent.
+
+    Each session has its own unique conversation identifier.
+  </Accordion>
+
+  <Accordion title="What does message count represent?" icon="message-circle">
+    The message count includes individual visitor messages and agent responses.
+
+    For example:
+
+    | Message type | Count |
+    | --- | --- |
+    | Visitor messages | 4 |
+    | Agent responses | 4 |
+    | Total messages | 8 |
+
+    Four complete question-and-answer exchanges contribute eight individual messages.
+  </Accordion>
+
+  <Accordion title="What is the difference between created and updated timestamps?" icon="clock">
+    The `created_at` field records when the first message was sent.
+
+    The `updated_at` field records the timestamp of the most recent message in the conversation.
+  </Accordion>
+
+  <Accordion title="Why is visitor information missing?" icon="user">
+    Visitor names and email addresses are only available when the corresponding information has been provided during the conversation.
+
+    Some sessions may not contain these details.
+  </Accordion>
+
+  <Accordion title="How do conversation ratings work?" icon="star">
+    Visitors may submit a satisfaction rating from one to five stars.
+
+    The rating is stored in the conversation metadata when available.
+
+    Conversations without submitted feedback may not have a rating.
+
+    Explore the [Analytics Dashboard](/analytics/dashboard) for satisfaction insights.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## Conversations API
+
+Retrieve conversation sessions and their individual messages programmatically using the BotSmith REST API.
+
+<CardGroup cols={2}>
+  <Card title="List conversations" icon="list">
+    Retrieve conversation sessions associated with a specific AI agent.
+  </Card>
+
+  <Card title="List messages" icon="messages-square">
+    Retrieve the individual messages within a specific conversation.
+  </Card>
+</CardGroup>
+
+### Authentication
+
+Retrieve your API token from:
+
+**Account → API Keys**
+
+Include the following Authorization header in each request.
+
+```text
+Authorization: Bearer YOUR_TOKEN
 ```
 
-```json Message list response (example)
-[
-  {
-    "id": "msg_111aaa",
-    "role": "user",
-    "content": "What are your business hours?",
-    "timestamp": "2025-01-15T10:30:00Z"
-  },
-  {
-    "id": "msg_222bbb",
-    "role": "assistant",
-    "content": "We're open Monday–Friday, 9 AM to 6 PM EST.",
-    "timestamp": "2025-01-15T10:30:02Z"
-  }
-]
-```
-</CodeGroup>
+<Warning>
+  Keep your API token private. Never expose actual API credentials in public documentation, screenshots or client-side code.
+</Warning>
+
+### Available endpoints
+
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| GET | `/api/chat/conversations/YOUR_CHATBOT_ID` | Retrieve conversations for an agent. |
+| GET | `/api/chat/messages/YOUR_CONVERSATION_ID` | Retrieve messages within a conversation. |
+
+---
+
+### Request and response examples
+
+<Tabs>
+  <Tab title="List conversations" icon="list">
+    Retrieve all conversation sessions for a specific BotSmith agent.
+
+    ```text
+    GET /api/chat/conversations/YOUR_CHATBOT_ID
+    ```
+
+    <CodeGroup>
+
+    ```bash Request
+    curl -H "Authorization: Bearer YOUR_TOKEN" \
+      "https://app.botsmith.ai/api/chat/conversations/YOUR_CHATBOT_ID"
+    ```
+
+    ```json Example response
+    [
+      {
+        "id": "c1a2b3c4-d5e6-7890-abcd-ef1234567890",
+        "chatbot_id": "bot_abc123",
+        "session_id": "sess_xyz789",
+        "user_name": "Jane Smith",
+        "user_email": "jane@example.com",
+        "status": "active",
+        "rating": 5,
+        "created_at": "2025-01-15T10:30:00Z",
+        "updated_at": "2025-01-15T10:45:00Z",
+        "message_count": 8
+      }
+    ]
+    ```
+
+    </CodeGroup>
+
+    Replace `YOUR_TOKEN` with your BotSmith API token.
+
+    Replace `YOUR_CHATBOT_ID` with the ID of your AI agent.
+
+    Your chatbot ID is available in the agent builder URL.
+
+    <Tip>
+      Use the `id` field returned in the conversation list to retrieve messages from a specific session.
+    </Tip>
+  </Tab>
+  <Tab title="List messages" icon="message-circle">
+    Retrieve the individual messages belonging to a conversation.
+
+    ```text
+    GET /api/chat/messages/YOUR_CONVERSATION_ID
+    ```
+
+    <CodeGroup>
+
+    ```bash Request
+    curl -H "Authorization: Bearer YOUR_TOKEN" \
+      "https://app.botsmith.ai/api/chat/messages/YOUR_CONVERSATION_ID"
+    ```
+
+    ```json Example response
+    [
+      {
+        "id": "msg_111aaa",
+        "role": "user",
+        "content": "What are your business hours?",
+        "timestamp": "2025-01-15T10:30:00Z"
+      },
+      {
+        "id": "msg_222bbb",
+        "role": "assistant",
+        "content": "We're open Monday–Friday, 9 AM to 6 PM EST.",
+        "timestamp": "2025-01-15T10:30:02Z"
+      }
+    ]
+    ```
+
+    </CodeGroup>
+
+    Replace `YOUR_CONVERSATION_ID` with the unique identifier of the conversation you want to retrieve.
+
+    ### Message response fields
+
+    | Field | Description |
+    | --- | --- |
+    | `id` | Unique message identifier. |
+    | `role` | Identifies the message author. |
+    | `content` | The full text of the message. |
+    | `timestamp` | Timestamp associated with the message. |
+
+    ### Message roles
+
+    <CardGroup cols={2}>
+      <Card title="User" icon="user">
+        `user`
+
+        A message submitted by the visitor.
+      </Card>
+
+      <Card title="Assistant" icon="bot">
+        `assistant`
+
+        A response generated by the AI agent.
+      </Card>
+    </CardGroup>
+  </Tab>
+</Tabs>
+
+---
+
+## Retrieve a complete transcript
+
+Follow this workflow when building an external reporting tool or retrieving a conversation through the API.
+
+<Steps>
+  <Step title="Identify your agent">
+    Obtain the chatbot ID from your agent builder URL.
+  </Step>
+  <Step title="Retrieve conversations">
+    Send a GET request to the conversations endpoint using the chatbot ID.
+  </Step>
+  <Step title="Select a conversation">
+    Locate the conversation you want to inspect.
+
+    Copy its `id` value from the response.
+  </Step>
+  <Step title="Retrieve the message history">
+    Send a GET request to the messages endpoint using the conversation ID.
+  </Step>
+  <Step title="Process the transcript">
+    Use the message role, content and timestamp fields to reconstruct the conversation for your reporting or review workflow.
+  </Step>
+</Steps>
+
+<Card title="Chat API Reference" icon="code" href="/api-reference/chat">
+  Explore the complete request and response schemas for the BotSmith Chat API.
+</Card>
+
+---
+
+## Conversation review best practices
+
+<CardGroup cols={2}>
+  <Card title="Monitor answer quality" icon="messages-square">
+    Review visitor questions and agent responses to identify incomplete or inaccurate answers.
+  </Card>
+
+  <Card title="Improve your knowledge base" icon="database">
+    Add relevant information to your training sources when recurring questions reveal knowledge gaps.
+  </Card>
+
+  <Card title="Review visitor feedback" icon="star">
+    Use submitted conversation ratings to identify opportunities for improvement.
+  </Card>
+
+  <Card title="Protect visitor privacy" icon="shield-check">
+    Restrict access to conversation transcripts and avoid sharing personal visitor information unnecessarily.
+  </Card>
+</CardGroup>
+
+## Explore more
+
+<CardGroup cols={2}>
+  <Card title="Analytics dashboard" icon="chart-no-axes-combined" href="/analytics/dashboard">
+    Monitor conversation trends, response times and visitor satisfaction.
+  </Card>
+
+  <Card title="Captured leads" icon="users-round" href="/analytics/leads">
+    Explore contact information captured through AI conversations.
+  </Card>
+
+  <Card title="Training sources" icon="database" href="/agents/training-sources">
+    Improve your agent's knowledge using conversation insights.
+  </Card>
+
+  <Card title="Agent configuration" icon="settings" href="/agents/configuration">
+    Refine your agent's instructions, persona and response behaviour.
+  </Card>
+</CardGroup>

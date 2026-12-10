@@ -1,128 +1,294 @@
 ---
-title: "Train Your Agent on Files, Websites, and Text Content"
+title: "Train your AI agent"
 sidebarTitle: "Training Sources"
-description: "Add PDF, DOCX, TXT, XLSX, and CSV files, website URLs, or plain text as training sources so your BotSmith agent answers questions accurately."
+description: "Turn documents, websites and plain text into a knowledge base that powers your BotSmith AI agent."
+icon: "database"
 ---
 
-BotSmith agents use **Retrieval-Augmented Generation (RAG)** to answer questions. Instead of relying on the model's general knowledge, your agent retrieves the most relevant passages from your own content and uses them to construct each response. This keeps answers accurate, grounded, and specific to your business.
+Give your AI agent the knowledge it needs to answer questions about your business, products and services.
 
-You add content to an agent as **training sources** — files, websites, or raw text — and BotSmith indexes them automatically in the background. The more relevant content you add, the better your agent answers.
+BotSmith uses **Retrieval-Augmented Generation (RAG)** to retrieve relevant information from your training sources and use it to generate grounded responses.
 
-## Supported Source Types
+Your content is indexed automatically, allowing your agent to find relevant information when users ask questions.
+
+## Connect your knowledge
+
+Choose from three supported training source types.
 
 <CardGroup cols={3}>
-  <Card title="File Upload" icon="file-arrow-up">
-    Upload documents directly from your computer. Supported formats: **PDF, DOCX, TXT, XLSX, CSV**. Maximum file size: **100 MB**.
+  <Card title="Documents" icon="file-text">
+    Upload PDF, DOCX, TXT, XLSX and CSV files directly from your computer.
   </Card>
-  <Card title="Website Scraping" icon="globe">
-    Provide a URL and BotSmith fetches and indexes the visible text from that page. Ideal for product pages, help centers, and blog posts.
+
+  <Card title="Websites" icon="globe">
+    Connect website URLs and automatically extract visible page content.
   </Card>
-  <Card title="Plain Text" icon="align-left">
-    Paste any text content directly — FAQs, policy excerpts, internal notes — and give it a name so it's easy to identify later.
+
+  <Card title="Plain text" icon="align-left">
+    Add FAQs, policies, internal notes and other text content directly.
   </Card>
 </CardGroup>
 
-## Uploading a File
+## Add a training source
+
+Follow these steps to open the knowledge management interface for your agent.
 
 <Steps>
   <Step title="Open your agent">
-    From your dashboard, click **Manage** on the agent you want to train.
+    From your BotSmith dashboard, click **Manage** on the agent you want to train.
   </Step>
-  <Step title="Go to the Sources tab">
-    Click the **Sources** tab inside the agent builder.
+  <Step title="Open training sources">
+    Navigate to the **Sources** tab inside the agent builder.
   </Step>
-  <Step title="Open the Add Source modal">
-    Click **Add Source**.
-  </Step>
-  <Step title="Select the File tab">
-    Choose **File Upload** from the modal tabs.
-  </Step>
-  <Step title="Choose your file">
-    Click the upload area and select a file, or drag and drop it onto the area.
-  </Step>
-  <Step title="Upload">
-    Click **Upload File**.
+  <Step title="Add your content">
+    Click **Add Source** and choose your preferred source type using the instructions below.
   </Step>
 </Steps>
 
-BotSmith reads your file, chunks it into searchable passages, generates embeddings, and stores them in your agent's vector index. The source card in the Sources tab shows a **Processing** badge while this happens and a **Completed** badge when it's ready.
+<Tabs>
+  <Tab title="Documents" icon="file-text">
+    ### Upload a file
 
-**Supported formats:** PDF, DOCX, TXT, XLSX, CSV  
-**Maximum file size:** 100 MB per file
+    Train your agent using documents, spreadsheets, manuals and other business information.
 
-## Adding a Website
+    <Steps>
+      <Step title="Select File Upload">
+        Choose **File Upload** from the Add Source modal.
+      </Step>
+      <Step title="Choose your document">
+        Click the upload area to browse your files, or drag and drop your document into the upload area.
+      </Step>
+      <Step title="Upload and process">
+        Click **Upload File**.
 
-<Steps>
-  <Step title="Open your agent">
-    From your dashboard, click **Manage** on the agent you want to train.
-  </Step>
-  <Step title="Go to the Sources tab">
-    Click the **Sources** tab inside the agent builder.
-  </Step>
-  <Step title="Open the Add Source modal">
-    Click **Add Source**.
-  </Step>
-  <Step title="Select the Website URL tab">
-    Choose **Website URL** from the modal tabs.
-  </Step>
-  <Step title="Enter the URL">
-    Paste the full URL (e.g., `https://example.com/help`) into the field.
-  </Step>
-  <Step title="Add">
-    Click **Add Website**.
-  </Step>
-</Steps>
+        BotSmith automatically reads, processes and indexes your document.
+      </Step>
+    </Steps>
 
-BotSmith fetches the page, strips navigation and other non-content elements, and indexes the visible text. Processing runs in the background — the source card shows a **Processing** badge until it completes.
+    ### Supported file formats
 
-For best results, add individual pages rather than entire domains. If your help center has a dedicated URL per article, add each article as its own source.
+    | Format | Typical content |
+    | --- | --- |
+    | **PDF** | Manuals, guides and policy documents |
+    | **DOCX** | Word documents and business information |
+    | **TXT** | Plain text documents and FAQs |
+    | **XLSX** | Excel spreadsheets and product information |
+    | **CSV** | Structured tabular data and catalogues |
 
-## Adding Plain Text
+    <Card title="Maximum file size" icon="hard-drive">
+      **100 MB per file**
 
-<Steps>
-  <Step title="Open your agent">
-    From your dashboard, click **Manage** on the agent you want to train.
-  </Step>
-  <Step title="Go to the Sources tab">
-    Click the **Sources** tab inside the agent builder.
-  </Step>
-  <Step title="Open the Add Source modal">
-    Click **Add Source**.
-  </Step>
-  <Step title="Select the Text Content tab">
-    Choose **Text Content** from the modal tabs.
-  </Step>
-  <Step title="Enter a name and paste content">
-    Enter a descriptive **Name** (e.g., "Refund Policy Q3 2025") and paste your content into the text area.
-  </Step>
-  <Step title="Save">
-    Click **Add Text Content**.
-  </Step>
-</Steps>
+      Supported uploads must be within the maximum file size limit.
+    </Card>
 
-Plain text sources are processed immediately — the source card shows **Completed** straight away.
+    <Note>
+      The source displays **Processing** while its content is being indexed and **Completed** when it is ready to use.
+    </Note>
+  </Tab>
+  <Tab title="Websites" icon="globe">
+    ### Connect a website
 
-## Managing Sources
+    Automatically extract and index visible content from a website URL.
 
-All sources for an agent appear in the **Sources** tab. Each card shows:
+    <Steps>
+      <Step title="Select Website URL">
+        Choose **Website URL** from the Add Source modal.
+      </Step>
+      <Step title="Enter your URL">
+        Paste the full URL of the webpage you want to add.
 
-- **Source name** and type icon
-- **File size** (for uploaded files)
-- **Status**: Processing, Completed, or Failed
-- **Date added**
+        ```text
+        https://example.com/help
+        ```
+      </Step>
+      <Step title="Add your website">
+        Click **Add Website**.
 
-To **delete a source**, click the trash icon on its card and confirm the deletion in the modal.
+        BotSmith fetches the page, removes navigation and other non-content elements, and indexes the visible text.
+      </Step>
+    </Steps>
 
-<Warning>
-  Deleting a source removes it from the agent's knowledge base immediately. The agent will no longer use that content to answer questions. This action cannot be undone.
-</Warning>
+    Website processing runs automatically in the background. The source displays **Processing** until it completes.
 
-After you add or delete a source, re-indexing happens automatically — you don't need to manually retrain or redeploy the agent.
+    <Tip>
+      For better results, add individual webpage URLs instead of an entire domain. If your help centre has a dedicated URL for each article, add each article as a separate source.
+    </Tip>
+  </Tab>
+  <Tab title="Plain text" icon="align-left">
+    ### Add text content
 
-## Source Limits
+    Add information directly without uploading a document or connecting a website.
 
-Your plan determines how many file uploads, website sources, and text sources you can add across all agents. You can monitor your usage on the dashboard's **Resource Usage** panel.
+    <Steps>
+      <Step title="Select Text Content">
+        Choose **Text Content** from the Add Source modal.
+      </Step>
+      <Step title="Name your source">
+        Enter a descriptive name in the **Name** field.
+
+        For example:
+
+        `Refund Policy Q3 2025`
+      </Step>
+      <Step title="Add your content">
+        Paste your information into the text area.
+      </Step>
+      <Step title="Save your source">
+        Click **Add Text Content**.
+      </Step>
+    </Steps>
+
+    Plain text sources are useful for:
+
+    - Frequently asked questions
+    - Business information
+    - Policy excerpts
+    - Internal notes
+    - Unpublished content
+
+    <Check>
+      Plain text sources are processed immediately and display the **Completed** status.
+    </Check>
+  </Tab>
+</Tabs>
+
+## How your knowledge is processed
+
+BotSmith transforms your training content into searchable knowledge using Retrieval-Augmented Generation.
+
+```mermaid
+flowchart TD
+    A["Training sources"] --> B["Content extraction"]
+    B --> C["Content chunking"]
+    C --> D["Generate embeddings"]
+    D --> E["Vector index"]
+    E --> F["Retrieve relevant knowledge"]
+    F --> G["AI-generated response"]
+
+    classDef source fill:#FAF7FF,stroke:#C4B5FD,color:#4C1D95
+    classDef result fill:#F3E8FF,stroke:#8B5CF6,color:#6D28D9,stroke-width:2px
+
+    class A,B,C,D,E,F source
+    class G result
+```
+
+<AccordionGroup>
+  <Accordion title="1. Content extraction" icon="file-text">
+    BotSmith reads your uploaded documents, extracts visible website content or accepts the plain text you provide.
+  </Accordion>
+
+  <Accordion title="2. Content chunking" icon="layers">
+    Your content is divided into smaller, searchable passages.
+  </Accordion>
+
+  <Accordion title="3. Generate embeddings" icon="brain">
+    The content passages are converted into vector representations that support relevant information retrieval.
+  </Accordion>
+
+  <Accordion title="4. Vector indexing" icon="database">
+    The embeddings are stored in your agent's vector index, making your content searchable.
+  </Accordion>
+
+  <Accordion title="5. Retrieve and generate" icon="message-circle">
+    When a visitor asks a question, BotSmith retrieves relevant passages from your knowledge base and uses them to generate a response.
+  </Accordion>
+</AccordionGroup>
 
 <Note>
-  Plan limits apply separately to file uploads, website sources, and text sources. If you reach a limit, you'll need to delete an existing source or upgrade your plan. View and manage your plan at [Account & Plans](/account/plans).
+  Content indexing happens automatically. You do not need to manually retrain or redeploy your agent after adding or deleting a training source.
 </Note>
+
+## Manage your training sources
+
+All connected sources are available in the **Sources** tab inside your agent builder.
+
+Each source card displays the following information:
+
+| Information | Description |
+| --- | --- |
+| **Source name** | The name and type icon of the training source. |
+| **File size** | The size of the uploaded file, where applicable. |
+| **Status** | The current processing status. |
+| **Date added** | When the source was added to your agent. |
+
+### Source status
+
+<CardGroup cols={3}>
+  <Card title="Processing" icon="loader">
+    Your content is being extracted, processed or indexed.
+  </Card>
+
+  <Card title="Completed" icon="circle-check">
+    Your content is indexed and ready for your agent to use.
+  </Card>
+
+  <Card title="Failed" icon="circle-alert">
+    The source did not complete processing successfully.
+  </Card>
+</CardGroup>
+
+### Delete a training source
+
+<Accordion title="Remove a source from your knowledge base" icon="trash-2">
+  To remove a training source:
+
+  1. Open your agent builder.
+  2. Navigate to the **Sources** tab.
+  3. Locate the source you want to remove.
+  4. Click the trash icon on its source card.
+  5. Confirm the deletion in the modal.
+
+  <Warning>
+    Deleting a source immediately removes it from your agent's knowledge base. Your agent will no longer use that content to answer questions. This action cannot be undone.
+  </Warning>
+
+  Re-indexing happens automatically after the source is deleted.
+</Accordion>
+
+## Source limits
+
+Your BotSmith subscription plan determines how many training sources you can add across all your agents.
+
+<CardGroup cols={3}>
+  <Card title="File uploads" icon="file-text">
+    File upload limits depend on your subscription plan.
+  </Card>
+
+  <Card title="Website sources" icon="globe">
+    Website sources have their own plan-based usage limits.
+  </Card>
+
+  <Card title="Text sources" icon="align-left">
+    Plain text sources are counted separately.
+  </Card>
+</CardGroup>
+
+Monitor your current usage from the **Resource Usage** panel on your BotSmith dashboard.
+
+<Note>
+  Plan limits apply separately to file uploads, website sources and plain text sources. If you reach a limit, delete an existing source or upgrade your subscription.
+</Note>
+
+<Card title="View your plan and resource limits" icon="chart-bar" href="/account/plans">
+  Explore your current subscription, available resources and upgrade options.
+</Card>
+
+## Best practices
+
+<CardGroup cols={2}>
+  <Card title="Use relevant content" icon="target">
+    Add information that directly relates to the questions your users are likely to ask.
+  </Card>
+
+  <Card title="Add individual webpages" icon="globe">
+    Connect specific help articles and product pages instead of an entire domain.
+  </Card>
+
+  <Card title="Use descriptive names" icon="tag">
+    Give text sources meaningful names so they are easier to identify and manage.
+  </Card>
+
+  <Card title="Check processing status" icon="circle-check">
+    Ensure your training sources have completed processing before testing your agent.
+  </Card>
+</CardGroup>

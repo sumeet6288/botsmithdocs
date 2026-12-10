@@ -1,0 +1,19 @@
+/* BotSmith — minimal light documentation */
+:root { --bs-accent:#7842d8; --bs-ink:#292531; --bs-muted:#686171; --bs-line:#e8e2ea; --bs-surface:#faf8fc; }
+.bs-hero { margin:28px 0 36px; }
+.bs-hero .bs-flow { display:block; width:100%; height:auto; margin:0; border-radius:20px; }
+.bs-actions { display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:12px; margin:24px 0 0; }
+.bs-actions a { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:11px 19px; border-radius:10px; font-size:14px; font-weight:600; text-decoration:none!important; transition:background-color .18s ease, border-color .18s ease, transform .18s ease; }
+.bs-actions a.bs-primary { background:#7842d8; color:#fff!important; border:1px solid #7842d8; }
+.bs-actions a.bs-primary:hover { background:#6935c5; }
+.bs-actions a.bs-secondary { border:1px solid var(--bs-line); color:var(--bs-ink)!important; background:#fff; }
+.bs-actions a.bs-secondary:hover { background:#f7f3fc; border-color:#d5c3ed; }
+.bs-actions a:focus-visible { outline:3px solid var(--bs-accent); outline-offset:3px; }
+.bs-endpoint { display:flex; align-items:center; gap:12px; padding:12px 14px; border:1px solid var(--bs-line); border-radius:10px; background:var(--bs-surface); overflow-wrap:anywhere; }
+.bs-endpoint code { background:transparent!important; font-size:13px; }
+.bs-method { font:700 11px/1.5 ui-monospace,monospace; border-radius:6px; padding:4px 7px; flex-shrink:0; }
+.bs-get { color:#166534; background:#dcfce7; } .bs-post { color:#1e40af; background:#dbeafe; } .bs-put,.bs-patch { color:#92400e; background:#fef3c7; } .bs-delete { color:#991b1b; background:#fee2e2; }
+.bs-palette { display:flex; gap:8px; flex-wrap:wrap; margin:16px 0; }
+.bs-palette span { flex:1; min-width:100px; padding:18px 12px; border-radius:10px; color:white; font-weight:600; }
+@media(max-width:600px) { .bs-hero { margin:20px 0 28px; } .bs-actions { gap:8px; } .bs-endpoint { gap:8px; padding:10px; } }
+@media(prefers-reduced-motion:reduce) { .bs-actions a { transition:none; } }

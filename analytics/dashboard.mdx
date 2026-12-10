@@ -1,81 +1,506 @@
 ---
-title: "Monitor Agent Performance with Analytics Dashboard"
+title: "Understand your agent performance"
 sidebarTitle: "Dashboard"
-description: "Track conversations, messages, active agents, and lead counts across all your BotSmith agents with the real-time analytics dashboard."
+description: "Explore conversation trends, agent performance, response times, visitor satisfaction and lead activity through the BotSmith analytics dashboard."
+icon: "chart-no-axes-combined"
 ---
 
-The BotSmith analytics dashboard gives you a real-time snapshot of how your agents are performing. Use it to understand usage trends, spot top-performing agents, and identify opportunities to improve responses.
+Turn conversation data into meaningful business insights.
+
+The BotSmith analytics dashboard helps you understand how your AI agents are performing, monitor customer engagement and identify opportunities to improve your agents' responses.
 
 <Info>
   Analytics data refreshes approximately every 60 seconds.
 </Info>
 
-## Dashboard Overview
+## Performance overview
 
-Navigate to **Analytics** in the sidebar to reach the main analytics page. At the top you'll find five key metric cards, each updated in real time:
+Navigate to **Analytics** in your BotSmith sidebar to access your dashboard.
 
-| Card | What it shows |
-|---|---|
-| **Total Conversations** | The cumulative number of unique chat sessions across all your agents |
-| **Total Messages** | The total count of individual user and bot messages |
-| **Active Agents** | The number of agents currently set to **Active** status, out of your total |
-| **Total Chatbots** | The total number of agents in your account |
-| **Total Leads** | The total number of leads captured across all your agents |
+The following example illustrates the five key metrics displayed at the top of the page.
 
-Use the **7 Days / 30 Days / 90 Days** selector in the top-right corner of the page to adjust the time window for all trend data shown below the metric cards.
+### Example dashboard
 
-## Per-Agent Analytics
+<CardGroup cols={2}>
+  <Card title="Total Conversations" icon="messages-square">
+    ## 1,240
 
-To drill into a single agent's performance, you have two options:
+    Unique conversation sessions across all your agents.
+  </Card>
 
-- **From the dashboard** — Click the agent's name or row in the agent list.
-- **From the agent builder** — Open the agent, then select the **Analytics** tab.
+  <Card title="Total Messages" icon="message-circle">
+    ## 8,930
 
-The per-agent view includes:
+    Combined visitor messages and AI-generated responses.
+  </Card>
 
-- **Messages over time** — A line chart showing how many messages the agent exchanged each day within your selected date range.
-- **Conversations per day** — A daily breakdown of new chat sessions.
-- **Most common user queries** — A bar chart ranking the questions your visitors ask most frequently, helping you spot gaps in your agent's knowledge base.
+  <Card title="Active Agents" icon="activity">
+    ## 3 / 5
 
-## Trend Charts
+    Agents currently configured with Active status.
+  </Card>
 
-The **Trends** section aggregates data across all your agents so you can see the bigger picture. It plots:
+  <Card title="Total Chatbots" icon="bot">
+    ## 5
 
-- **Message volume** — Total messages sent and received each day.
-- **Conversation count** — New sessions started each day.
-- **Average response time** — The mean time (in seconds or milliseconds) between a visitor's message and your agent's reply, calculated from actual message timestamps.
+    Total number of agents in your account.
+  </Card>
+</CardGroup>
 
-Use the date range selector to view the last **7**, **30**, or **90 days**. The charts update automatically when you change the window.
+<Card title="Total Leads" icon="users-round" href="/analytics/leads">
+  ## 47
 
-## Advanced Analytics
+  Total leads captured across all your BotSmith agents.
+</Card>
 
 <Note>
-  Advanced analytics are available on the Starter plan and higher. Upgrade your plan to unlock these charts inside each agent's **Analytics** tab.
+  The numbers above are illustrative values from an example API response. Your actual dashboard displays your account's analytics.
 </Note>
 
-The advanced analytics panel for each individual agent provides a deeper set of metrics:
+---
 
-- **Message volume trends** — Daily breakdown of conversations and messages, with per-integration channel detail (Dashboard, Widget, Telegram, Slack, Discord, WhatsApp, Instagram, Messenger, MS Teams).
-- **Top asked questions** — A ranked list of the most frequently submitted user questions, normalized and counted across all conversations.
-- **Satisfaction distribution** — A pie chart of 1–5 star ratings submitted by visitors after conversations, including average rating and total rating count.
-- **Performance metrics** — Fastest, average, and slowest agent response times in seconds, measured from actual user-to-assistant message pairs.
-- **Response time trend** — Average response time plotted day by day over your selected period.
-- **Hourly activity distribution** — A bar chart showing message volume by hour of the day (00:00–23:00), so you can identify your agent's busiest times.
+## Activity trends
 
-## Interpreting Metrics
+The Trends section aggregates activity across all your AI agents, helping you understand usage patterns and monitor performance over time.
 
-Here is what each top-level number means in practice:
+<Tabs>
+  <Tab title="Message volume" icon="message-circle">
+    ### Messages over time
 
-- **Total Conversations** — Every time a visitor opens a new chat session with one of your agents, that counts as one conversation. Returning visitors who start a new session each time also each count separately.
-- **Total Messages** — Every individual exchange counts as one message, whether it is a visitor's question or your agent's reply. A conversation with five back-and-forth turns contributes ten messages to the total.
-- **Active Agents / Total Chatbots** — The dashboard card shows both numbers together (for example, `3 / 5`). Only agents explicitly set to **Active** status are counted in the active figure. Agents in **Draft** or **Inactive** status are excluded from the active count, even if they have historical conversation data.
+    Monitor the total number of visitor messages and AI-generated responses exchanged each day.
 
-## API Access
+    ```mermaid
+    xychart-beta
+    title "Daily messages - example"
+    x-axis [Mon, Tue, Wed, Thu, Fri, Sat, Sun]
+    y-axis "Messages" 0 --> 400
+    line [120, 185, 150, 240, 205, 280, 320]
+    ```
 
-You can fetch dashboard analytics programmatically. See the [Analytics API Reference](/api-reference/analytics) for full schema details.
+    Use this chart to identify:
+
+    - Changes in visitor engagement.
+    - High-traffic days.
+    - Increases or decreases in agent usage.
+  </Tab>
+  <Tab title="Conversations" icon="messages-square">
+    ### Conversations per day
+
+    Track how many new conversation sessions are started each day.
+
+    ```mermaid
+    xychart-beta
+    title "Daily conversations - example"
+    x-axis [Mon, Tue, Wed, Thu, Fri, Sat, Sun]
+    y-axis "Conversations" 0 --> 60
+    bar [20, 32, 27, 41, 35, 48, 55]
+    ```
+
+    Use this chart to understand visitor activity and conversation demand.
+  </Tab>
+  <Tab title="Response time" icon="timer">
+    ### Average response time
+
+    Monitor the average time between a visitor's message and your AI agent's response.
+
+    ```mermaid
+    xychart-beta
+    title "Average response time - example"
+    x-axis [Mon, Tue, Wed, Thu, Fri, Sat, Sun]
+    y-axis "Seconds" 0 --> 4
+    line [2.8, 2.6, 2.9, 2.2, 2.4, 1.9, 1.8]
+    ```
+
+    Response times are calculated using actual message timestamps and may be displayed in seconds or milliseconds.
+
+    Lower response times generally indicate faster agent replies.
+  </Tab>
+</Tabs>
+
+<Note>
+  All charts in this documentation are illustrative examples. They do not display live account data.
+</Note>
+
+## Choose your date range
+
+Use the date range selector in the top-right corner of your analytics dashboard.
+
+<CardGroup cols={3}>
+  <Card title="7 Days" icon="calendar-days">
+    Monitor recent activity and short-term performance.
+  </Card>
+
+  <Card title="30 Days" icon="calendar">
+    Understand monthly conversation and engagement trends.
+  </Card>
+
+  <Card title="90 Days" icon="chart-line">
+    Explore longer-term usage and performance patterns.
+  </Card>
+</CardGroup>
+
+The selected date range automatically updates the trend charts below your dashboard metric cards.
+
+---
+
+## Per-agent analytics
+
+Explore the performance of an individual AI agent instead of viewing aggregated account-wide data.
+
+### Access individual agent analytics
+
+<Tabs>
+  <Tab title="From the dashboard" icon="layout-dashboard">
+    1. Navigate to **Analytics** in your BotSmith sidebar.
+    2. Locate your agent in the agent list.
+    3. Click the agent's name or row.
+    4. Review its individual performance metrics.
+  </Tab>
+  <Tab title="From the agent builder" icon="bot">
+    1. Open the BotSmith agent you want to analyse.
+    2. Select the **Analytics** tab.
+    3. Review the available charts and performance metrics.
+  </Tab>
+</Tabs>
+
+### Available insights
+
+<CardGroup cols={3}>
+  <Card title="Message activity" icon="chart-line">
+    Daily message volume within your selected date range.
+  </Card>
+
+  <Card title="Daily conversations" icon="chart-column">
+    Number of new conversation sessions started each day.
+  </Card>
+
+  <Card title="Common questions" icon="list-ordered">
+    Frequently asked visitor questions ranked by occurrence.
+  </Card>
+</CardGroup>
+
+<Tip>
+  Review your agent's most common questions to identify missing or incomplete information in its knowledge base.
+</Tip>
+
+---
+
+## Advanced analytics
+
+Explore deeper performance insights for each individual AI agent.
+
+<Note>
+  Advanced analytics are available on the **Starter plan and higher**.
+
+  Upgrade your subscription to unlock these charts inside each agent's Analytics tab.
+</Note>
+
+<Tabs>
+  <Tab title="Engagement" icon="chart-column">
+    ### Message volume trends
+
+    Explore a daily breakdown of conversations and messages, including activity across individual integration channels.
+
+    #### Supported channel breakdown
+
+    <CardGroup cols={3}>
+      <Card title="Dashboard" icon="layout-dashboard">
+      </Card>
+
+      <Card title="Widget" icon="globe">
+      </Card>
+
+      <Card title="Telegram" icon="send">
+      </Card>
+
+      <Card title="Slack" icon="slack">
+      </Card>
+
+      <Card title="Discord" icon="gamepad-2">
+      </Card>
+
+      <Card title="WhatsApp" icon="message-circle">
+      </Card>
+
+      <Card title="Instagram" icon="instagram">
+      </Card>
+
+      <Card title="Messenger" icon="messages-square">
+      </Card>
+
+      <Card title="MS Teams" icon="users-round">
+      </Card>
+    </CardGroup>
+
+    #### Example channel activity
+
+    ```mermaid
+    xychart-beta
+    title "Messages by channel - example"
+    x-axis [Widget, WhatsApp, Dashboard, Slack, Telegram, Discord]
+    y-axis "Messages" 0 --> 4000
+    bar [3850, 1920, 1240, 960, 580, 380]
+    ```
+
+    This illustrative chart shows a subset of the supported analytics channels.
+
+    Use channel activity to understand where visitors interact most frequently with your agent.
+  </Tab>
+  <Tab title="Top questions" icon="list-ordered">
+    ### Most frequently asked questions
+
+    Explore a ranked list of the questions submitted most frequently by visitors.
+
+    Questions are normalised and counted across conversations.
+
+    #### Example question ranking
+
+    | Rank | Visitor question | Frequency |
+    | --- | --- | --- |
+    | 1 | What are your business hours? | 124 |
+    | 2 | How much does it cost? | 96 |
+    | 3 | How can I contact support? | 78 |
+    | 4 | How do I book a demo? | 54 |
+    | 5 | Where can I find my account details? | 32 |
+
+    These are sample questions and counts, not actual visitor data.
+
+    <Tip>
+      Add frequently requested information to your agent's training sources to improve its ability to answer common questions.
+    </Tip>
+  </Tab>
+  <Tab title="Satisfaction" icon="star">
+    ### Visitor satisfaction
+
+    Understand how visitors rate their experience after interacting with your AI agent.
+
+    The satisfaction panel includes:
+
+    - Average visitor rating.
+    - Total number of submitted ratings.
+    - Distribution of ratings from one to five stars.
+
+    <CardGroup cols={2}>
+      <Card title="Average rating" icon="star">
+        ## 4.6 / 5
+
+        Example average visitor rating.
+      </Card>
+
+      <Card title="Total ratings" icon="users">
+        ## 200
+
+        Example number of submitted ratings.
+      </Card>
+    </CardGroup>
+
+    ```mermaid
+    pie showData
+    title Example satisfaction distribution
+    "5 stars" : 150
+    "4 stars" : 30
+    "3 stars" : 10
+    "2 stars" : 6
+    "1 star" : 4
+    ```
+
+    Review lower ratings to identify opportunities to improve your agent's knowledge and response quality.
+
+    <Note>
+      Ratings shown here are fictional examples. Actual satisfaction metrics depend on ratings submitted by your visitors.
+    </Note>
+  </Tab>
+  <Tab title="Performance" icon="gauge">
+    ### Response performance
+
+    Monitor how quickly your AI agent responds to incoming visitor messages.
+
+    <CardGroup cols={3}>
+      <Card title="Fastest" icon="zap">
+        ## 0.8s
+
+        Example minimum response time.
+      </Card>
+
+      <Card title="Average" icon="timer">
+        ## 1.8s
+
+        Example mean response time.
+      </Card>
+
+      <Card title="Slowest" icon="clock">
+        ## 4.2s
+
+        Example maximum response time.
+      </Card>
+    </CardGroup>
+
+    Response performance is measured using actual user-to-assistant message pairs.
+
+    ### Response time trend
+
+    ```mermaid
+    xychart-beta
+    title "Response performance - example"
+    x-axis [Mon, Tue, Wed, Thu, Fri, Sat, Sun]
+    y-axis "Seconds" 0 --> 4
+    line [2.8, 2.6, 2.9, 2.2, 2.4, 1.9, 1.8]
+    ```
+
+    Monitor daily average response times over your selected period to identify changes in agent responsiveness.
+  </Tab>
+  <Tab title="Hourly activity" icon="clock">
+    ### Activity by time of day
+
+    Understand when visitors interact most frequently with your AI agent.
+
+    The hourly activity chart displays message volume across all 24 hours, from 00:00 to 23:00.
+
+    ```mermaid
+    xychart-beta
+    title "Hourly message activity - example"
+    x-axis ["00", "01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23"]
+    y-axis "Messages" 0 --> 80
+    bar [12, 8, 5, 3, 4, 9, 18, 30, 45, 58, 64, 55, 42, 47, 59, 68, 61, 48, 35, 27, 22, 19, 15, 10]
+    ```
+
+    Use this information to identify peak engagement periods and plan your customer support activity.
+  </Tab>
+</Tabs>
+
+<Card title="Explore advanced analytics plans" icon="credit-card" href="/account/plans">
+  Review available subscription plans and unlock advanced agent performance insights.
+</Card>
+
+---
+
+## Understand your metrics
+
+Use the following reference to understand how BotSmith calculates your dashboard metrics.
+
+<AccordionGroup>
+  <Accordion title="How are conversations counted?" icon="messages-square">
+    Every new chat session with one of your AI agents counts as one conversation.
+
+    If a returning visitor starts a new session, that session counts as another conversation.
+
+    **Example**
+
+    A visitor starts three separate chat sessions with your agent.
+
+    Total conversations counted: **3**.
+  </Accordion>
+
+  <Accordion title="How are messages counted?" icon="message-circle">
+    Every individual visitor message and AI-generated response counts as one message.
+
+    **Example**
+
+    A conversation contains five visitor questions and five AI-generated replies.
+
+    | Message type | Count |
+    | --- | --- |
+    | Visitor messages | 5 |
+    | Agent responses | 5 |
+    | Total messages | 10 |
+
+    Five complete conversation turns contribute ten individual messages.
+  </Accordion>
+
+  <Accordion title="What counts as an active agent?" icon="activity">
+    Only agents explicitly configured with **Active** status are included in the active agent count.
+
+    Agents in Draft or Inactive status are excluded from the active figure, even if they have historical conversation data.
+
+    **Example**
+
+    If your account contains five agents and three are Active, the dashboard displays:
+
+    `3 / 5`
+  </Accordion>
+
+  <Accordion title="What are total chatbots?" icon="bot">
+    Total Chatbots represents the complete number of agents in your BotSmith account.
+
+    This is different from Active Agents, which only counts agents currently configured with Active status.
+  </Accordion>
+
+  <Accordion title="How are leads counted?" icon="users-round">
+    Total Leads represents the total number of leads captured across your BotSmith agents.
+
+    Review the [Leads page](/analytics/leads) to explore captured visitor information.
+  </Accordion>
+
+  <Accordion title="How is response time calculated?" icon="timer">
+    Response time is calculated from actual timestamps associated with visitor messages and corresponding AI-generated replies.
+
+    The advanced analytics panel includes the fastest, average and slowest recorded response times.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## Improve your agent performance
+
+Use your analytics to identify opportunities to improve your AI agents.
+
+<CardGroup cols={2}>
+  <Card title="Review common questions" icon="list-ordered">
+    Identify frequently requested information that may be missing from your knowledge base.
+  </Card>
+
+  <Card title="Monitor satisfaction" icon="star">
+    Review visitor ratings to identify opportunities to improve response quality.
+  </Card>
+
+  <Card title="Track response speed" icon="timer">
+    Monitor average response times and investigate unexpected changes.
+  </Card>
+
+  <Card title="Understand engagement" icon="chart-line">
+    Explore conversation trends and identify your most active integration channels.
+  </Card>
+</CardGroup>
+
+<Card title="Improve your training sources" icon="database" href="/agents/training-sources">
+  Update your agent's knowledge with relevant documents, website content and text.
+</Card>
+
+---
+
+## Analytics API
+
+Access your BotSmith analytics programmatically through the API.
+
+Use these endpoints to integrate agent performance data into external reporting tools, dashboards or business workflows.
+
+### Authentication
+
+Generate or retrieve your API token from:
+
+**Account → API Keys**
+
+Include the token in the Authorization header of each request.
+
+```text
+Authorization: Bearer YOUR_TOKEN
+```
+
+<Warning>
+  Keep your API token private. Never expose it in public documentation, client-side code or shared screenshots.
+</Warning>
+
+### Dashboard metrics
+
+Retrieve aggregated dashboard metrics across all your BotSmith agents.
+
+```text
+GET /api/analytics/dashboard
+```
 
 <CodeGroup>
-```bash Fetch dashboard metrics
+
+```bash Request
 curl -H "Authorization: Bearer YOUR_TOKEN" \
   "https://app.botsmith.ai/api/analytics/dashboard"
 ```
@@ -89,13 +514,90 @@ curl -H "Authorization: Bearer YOUR_TOKEN" \
   "total_leads": 47
 }
 ```
+
 </CodeGroup>
 
-Replace `YOUR_TOKEN` with your API token from **Account → API Keys**.
+### Response fields
 
-To fetch trend data across all your agents, use the trends endpoint with an optional `days` query parameter (1–365, default 30):
+| Field | Description |
+| --- | --- |
+| `total_conversations` | Total unique conversation sessions. |
+| `total_messages` | Total individual visitor and agent messages. |
+| `active_chatbots` | Number of agents currently set to Active. |
+| `total_chatbots` | Total number of agents in the account. |
+| `total_leads` | Total number of captured leads. |
 
-```bash
-curl -H "Authorization: Bearer YOUR_TOKEN" \
-  "https://app.botsmith.ai/api/analytics/trends?days=30"
+### Trend data
+
+Retrieve aggregated trend data across all your agents.
+
+```text
+GET /api/analytics/trends
 ```
+
+#### Query parameters
+
+| Parameter | Type | Default | Allowed range |
+| --- | --- | --- | --- |
+| `days` | Integer | 30 | 1–365 |
+
+The `days` parameter is optional and determines the requested reporting period.
+
+<Tabs>
+  <Tab title="7 Days">
+    ```bash
+    curl -H "Authorization: Bearer YOUR_TOKEN" \
+      "https://app.botsmith.ai/api/analytics/trends?days=7"
+    ```
+  </Tab>
+  <Tab title="30 Days">
+    ```bash
+    curl -H "Authorization: Bearer YOUR_TOKEN" \
+      "https://app.botsmith.ai/api/analytics/trends?days=30"
+    ```
+  </Tab>
+  <Tab title="90 Days">
+    ```bash
+    curl -H "Authorization: Bearer YOUR_TOKEN" \
+      "https://app.botsmith.ai/api/analytics/trends?days=90"
+    ```
+  </Tab>
+  <Tab title="Custom range">
+    ```bash
+    curl -H "Authorization: Bearer YOUR_TOKEN" \
+      "https://app.botsmith.ai/api/analytics/trends?days=365"
+    ```
+
+    Choose any valid integer from 1 to 365.
+  </Tab>
+</Tabs>
+
+<Note>
+  The dashboard interface provides 7-day, 30-day and 90-day trend selections. The API supports a wider reporting range of 1 to 365 days.
+</Note>
+
+<Card title="Analytics API Reference" icon="code" href="/api-reference/analytics">
+  Explore the complete analytics API endpoints and response schemas.
+</Card>
+
+---
+
+## Explore more
+
+<CardGroup cols={2}>
+  <Card title="Captured leads" icon="users-round" href="/analytics/leads">
+    Explore the leads captured through your AI conversations.
+  </Card>
+
+  <Card title="Training sources" icon="database" href="/agents/training-sources">
+    Improve your agent's knowledge using analytics insights.
+  </Card>
+
+  <Card title="Agent configuration" icon="settings" href="/agents/configuration">
+    Refine your AI agent's instructions and response behaviour.
+  </Card>
+
+  <Card title="Subscription plans" icon="credit-card" href="/account/plans">
+    Unlock advanced analytics and additional platform features.
+  </Card>
+</CardGroup>

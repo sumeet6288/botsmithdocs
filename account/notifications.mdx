@@ -1,73 +1,564 @@
 ---
-title: "BotSmith Notification Preferences and Alert Settings"
+title: "Manage your notifications"
 sidebarTitle: "Notifications"
-description: "Configure in-app, email, and browser push notifications in BotSmith so you never miss new conversations, usage warnings, or performance alerts."
+description: "Personalise your BotSmith notification preferences, configure email alerts and browser push notifications, and manage your notification inbox."
+icon: "bell"
 ---
 
-BotSmith can notify you through three channels — in-app notifications, email, and browser push notifications — when important events happen, such as a new conversation starting, your message credits running low, or a performance issue with one of your agents. You control exactly which events trigger each channel from the Notification Preferences page.
+Stay informed about your AI agents without unnecessary interruptions.
 
-## Accessing Notification Preferences
+BotSmith lets you choose how and when you receive notifications about new conversations, important messages, agent performance and subscription usage.
 
-To open your notification settings, navigate to **Account Settings → Notification Preferences**.
+## Notification channels
 
-Changes to email and in-app preferences are applied when you click **Save Preferences** at the bottom of the page. Browser push notification permissions are handled separately through your browser.
+<CardGroup cols={3}>
+  <Card title="In-app" icon="bell-ring" href="#in-app-notifications">
+    Receive real-time alerts directly inside your BotSmith workspace.
+  </Card>
 
-## In-App Notifications
+  <Card title="Email" icon="mail" href="#email-notifications">
+    Receive important updates and periodic summaries in your email inbox.
+  </Card>
 
-In-app notifications appear inside BotSmith while you are using the product. The bell icon in the top navigation bar shows a red badge with the count of unread notifications.
+  <Card title="Browser push" icon="monitor" href="#browser-push-notifications">
+    Stay informed even when you are not actively viewing BotSmith.
+  </Card>
+</CardGroup>
 
-Two settings control in-app notifications:
-
-- **Enable in-app notifications** — Master toggle for all in-app alerts. When disabled, no notifications appear in the notification center.
-- **Notification sound** — Plays an audio cue when a new notification arrives. This setting is only active when in-app notifications are enabled.
-
-## Email Notifications
-
-Email notifications send alerts to your registered email address for key events. A master **Enable email notifications** toggle controls the entire email channel. When enabled, you can individually turn on or off the following event types:
-
-- **New conversations** — An email each time a visitor starts a new chat session with one of your agents.
-- **High-priority messages** — Alerts for messages that have been flagged as high-priority within a conversation.
-- **Performance alerts** — Notifications when an agent's performance metrics fall outside normal thresholds.
-- **Usage warnings** — Alerts when your monthly message credit consumption approaches or reaches your plan limit.
-
-You can also set an **Email digest frequency** — choose **Never**, **Daily**, or **Weekly** — to receive a periodic summary email instead of, or in addition to, individual alerts.
-
-<Tip>
-  Enable usage warnings so you receive advance notice before your agents stop responding. This gives you time to upgrade your plan before your credits run out.
-</Tip>
-
-## Browser Push Notifications
-
-Browser push notifications let BotSmith alert you even when you are not actively looking at the page. They are supported in Chrome, Firefox, and Edge.
+## Access your notification preferences
 
 <Steps>
+  <Step title="Open Account Settings">
+    Click your profile avatar in the top-right corner of the BotSmith interface.
+
+    Select **Account Settings**.
+  </Step>
   <Step title="Open Notification Preferences">
-    Navigate to **Account Settings → Notification Preferences** and scroll to the **Browser Push Notifications** section.
+    Navigate to **Notification Preferences**.
   </Step>
-  <Step title="Enable notifications">
-    Click **Enable Notifications**. Your browser will display a permission prompt.
+  <Step title="Personalise your settings">
+    Configure your preferred notification channels and event types.
   </Step>
-  <Step title="Allow in your browser">
-    Click **Allow** in your browser's permission dialog. BotSmith will register your browser and send a test notification to confirm everything is working.
+  <Step title="Save your preferences">
+    Click **Save Preferences** at the bottom of the page to apply your email and in-app notification settings.
   </Step>
 </Steps>
 
-Once enabled, a **Test Notification** button lets you verify that push notifications are working at any time. You can also click **Disable Push** to turn them off without revoking browser-level permissions.
-
 <Note>
-  If you previously denied permission, you can re-enable notifications by clicking the lock icon in your browser's address bar, going to **Site Settings → Notifications**, and setting it to **Allow**.
+  Browser push notification permissions are managed separately through your browser.
 </Note>
 
-## In-App Notification Center
+---
 
-The bell icon in the top navigation bar opens the Notification Center panel. A red badge on the icon shows the count of unread notifications.
+## In-app notifications
 
-From the Notification Center you can:
+Receive important updates directly inside your BotSmith workspace.
 
-- **View all notifications** — A chronological list of recent events including new conversations, usage alerts, performance issues, and system events.
-- **Filter by Unread** — Switch between **All** and **Unread** tabs to focus on notifications that still need your attention.
-- **Mark individual notifications as read** — Click the checkmark icon on a notification, or click the notification itself to mark it as read. If the notification has a linked destination, clicking it also navigates you to the relevant page.
-- **Delete notifications** — Click the trash icon on any notification to remove it from your list.
-- **Mark all as read** — Click **Mark all read** at the top of the panel to clear the badge and mark every notification as read at once.
+The bell icon in the top navigation bar displays a red badge showing the number of unread notifications.
 
-The badge count updates in real time as new notifications arrive.
+### Notification controls
+
+<CardGroup cols={2}>
+  <Card title="Enable in-app notifications" icon="bell">
+    The master toggle for all in-app alerts.
+
+    When disabled, notifications do not appear in the Notification Center.
+  </Card>
+
+  <Card title="Notification sound" icon="volume-2">
+    Play an audio cue when a new notification arrives.
+
+    Available only when in-app notifications are enabled.
+  </Card>
+</CardGroup>
+
+<Tabs>
+  <Tab title="Enabled" icon="toggle-right">
+    Receive new notifications inside BotSmith.
+
+    Your unread notification count appears on the bell icon.
+
+    You can optionally enable notification sounds.
+  </Tab>
+  <Tab title="Disabled" icon="toggle-left">
+    Turn off in-app notifications to reduce interruptions.
+
+    Notification sounds are also inactive when in-app notifications are disabled.
+  </Tab>
+</Tabs>
+
+Click **Save Preferences** after changing your settings.
+
+---
+
+## Email notifications
+
+Receive important BotSmith alerts through your registered account email address.
+
+The **Enable email notifications** master toggle controls the entire email notification channel.
+
+When enabled, you can individually configure which events generate email alerts.
+
+### Available email alerts
+
+<AccordionGroup>
+  <Accordion title="New conversations" icon="messages-square">
+    Receive an email whenever a visitor starts a new chat session with one of your AI agents.
+
+    Useful for monitoring new customer enquiries and conversation activity.
+  </Accordion>
+
+  <Accordion title="High-priority messages" icon="flag">
+    Receive notifications when messages are flagged as high-priority within a conversation.
+
+    Useful for keeping track of important messages that require attention.
+  </Accordion>
+
+  <Accordion title="Performance alerts" icon="activity">
+    Receive notifications when your AI agent's performance metrics fall outside normal thresholds.
+
+    Review your analytics dashboard to investigate performance issues.
+  </Accordion>
+
+  <Accordion title="Usage warnings" icon="gauge">
+    Receive alerts when your monthly message credit consumption approaches or reaches your subscription limit.
+
+    Useful for monitoring your available credits and planning subscription upgrades.
+  </Accordion>
+</AccordionGroup>
+
+<Tip>
+  Keep Usage Warnings enabled to receive advance notice when your message credits are running low.
+
+  This gives you time to review your usage or upgrade your subscription before your agents stop responding.
+</Tip>
+
+### Email notification reference
+
+| Event | When you receive an alert |
+| --- | --- |
+| New conversations | A visitor starts a new chat session. |
+| High-priority messages | A message is flagged as high-priority. |
+| Performance alerts | Agent metrics fall outside normal thresholds. |
+| Usage warnings | Message credits approach or reach the plan limit. |
+
+---
+
+## Email digest frequency
+
+Choose how frequently you receive periodic email summaries.
+
+<CardGroup cols={3}>
+  <Card title="Never" icon="bell-off">
+    No periodic digest emails.
+
+    Suitable if you prefer individual event notifications.
+  </Card>
+
+  <Card title="Daily" icon="calendar-days">
+    Receive a daily summary email.
+
+    Suitable for regularly reviewing agent activity.
+  </Card>
+
+  <Card title="Weekly" icon="calendar">
+    Receive a weekly summary email.
+
+    Suitable for periodic performance and activity reviews.
+  </Card>
+</CardGroup>
+
+Select your preferred option from the **Email digest frequency** setting.
+
+Depending on your configured preferences, digest emails can be received instead of, or in addition to, individual event notifications.
+
+Click **Save Preferences** to apply your selection.
+
+---
+
+## Browser push notifications
+
+Receive BotSmith notifications even when you are not actively looking at the BotSmith page.
+
+### Supported browsers
+
+<CardGroup cols={3}>
+  <Card title="Google Chrome" icon="chrome">
+    Browser push notifications supported.
+  </Card>
+
+  <Card title="Mozilla Firefox" icon="globe">
+    Browser push notifications supported.
+  </Card>
+
+  <Card title="Microsoft Edge" icon="monitor">
+    Browser push notifications supported.
+  </Card>
+</CardGroup>
+
+### Enable browser notifications
+
+<Steps>
+  <Step title="Open Notification Preferences">
+    Navigate to **Account Settings → Notification Preferences**.
+
+    Scroll to the **Browser Push Notifications** section.
+  </Step>
+  <Step title="Enable notifications">
+    Click **Enable Notifications**.
+
+    Your browser displays a notification permission prompt.
+  </Step>
+  <Step title="Allow browser permissions">
+    Click **Allow** in the browser's permission dialog.
+  </Step>
+  <Step title="Confirm browser registration">
+    BotSmith registers your browser and sends a test notification to confirm that the connection is working.
+  </Step>
+</Steps>
+
+### Manage browser push notifications
+
+<Tabs>
+  <Tab title="Enable" icon="bell-ring">
+    Click **Enable Notifications** and grant the required browser permissions.
+
+    BotSmith registers your browser to receive push notifications.
+  </Tab>
+  <Tab title="Test" icon="check-circle">
+    Click **Test Notification** to verify that browser push notifications are working correctly.
+
+    Check whether the test alert appears in your browser or system notification area.
+  </Tab>
+  <Tab title="Disable" icon="bell-off">
+    Click **Disable Push** to stop BotSmith browser push notifications.
+
+    This does not revoke the notification permission previously granted to BotSmith in your browser.
+  </Tab>
+</Tabs>
+
+---
+
+## Browser permission management
+
+Browser-level notification permissions are separate from your BotSmith notification preferences.
+
+```mermaid
+flowchart TD
+    A["Enable Notifications"] --> B["Browser Permission Prompt"]
+    B --> C{"Permission granted?"}
+    C -->|Allow| D["Register Browser"]
+    D --> E["Send Test Notification"]
+    C -->|Deny| F["Notifications Blocked"]
+    F --> G["Update Browser Site Permissions"]
+    G --> A
+
+    classDef node fill:#FAF7FF,stroke:#C4B5FD,color:#4C1D95
+    classDef primary fill:#F3E8FF,stroke:#7C3AED,color:#6D28D9,stroke-width:2px
+
+    class A,B,D,E,F,G node
+    class C primary
+```
+
+### Restore previously denied permissions
+
+If you previously denied browser notification permissions, you can update them manually.
+
+<Steps>
+  <Step title="Open browser site controls">
+    Click the site information, lock or settings icon next to the website address in your browser.
+  </Step>
+  <Step title="Locate notification permissions">
+    Open **Site Settings** or the corresponding website permissions menu.
+
+    Locate the **Notifications** permission.
+  </Step>
+  <Step title="Allow notifications">
+    Change the notification permission to **Allow**.
+  </Step>
+  <Step title="Return to BotSmith">
+    Open Notification Preferences and enable browser push notifications again if required.
+
+    Use **Test Notification** to verify the connection.
+  </Step>
+</Steps>
+
+<Note>
+  The exact location and appearance of browser permission controls may vary depending on your browser and its version.
+</Note>
+
+---
+
+## Notification Center
+
+Manage your recent notifications directly from the BotSmith interface.
+
+Click the bell icon in the top navigation bar to open the Notification Center panel.
+
+A red badge displays the number of unread notifications and updates in real time as new notifications arrive.
+
+### Example notification inbox
+
+<Frame caption="Illustrative example of the BotSmith Notification Center.">
+  <CardGroup cols={1}>
+    <Card title="New conversation" icon="message-circle">
+      A visitor started a new conversation with Support Bot.
+
+      2 minutes ago · Unread
+    </Card>
+
+    <Card title="Message credit warning" icon="triangle-alert">
+      Your monthly credit usage is approaching its limit.
+
+      15 minutes ago · Unread
+    </Card>
+
+    <Card title="Agent performance alert" icon="activity">
+      One of your agents requires performance review.
+
+      1 hour ago · Unread
+    </Card>
+
+    <Card title="System notification" icon="settings">
+      Your notification preferences were updated.
+
+      Yesterday · Read
+    </Card>
+  </CardGroup>
+</Frame>
+
+<Note>
+  These notifications are fictional examples. Your actual Notification Center displays events associated with your account.
+</Note>
+
+### Browse your notifications
+
+<Tabs>
+  <Tab title="All" icon="list">
+    View a chronological list of recent notifications.
+
+    This includes both read and unread events, such as:
+
+    - New conversations.
+    - Usage alerts.
+    - Performance issues.
+    - System notifications.
+  </Tab>
+  <Tab title="Unread" icon="bell">
+    Display only notifications that have not been marked as read.
+
+    Use this view to focus on events that still need your attention.
+  </Tab>
+</Tabs>
+
+---
+
+## Manage individual notifications
+
+<CardGroup cols={2}>
+  <Card title="Mark as read" icon="check">
+    Click the checkmark icon on an individual notification to mark it as read.
+  </Card>
+
+  <Card title="Open notification" icon="arrow-up-right">
+    Click a notification to mark it as read.
+
+    If it has a linked destination, BotSmith also opens the relevant page.
+  </Card>
+
+  <Card title="Delete notification" icon="trash-2">
+    Click the trash icon to remove an individual notification from your list.
+  </Card>
+
+  <Card title="Mark all as read" icon="check-check">
+    Click **Mark all read** at the top of the Notification Center to clear the unread count.
+  </Card>
+</CardGroup>
+
+### Notification actions reference
+
+| Action | Result |
+| --- | --- |
+| Open notification | Marks it as read and follows its linked destination, if available. |
+| Mark as read | Marks the selected notification as read. |
+| Delete | Removes the selected notification from the list. |
+| Mark all read | Marks every notification as read and clears the unread badge. |
+
+<Tip>
+  Use Mark all read after reviewing your notifications to keep the unread indicator focused on newly received events.
+</Tip>
+
+---
+
+## Recommended notification preferences
+
+Choose preferences that match how you use BotSmith.
+
+The following configurations are suggestions, not built-in notification presets.
+
+<Tabs>
+  <Tab title="Essential alerts" icon="shield-check">
+    ### Stay informed about critical events
+
+    | Preference | Suggested setting |
+    | --- | --- |
+    | In-app notifications | On |
+    | Notification sound | Off |
+    | Email notifications | On |
+    | New conversations | Off |
+    | High-priority messages | On |
+    | Performance alerts | On |
+    | Usage warnings | On |
+    | Email digest | Weekly |
+
+    Suitable for users who prefer fewer interruptions.
+  </Tab>
+  <Tab title="Active monitoring" icon="activity">
+    ### Monitor ongoing agent activity
+
+    | Preference | Suggested setting |
+    | --- | --- |
+    | In-app notifications | On |
+    | Notification sound | On |
+    | Email notifications | On |
+    | New conversations | On |
+    | High-priority messages | On |
+    | Performance alerts | On |
+    | Usage warnings | On |
+    | Email digest | Daily |
+
+    Suitable for teams that actively monitor customer conversations and agent performance.
+  </Tab>
+  <Tab title="Quiet workspace" icon="moon">
+    ### Reduce unnecessary interruptions
+
+    | Preference | Suggested setting |
+    | --- | --- |
+    | In-app notifications | On |
+    | Notification sound | Off |
+    | Email notifications | On |
+    | New conversations | Off |
+    | High-priority messages | Off |
+    | Performance alerts | On |
+    | Usage warnings | On |
+    | Email digest | Weekly |
+
+    Suitable for users who prefer reviewing activity periodically while retaining important performance and usage alerts.
+  </Tab>
+</Tabs>
+
+Configure browser push notifications separately according to your preferences.
+
+---
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="I am not receiving in-app notifications" icon="bell-off">
+    Open **Account Settings → Notification Preferences**.
+
+    Confirm that Enable in-app notifications is turned on.
+
+    Click **Save Preferences** to apply your changes.
+  </Accordion>
+
+  <Accordion title="Notification sounds are not playing" icon="volume-x">
+    Confirm that both of the following settings are enabled:
+
+    - Enable in-app notifications.
+    - Notification sound.
+
+    Notification sounds are inactive when in-app notifications are disabled.
+
+    Also check your browser and device audio settings.
+  </Accordion>
+
+  <Accordion title="I am not receiving email notifications" icon="mail">
+    Verify that:
+
+    - Enable email notifications is turned on.
+    - The relevant notification event type is enabled.
+    - Your registered account email address is correct.
+    - Your preferences have been saved.
+
+    Check your email's spam or junk folder if necessary.
+  </Accordion>
+
+  <Accordion title="My email digest is not arriving" icon="calendar">
+    Open your email notification preferences.
+
+    Confirm that email notifications are enabled and that your digest frequency is set to Daily or Weekly rather than Never.
+
+    Click **Save Preferences** after making changes.
+  </Accordion>
+
+  <Accordion title="My browser notification permission is blocked" icon="shield-alert">
+    Open your browser's site information or permission controls.
+
+    Locate the Notifications permission and change it to Allow.
+
+    Return to BotSmith and enable push notifications again if required.
+  </Accordion>
+
+  <Accordion title="Browser push notifications are not appearing" icon="monitor">
+    Confirm that:
+
+    - You are using a supported browser.
+    - Browser notification permissions are allowed.
+    - BotSmith push notifications are enabled.
+
+    Click **Test Notification** to verify the connection.
+
+    Check your device's notification settings if the test notification does not appear.
+  </Accordion>
+
+  <Accordion title="The unread notification badge is still visible" icon="bell">
+    Open the Notification Center.
+
+    Select the **Unread** tab to review notifications that have not yet been marked as read.
+
+    Use the individual checkmark icons or **Mark all read** to clear the unread count.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## Notification management best practices
+
+<CardGroup cols={2}>
+  <Card title="Monitor message credits" icon="gauge">
+    Enable usage warnings to stay informed when your subscription approaches its monthly allowance.
+  </Card>
+
+  <Card title="Review agent performance" icon="activity">
+    Enable performance alerts to identify potential issues with your AI agents.
+  </Card>
+
+  <Card title="Reduce interruptions" icon="volume-x">
+    Disable unnecessary event alerts and notification sounds to maintain a focused workspace.
+  </Card>
+
+  <Card title="Use periodic summaries" icon="calendar">
+    Configure daily or weekly email digests to review notification activity at your preferred frequency.
+  </Card>
+</CardGroup>
+
+## Explore more
+
+<CardGroup cols={2}>
+  <Card title="Account settings" icon="settings" href="/account/settings">
+    Manage your profile and registered email address.
+  </Card>
+
+  <Card title={"Plans & Billing"} icon="credit-card" href="/account/plans">
+    Monitor your monthly message credits and subscription limits.
+  </Card>
+
+  <Card title="Analytics dashboard" icon="chart-no-axes-combined" href="/analytics/dashboard">
+    Review conversation activity and AI agent performance.
+  </Card>
+
+  <Card title="Lead management" icon="users-round" href="/analytics/leads">
+    Configure agent-specific email notifications for captured leads.
+  </Card>
+</CardGroup>

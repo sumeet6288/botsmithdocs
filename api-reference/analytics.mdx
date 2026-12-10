@@ -1,168 +1,1110 @@
 ---
-title: "Analytics API Endpoints for Conversation and Usage Data"
+title: "Build analytics and reporting with the BotSmith API"
 sidebarTitle: "Analytics API"
-description: "Retrieve account dashboard summaries, per-agent conversation analytics, and daily trend data programmatically using the BotSmith Analytics REST API."
+description: "Retrieve account-wide dashboard metrics, per-agent analytics, daily conversation trends and response performance through the BotSmith REST API."
+icon: "chart-no-axes-combined"
 ---
 
-The Analytics API gives you programmatic access to the same data shown on your BotSmith dashboard. Pull conversation counts, message totals, lead counts, and trend data into your own reporting tools or BI dashboards. All endpoints require authentication.
+Turn AI agent activity into actionable reporting insights.
 
-## Dashboard Summary
+The BotSmith Analytics API provides programmatic access to conversation counts, message totals, agent activity, captured leads and historical performance trends.
 
-**`GET /api/analytics/dashboard`**
+Integrate these metrics into your own reporting applications, business intelligence dashboards and internal monitoring tools.
 
-Returns an account-wide summary — totals across all your agents. This is the same snapshot shown at the top of the BotSmith dashboard.
+## Explore analytics endpoints
 
-```bash
-curl -H "Authorization: Bearer TOKEN" \
+<CardGroup cols={3}>
+  <Card title="Dashboard summary" icon="layout-dashboard" href="#dashboard-summary">
+    Retrieve account-wide conversation, message, agent and lead totals.
+  </Card>
+
+  <Card title="Per-agent analytics" icon="bot" href="#per-agent-analytics">
+    Analyse daily conversation and message activity for an individual AI agent.
+  </Card>
+
+  <Card title="Account-level trends" icon="chart-line" href="#account-level-trends">
+    Explore aggregated daily activity and average AI response times.
+  </Card>
+</CardGroup>
+
+<Note>
+  All Analytics API endpoints require authentication.
+
+  Every metric, identifier and timestamp in the examples below is synthetic and does not represent actual BotSmith customer data.
+</Note>
+
+## Endpoint reference
+
+| Method | Endpoint | Scope |
+| --- | --- | --- |
+| `GET` | `/api/analytics/dashboard` | Account summary |
+| `GET` | `/api/analytics/chatbot/{chatbot_id}` | Individual agent |
+| `GET` | `/api/analytics/trends` | Account-wide trends |
+
+### Base URL
+
+```text
+https://app.botsmith.ai/api
+```
+
+### Authentication
+
+Include a valid Bearer access token in every request.
+
+```text
+Authorization: Bearer YOUR_ACCESS_TOKEN
+```
+
+<Card title="Authentication reference" icon="key-round" href="/api-reference/authentication">
+  Learn how to obtain and securely use your BotSmith access token.
+</Card>
+
+<Warning>
+  Never expose actual access tokens, confidential reporting data or private account identifiers in public documentation or shared code examples.
+</Warning>
+
+---
+
+## Dashboard summary
+
+**GET** `/api/analytics/dashboard`
+
+Retrieve an account-wide summary of activity across all your BotSmith AI agents.
+
+This endpoint returns the same summary metrics displayed at the top of your BotSmith analytics dashboard.
+
+### Example dashboard metrics
+
+<CardGroup cols={2}>
+  <Card title="Total conversations" icon="messages-square">
+    ## 1,200
+
+    Conversation sessions across all agents.
+  </Card>
+
+  <Card title="Total messages" icon="message-circle">
+    ## 8,400
+
+    Combined visitor messages and agent responses.
+  </Card>
+
+  <Card title="Active agents" icon="activity">
+    ## 2 / 3
+
+    Agents currently configured with Active status.
+  </Card>
+
+  <Card title="Total chatbots" icon="bot">
+    ## 3
+
+    Total number of AI agents in the account.
+  </Card>
+</CardGroup>
+
+<Card title="Total captured leads" icon="users-round">
+  ## 40
+
+  Leads captured through agent widget lead forms.
+</Card>
+
+<Note>
+  The dashboard above contains synthetic example metrics.
+</Note>
+
+### Request
+
+<CodeGroup>
+
+```bash cURL
+curl -H "Authorization: Bearer YOUR_ACCESS_TOKEN" \
   https://app.botsmith.ai/api/analytics/dashboard
 ```
 
-**Response (`200 OK`):**
+```python Python
+import requests
+
+response = requests.get(
+    "https://app.botsmith.ai/api/analytics/dashboard",
+    headers={
+        "Authorization": "Bearer YOUR_ACCESS_TOKEN"
+    }
+)
+
+response.raise_for_status()
+dashboard = response.json()
+```
+
+```javascript JavaScript
+const response = await fetch(
+  "https://app.botsmith.ai/api/analytics/dashboard",
+  {
+    headers: {
+      Authorization: "Bearer YOUR_ACCESS_TOKEN"
+    }
+  }
+);
+
+if (!response.ok) {
+  throw new Error(`HTTP ${response.status}`);
+}
+
+const dashboard = await response.json();
+```
+
+</CodeGroup>
+
+### Response
+
+**200 OK**
 
 ```json
 {
-  "total_conversations": 1250,
-  "total_messages": 8430,
+  "total_conversations": 1200,
+  "total_messages": 8400,
   "active_chatbots": 2,
   "total_chatbots": 3,
-  "total_leads": 47
+  "total_leads": 40
 }
 ```
 
+### Response fields
+
 <ResponseField name="total_conversations" type="integer">
-  Total number of conversations started across all your agents.
+  Total number of conversations started across all your AI agents.
 </ResponseField>
 
 <ResponseField name="total_messages" type="integer">
-  Total number of messages (user + assistant) exchanged across all your agents.
+  Total number of individual visitor messages and AI-generated responses exchanged across all your agents.
 </ResponseField>
 
 <ResponseField name="active_chatbots" type="integer">
-  Number of agents currently set to `"active"` status.
+  Number of agents currently configured with `active` status.
 </ResponseField>
 
 <ResponseField name="total_chatbots" type="integer">
-  Total number of agents in your account, regardless of status.
+  Total number of AI agents in your account, regardless of status.
 </ResponseField>
 
 <ResponseField name="total_leads" type="integer">
-  Total number of leads captured by your agents' widget lead forms.
+  Total number of leads captured through your agents' widget lead forms.
 </ResponseField>
+
+<Tip>
+  Use the dashboard summary endpoint to populate high-level KPI cards in your own reporting application.
+</Tip>
 
 ---
 
-## Per-Agent Analytics
+## Per-agent analytics
 
-**`GET /api/analytics/chatbot/{chatbot_id}`**
+**GET** `/api/analytics/chatbot/{chatbot_id}`
 
-Returns conversation and message counts broken down by day for a specific agent. Use the `days` query parameter to control the time window.
+Retrieve conversation and message activity for a specific AI agent.
 
-```bash
-curl -H "Authorization: Bearer TOKEN" \
-  "https://app.botsmith.ai/api/analytics/chatbot/CHATBOT_ID?days=30"
+This endpoint returns aggregate totals for the requested period, together with daily conversation and message counts.
+
+### Request
+
+<CodeGroup>
+
+```bash cURL
+curl -H "Authorization: Bearer YOUR_ACCESS_TOKEN" \
+  "https://app.botsmith.ai/api/analytics/chatbot/YOUR_CHATBOT_ID?days=30"
 ```
 
-**Path parameters:**
+```python Python
+import requests
+
+chatbot_id = "YOUR_CHATBOT_ID"
+
+response = requests.get(
+    f"https://app.botsmith.ai/api/analytics/chatbot/{chatbot_id}",
+    headers={
+        "Authorization": "Bearer YOUR_ACCESS_TOKEN"
+    },
+    params={"days": 30}
+)
+
+response.raise_for_status()
+analytics = response.json()
+```
+
+```javascript JavaScript
+const chatbotId = "YOUR_CHATBOT_ID";
+
+const response = await fetch(
+  `https://app.botsmith.ai/api/analytics/chatbot/${chatbotId}?days=30`,
+  {
+    headers: {
+      Authorization: "Bearer YOUR_ACCESS_TOKEN"
+    }
+  }
+);
+
+if (!response.ok) {
+  throw new Error(`HTTP ${response.status}`);
+}
+
+const analytics = await response.json();
+```
+
+</CodeGroup>
+
+### Path parameters
 
 <ParamField path="chatbot_id" type="string" required>
-  The unique ID of the agent to retrieve analytics for.
+  Unique identifier of the AI agent whose analytics you want to retrieve.
 </ParamField>
 
-**Query parameters:**
+### Query parameters
 
-<ParamField query="days" type="integer">
-  Number of days to look back from today. Defaults to `30`. Accepted range: `1`–`365`.
+<ParamField query="days" default="30" type="integer">
+  Number of days to look back from the current date.
+
+  Accepted range: 1 to 365.
+
+  If omitted, the API uses a 30-day reporting window.
 </ParamField>
 
-**Response (`200 OK`):**
+### Response
+
+**200 OK**
+
+The following synthetic response illustrates a three-day reporting period.
 
 ```json
 {
-  "total_conversations": 87,
-  "total_messages": 624,
-  "date_range": ["2024-05-02", "2024-05-03", "2024-05-04"],
+  "total_conversations": 8,
+  "total_messages": 59,
+  "date_range": [
+    "2025-01-01",
+    "2025-01-02",
+    "2025-01-03"
+  ],
   "conversations_by_date": {
-    "2024-05-02": 3,
-    "2024-05-03": 5,
-    "2024-05-04": 2
+    "2025-01-01": 3,
+    "2025-01-02": 5,
+    "2025-01-03": 0
   },
   "messages_by_date": {
-    "2024-05-02": 21,
-    "2024-05-03": 38,
-    "2024-05-04": 14
+    "2025-01-01": 21,
+    "2025-01-02": 38,
+    "2025-01-03": 0
   }
 }
 ```
 
+The example uses fixed fictional dates for readability. Actual dates reflect the requested reporting window.
+
+### Response fields
+
 <ResponseField name="total_conversations" type="integer">
-  Total conversations in the requested date range.
+  Total number of conversations within the requested reporting period.
 </ResponseField>
 
 <ResponseField name="total_messages" type="integer">
-  Total messages (user + assistant) in the requested date range.
+  Total number of individual visitor messages and agent responses within the requested reporting period.
 </ResponseField>
 
 <ResponseField name="date_range" type="array">
-  Ordered array of ISO 8601 date strings (`YYYY-MM-DD`) covering the requested window.
+  Ordered array of ISO 8601 date strings covering the requested reporting window.
+
+  Date format: `YYYY-MM-DD`.
 </ResponseField>
 
 <ResponseField name="conversations_by_date" type="object">
-  Map of `date → conversation count` for each day in the range. Days with no activity are included with a count of `0`.
+  Object mapping each date to its conversation count.
+
+  Dates with no conversation activity are included with a count of zero.
 </ResponseField>
 
 <ResponseField name="messages_by_date" type="object">
-  Map of `date → message count` for each day in the range. Days with no activity are included with a count of `0`.
+  Object mapping each date to its message count.
+
+  Dates with no message activity are included with a count of zero.
 </ResponseField>
+
+### Example agent performance
+
+<CardGroup cols={2}>
+  <Card title="Conversations" icon="messages-square">
+    ## 8
+
+    Across the three-day example period.
+  </Card>
+
+  <Card title="Messages" icon="message-circle">
+    ## 59
+
+    Individual messages during the same period.
+  </Card>
+</CardGroup>
+
+<Tabs>
+  <Tab title="Message activity" icon="chart-line">
+    ```mermaid
+    xychart-beta
+    title "Example daily messages"
+    x-axis ["Jan 1", "Jan 2", "Jan 3"]
+    y-axis "Messages" 0 --> 40
+    line [21, 38, 0]
+    ```
+
+    | Date | Messages |
+    | --- | --- |
+    | Jan 1 | 21 |
+    | Jan 2 | 38 |
+    | Jan 3 | 0 |
+    | Total | 59 |
+  </Tab>
+  <Tab title="Conversation activity" icon="chart-column">
+    ```mermaid
+    xychart-beta
+    title "Example daily conversations"
+    x-axis ["Jan 1", "Jan 2", "Jan 3"]
+    y-axis "Conversations" 0 --> 6
+    bar [3, 5, 0]
+    ```
+
+    | Date | Conversations |
+    | --- | --- |
+    | Jan 1 | 3 |
+    | Jan 2 | 5 |
+    | Jan 3 | 0 |
+    | Total | 8 |
+  </Tab>
+</Tabs>
+
+<Note>
+  These charts illustrate the synthetic response above and are not connected to a live account.
+</Note>
 
 ---
 
-## Account-Level Trends
+## Account-level trends
 
-**`GET /api/analytics/trends`**
+**GET** `/api/analytics/trends`
 
-Returns aggregated daily conversation and message counts across **all** your agents for the requested period. Also includes the average AI response time. Use this endpoint to power time-series charts in your own dashboards.
+Retrieve aggregated daily conversation and message activity across all your BotSmith AI agents.
 
-```bash
-curl -H "Authorization: Bearer TOKEN" \
+This endpoint also returns the average AI response time for the requested period.
+
+Use it to build account-wide time-series charts and performance reports.
+
+### Request
+
+<CodeGroup>
+
+```bash cURL
+curl -H "Authorization: Bearer YOUR_ACCESS_TOKEN" \
   "https://app.botsmith.ai/api/analytics/trends?days=14"
 ```
 
-**Query parameters:**
+```python Python
+import requests
 
-<ParamField query="days" type="integer">
-  Number of days to look back from today. Defaults to `30`. Accepted range: `1`–`365`.
+response = requests.get(
+    "https://app.botsmith.ai/api/analytics/trends",
+    headers={
+        "Authorization": "Bearer YOUR_ACCESS_TOKEN"
+    },
+    params={"days": 14}
+)
+
+response.raise_for_status()
+trends = response.json()
+```
+
+```javascript JavaScript
+const response = await fetch(
+  "https://app.botsmith.ai/api/analytics/trends?days=14",
+  {
+    headers: {
+      Authorization: "Bearer YOUR_ACCESS_TOKEN"
+    }
+  }
+);
+
+if (!response.ok) {
+  throw new Error(`HTTP ${response.status}`);
+}
+
+const trends = await response.json();
+```
+
+</CodeGroup>
+
+### Query parameters
+
+<ParamField query="days" default="30" type="integer">
+  Number of days to look back from the current date.
+
+  Accepted range: 1 to 365.
+
+  If omitted, the API uses a 30-day reporting window.
 </ParamField>
 
-**Response (`200 OK`):**
+### Response
+
+**200 OK**
+
+The following synthetic response illustrates a three-day reporting period.
 
 ```json
 {
   "conversations": [
-    { "date": "May 19", "count": 12 },
-    { "date": "May 20", "count": 18 },
-    { "date": "May 21", "count": 9 }
+    {
+      "date": "Jan 1",
+      "count": 10
+    },
+    {
+      "date": "Jan 2",
+      "count": 15
+    },
+    {
+      "date": "Jan 3",
+      "count": 5
+    }
   ],
   "messages": [
-    { "date": "May 19", "count": 88 },
-    { "date": "May 20", "count": 135 },
-    { "date": "May 21", "count": 61 }
+    {
+      "date": "Jan 1",
+      "count": 60
+    },
+    {
+      "date": "Jan 2",
+      "count": 90
+    },
+    {
+      "date": "Jan 3",
+      "count": 30
+    }
   ],
   "avg_response_time": "1s"
 }
 ```
 
+### Response fields
+
 <ResponseField name="conversations" type="array">
-  Array of objects, one per day, each with a `date` label (formatted `"Mon DD"`) and a `count` of new conversations.
+  Array of daily conversation activity records.
+
+  Each object contains a formatted date label and the number of new conversations.
 </ResponseField>
 
 <ResponseField name="messages" type="array">
-  Array of objects, one per day, each with a `date` label and a `count` of total messages across all agents.
+  Array of daily message activity records.
+
+  Each object contains a formatted date label and the total number of individual messages across all agents.
 </ResponseField>
 
 <ResponseField name="avg_response_time" type="string">
-  Average time between a user message and the agent's reply for the period. Formatted as a human-readable string: `"450ms"`, `"1s"`, `"2m 15s"`, etc. Returns `"0s"` if there are no conversations in the period.
+  Average time between a visitor message and the AI agent's reply during the requested reporting period.
+
+  Returns a human-readable duration, such as:
+
+  - `450ms`
+  - `1s`
+  - `2m 15s`
+
+  Returns `0s` when there are no conversations in the period.
 </ResponseField>
 
+### Daily activity object
+
+Both activity arrays contain objects with the following structure.
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `date` | string | Formatted month and day label, such as `May 19`. |
+| `count` | integer | Number of conversations or messages for that date. |
+
+### Example trend report
+
+<CardGroup cols={3}>
+  <Card title="Conversations" icon="messages-square">
+    ## 30
+
+    Calculated from the example daily records.
+  </Card>
+
+  <Card title="Messages" icon="message-circle">
+    ## 180
+
+    Calculated from the example daily records.
+  </Card>
+
+  <Card title="Average response" icon="timer">
+    ## 1s
+
+    Returned by the API for the example period.
+  </Card>
+</CardGroup>
+
+<Tabs>
+  <Tab title="Message trends" icon="chart-line">
+    ```mermaid
+    xychart-beta
+    title "Example account message activity"
+    x-axis ["Jan 1", "Jan 2", "Jan 3"]
+    y-axis "Messages" 0 --> 100
+    line [60, 90, 30]
+    ```
+  </Tab>
+  <Tab title="Conversation trends" icon="chart-column">
+    ```mermaid
+    xychart-beta
+    title "Example account conversation activity"
+    x-axis ["Jan 1", "Jan 2", "Jan 3"]
+    y-axis "Conversations" 0 --> 20
+    bar [10, 15, 5]
+    ```
+  </Tab>
+</Tabs>
+
 <Note>
-  If you have no agents yet, the trends endpoint returns empty arrays for `conversations` and `messages` and an `avg_response_time` of `"0s"`.
+  The conversation and message totals shown above are calculated from the daily activity arrays.
+
+  They are not additional fields returned by the trends endpoint.
 </Note>
+
+---
+
+## Understand average response time
+
+The `avg_response_time` field represents the average time between a user message and the corresponding AI agent response.
+
+<CardGroup cols={3}>
+  <Card title="Milliseconds" icon="zap">
+    ## 450ms
+
+    A duration of 0.45 seconds.
+  </Card>
+
+  <Card title="Seconds" icon="timer">
+    ## 1s
+
+    A duration of one second.
+  </Card>
+
+  <Card title="Minutes and seconds" icon="clock">
+    ## 2m 15s
+
+    A duration of 135 seconds.
+  </Card>
+</CardGroup>
+
+### Response time reference
+
+| API value | Equivalent milliseconds |
+| --- | --- |
+| `450ms` | 450 |
+| `1s` | 1,000 |
+| `2m 15s` | 135,000 |
+| `0s` | 0 |
+
+<Warning>
+  The average response time is returned as a formatted string, not a numeric value.
+
+  Convert it into a consistent numeric unit before performing calculations or plotting numeric performance charts.
+</Warning>
+
+<Note>
+  A value of `0s` can indicate that no conversations occurred during the requested period.
+
+  Do not interpret this value alone as evidence of instantaneous AI responses.
+</Note>
+
+The account-level trends endpoint returns one average response time for the entire reporting period. It does not return a separate response time measurement for each day.
+
+---
+
+## Configure your reporting period
+
+The per-agent analytics and account-level trends endpoints support a custom reporting window through the optional `days` query parameter.
+
+<CardGroup cols={3}>
+  <Card title="Default window" icon="calendar">
+    ## 30 days
+
+    Used when the days parameter is omitted.
+  </Card>
+
+  <Card title="Minimum window" icon="calendar-days">
+    ## 1 day
+
+    Shortest supported reporting period.
+  </Card>
+
+  <Card title="Maximum window" icon="calendar-range">
+    ## 365 days
+
+    Longest supported reporting period.
+  </Card>
+</CardGroup>
+
+### Reporting period examples
+
+<Tabs>
+  <Tab title="7 Days">
+    Retrieve a short-term account activity report.
+
+    ```bash
+    curl -H "Authorization: Bearer YOUR_ACCESS_TOKEN" \
+      "https://app.botsmith.ai/api/analytics/trends?days=7"
+    ```
+  </Tab>
+  <Tab title="30 Days">
+    Retrieve a 30-day account activity report.
+
+    ```bash
+    curl -H "Authorization: Bearer YOUR_ACCESS_TOKEN" \
+      "https://app.botsmith.ai/api/analytics/trends?days=30"
+    ```
+  </Tab>
+  <Tab title="90 Days">
+    Retrieve a longer-term account activity report.
+
+    ```bash
+    curl -H "Authorization: Bearer YOUR_ACCESS_TOKEN" \
+      "https://app.botsmith.ai/api/analytics/trends?days=90"
+    ```
+  </Tab>
+  <Tab title="Custom range">
+    Choose any integer from 1 to 365.
+
+    ```bash
+    curl -H "Authorization: Bearer YOUR_ACCESS_TOKEN" \
+      "https://app.botsmith.ai/api/analytics/trends?days=365"
+    ```
+
+    The same parameter is supported by the per-agent analytics endpoint.
+  </Tab>
+</Tabs>
+
+<Note>
+  The dashboard summary endpoint returns account-wide totals and does not have a documented days query parameter.
+</Note>
+
+---
+
+## Compare analytics endpoints
+
+Choose the appropriate endpoint based on your reporting requirements.
+
+| Capability | Dashboard summary | Per-agent analytics | Account trends |
+| --- | --- | --- | --- |
+| Account-wide scope | Yes | No | Yes |
+| Individual agent scope | No | Yes | No |
+| Conversation totals | Direct field | Direct field | Calculated from daily records |
+| Message totals | Direct field | Direct field | Calculated from daily records |
+| Daily conversation counts | No | Yes | Yes |
+| Daily message counts | No | Yes | Yes |
+| Active agent count | Yes | No | No |
+| Total agent count | Yes | No | No |
+| Lead count | Yes | No | No |
+| Average response time | No | No | Yes |
+| Custom reporting period | Not documented | 1–365 days | 1–365 days |
+
+### Date format differences
+
+<Tabs>
+  <Tab title="Per-agent dates" icon="calendar">
+    Per-agent analytics returns ISO 8601 date strings.
+
+    ```json
+    {
+      "date_range": [
+        "2025-01-01",
+        "2025-01-02"
+      ],
+      "messages_by_date": {
+        "2025-01-01": 21,
+        "2025-01-02": 38
+      }
+    }
+    ```
+
+    Use the ordered date_range array to align daily activity values.
+  </Tab>
+  <Tab title="Account trend dates" icon="chart-line">
+    Account-level trends return formatted month and day labels.
+
+    ```json
+    {
+      "messages": [
+        {
+          "date": "Jan 1",
+          "count": 60
+        },
+        {
+          "date": "Jan 2",
+          "count": 90
+        }
+      ]
+    }
+    ```
+
+    These date labels do not include the year.
+
+    Do not assume that a formatted month and day label is a complete ISO date.
+  </Tab>
+</Tabs>
+
+---
+
+## Handle empty analytics data
+
+When an account has no AI agents, the account-level trends endpoint returns empty activity arrays and a response time of zero.
+
+### Example empty response
+
+```json
+{
+  "conversations": [],
+  "messages": [],
+  "avg_response_time": "0s"
+}
+```
+
+<Card title="No activity available" icon="chart-no-axes-combined">
+  No analytics activity to display.
+
+  Create an AI agent and start handling conversations to generate reporting data.
+</Card>
+
+<Note>
+  This is an illustrative empty-state design for an external reporting application.
+</Note>
+
+### Empty data handling
+
+<AccordionGroup>
+  <Accordion title="An individual date has zero activity" icon="calendar">
+    Per-agent analytics includes dates with no activity using a count of zero.
+
+    Preserve these dates when constructing time-series charts.
+  </Accordion>
+
+  <Accordion title="The trends arrays are empty" icon="chart-line">
+    Check whether the account contains any AI agents.
+
+    Handle empty arrays gracefully and display an appropriate empty state rather than attempting to plot missing values.
+  </Accordion>
+
+  <Accordion title="The average response time is 0s" icon="timer">
+    Check whether conversations occurred during the requested reporting period.
+
+    A zero-second response time can represent an absence of conversation activity.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## Build a custom analytics dashboard
+
+Combine the three analytics endpoints to create an external reporting interface.
+
+```mermaid
+flowchart TD
+    A["Your Reporting Application"] --> B["BotSmith Analytics API"]
+    B --> C["Dashboard Summary"]
+    B --> D["Per-Agent Analytics"]
+    B --> E["Account-Level Trends"]
+    C --> F["KPI Cards"]
+    D --> G["Individual Agent Reports"]
+    E --> H["Account Trend Charts"]
+    F --> I["Custom Analytics Dashboard"]
+    G --> I
+    H --> I
+
+    classDef node fill:#FAF7FF,stroke:#C4B5FD,color:#4C1D95
+    classDef primary fill:#F3E8FF,stroke:#7C3AED,color:#6D28D9,stroke-width:2px
+
+    class A,C,D,E,F,G,H node
+    class B,I primary
+```
+
+<Steps>
+  <Step title="Authenticate your application">
+    Obtain a valid access token and store it securely on your application server.
+  </Step>
+  <Step title="Retrieve dashboard metrics">
+    Call the dashboard summary endpoint to populate your account-wide KPI cards.
+  </Step>
+  <Step title="Configure the reporting period">
+    Allow users to select an appropriate reporting window between 1 and 365 days.
+  </Step>
+  <Step title="Retrieve daily activity">
+    Use the account-level trends endpoint to retrieve conversation and message counts.
+  </Step>
+  <Step title="Enable agent-level reporting">
+    Use the per-agent analytics endpoint when a user selects an individual AI agent.
+  </Step>
+  <Step title="Present your reporting data">
+    Convert daily activity records into charts and display response time values using the appropriate units.
+
+    Handle empty responses and unsuccessful requests gracefully.
+  </Step>
+</Steps>
+
+---
+
+## Process analytics data
+
+The following examples demonstrate how to transform API responses into data suitable for reporting applications.
+
+<Tabs>
+  <Tab title="Per-agent chart data" icon="chart-column">
+    <CodeGroup>
+
+    ```python Python
+    chart_data = [
+        {
+            "date": date,
+            "conversations": analytics[
+                "conversations_by_date"
+            ].get(date, 0),
+            "messages": analytics[
+                "messages_by_date"
+            ].get(date, 0)
+        }
+        for date in analytics["date_range"]
+    ]
+    ```
+
+    ```javascript JavaScript
+    const chartData = analytics.date_range.map(
+      (date) => ({
+        date,
+        conversations:
+          analytics.conversations_by_date[date] ?? 0,
+        messages:
+          analytics.messages_by_date[date] ?? 0
+      })
+    );
+    ```
+
+    </CodeGroup>
+
+    These examples use the analytics object returned by the per-agent endpoint.
+
+    They combine the ordered date array with the daily conversation and message maps.
+  </Tab>
+  <Tab title="Account trend totals" icon="calculator">
+    <CodeGroup>
+
+    ```python Python
+    total_conversations = sum(
+        item["count"]
+        for item in trends["conversations"]
+    )
+    
+    total_messages = sum(
+        item["count"]
+        for item in trends["messages"]
+    )
+    ```
+
+    ```javascript JavaScript
+    const totalConversations =
+      trends.conversations.reduce(
+        (total, item) => total + item.count,
+        0
+      );
+    
+    const totalMessages =
+      trends.messages.reduce(
+        (total, item) => total + item.count,
+        0
+      );
+    ```
+
+    </CodeGroup>
+
+    These examples calculate reporting-period totals from the daily activity arrays returned by the account-level trends endpoint.
+  </Tab>
+  <Tab title="Active agent percentage" icon="activity">
+    <CodeGroup>
+
+    ```python Python
+    active_percentage = (
+        dashboard["active_chatbots"]
+        / dashboard["total_chatbots"] * 100
+        if dashboard["total_chatbots"] > 0
+        else 0
+    )
+    ```
+
+    ```javascript JavaScript
+    const activePercentage =
+      dashboard.total_chatbots > 0
+        ? (
+            dashboard.active_chatbots
+            / dashboard.total_chatbots
+          ) * 100
+        : 0;
+    ```
+
+    </CodeGroup>
+
+    This calculated metric represents the percentage of agents currently configured with Active status.
+
+    It is derived from the dashboard summary response and is not returned as a separate API field.
+  </Tab>
+</Tabs>
+
+---
+
+## Analytics messages versus billing credits
+
+Analytics message counts include both visitor messages and AI-generated responses.
+
+Billing message credits count complete user-message and agent-response pairs.
+
+| Complete conversation turns | Analytics messages | Billing credits |
+| --- | --- | --- |
+| 1 | 2 | 1 |
+| 5 | 10 | 5 |
+| 10 | 20 | 10 |
+| 100 | 200 | 100 |
+
+<Warning>
+  Do not use total_messages directly as your subscription's consumed message credit count.
+
+  Analytics activity and billing usage represent different measurements.
+</Warning>
+
+<Card title="Message credits and subscription limits" icon="credit-card" href="/account/plans">
+  Understand monthly message allowances, usage tracking and billing cycles.
+</Card>
+
+---
+
+## Error handling
+
+The Analytics API follows the general BotSmith HTTP status conventions.
+
+| Status | Meaning | Suggested action |
+| --- | --- | --- |
+| `200` | OK | Process the returned analytics data. |
+| `400` | Bad Request | Review request parameters. |
+| `401` | Unauthorized | Verify your Bearer access token. |
+| `403` | Forbidden | Review applicable permissions and subscription restrictions. |
+| `404` | Not Found | Verify the requested resource identifier. |
+| `429` | Too Many Requests | Respect API request limits before retrying. |
+| `500` | Internal Server Error | Investigate the failure and retry when appropriate. |
+
+These are general API status conventions. Specific error responses depend on the endpoint and request.
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="My analytics request returns 401" icon="key-round">
+    Verify that the request includes a valid Bearer access token.
+
+    ```text
+    Authorization: Bearer YOUR_ACCESS_TOKEN
+    ```
+
+    Obtain fresh authentication credentials if necessary.
+  </Accordion>
+
+  <Accordion title="My reporting period is incorrect" icon="calendar">
+    Verify that the days parameter is an integer between 1 and 365.
+
+    The per-agent analytics and account-level trends endpoints use a default window of 30 days when the parameter is omitted.
+  </Accordion>
+
+  <Accordion title="My analytics charts contain missing dates" icon="chart-line">
+    When processing per-agent analytics, use the date_range array to construct the chart's date axis.
+
+    Days without activity should be represented with zero values.
+  </Accordion>
+
+  <Accordion title="My response time cannot be used in calculations" icon="timer">
+    The avg_response_time field contains a human-readable duration string.
+
+    Convert supported duration formats into a consistent numeric unit before performing calculations.
+  </Accordion>
+
+  <Accordion title="My agent analytics are not loading" icon="bot">
+    Verify the chatbot ID and authentication credentials.
+
+    Confirm that the requested agent is associated with your account.
+  </Accordion>
+
+  <Accordion title="My analytics totals differ from billing usage" icon="credit-card">
+    Analytics counts individual visitor messages and agent responses.
+
+    Billing credits count complete visitor-message and agent-response pairs.
+
+    Review your subscription usage separately from analytics message totals.
+  </Accordion>
+
+  <Accordion title="My account-level trends are empty" icon="database">
+    Check whether your account contains any agents.
+
+    If no agents exist, the trends endpoint returns empty arrays and an average response time of 0s.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## Developer best practices
+
+<CardGroup cols={2}>
+  <Card title="Protect reporting data" icon="shield-check">
+    Restrict access to account analytics and confidential business performance metrics.
+  </Card>
+
+  <Card title="Use appropriate reporting windows" icon="calendar-range">
+    Request only the date range required for your application.
+  </Card>
+
+  <Card title="Respect API limits" icon="gauge">
+    Avoid excessive polling and reuse recently retrieved analytics where appropriate.
+  </Card>
+
+  <Card title="Handle empty datasets" icon="database">
+    Provide clear empty states and correctly represent dates without activity.
+  </Card>
+
+  <Card title="Protect credentials" icon="key-round">
+    Keep privileged access tokens on your application server.
+  </Card>
+
+  <Card title="Use synthetic examples" icon="code">
+    Use fictional metrics and placeholder identifiers in public documentation, demonstrations and shared code examples.
+  </Card>
+</CardGroup>
+
+---
+
+## Continue building
+
+<CardGroup cols={2}>
+  <Card title="Analytics dashboard" icon="chart-no-axes-combined" href="/analytics/dashboard">
+    Explore BotSmith's built-in analytics and performance reporting features.
+  </Card>
+
+  <Card title="Agents API" icon="bot" href="/api-reference/agents">
+    Retrieve and manage the AI agents associated with your analytics reports.
+  </Card>
+
+  <Card title="Chat API" icon="messages-square" href="/api-reference/chat">
+    Retrieve conversation history and individual message transcripts.
+  </Card>
+
+  <Card title="Leads API" icon="users-round" href="/api-reference/leads">
+    Retrieve captured leads and integrate them into external business applications.
+  </Card>
+
+  <Card title="Authentication" icon="key-round" href="/api-reference/authentication">
+    Securely authenticate protected BotSmith API requests.
+  </Card>
+
+  <Card title={"Plans & Billing"} icon="credit-card" href="/account/plans">
+    Understand subscription allowances, message credits and account usage.
+  </Card>
+</CardGroup>

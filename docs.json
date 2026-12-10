@@ -1,10 +1,11 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "name": "BotSmith",
-  "theme": "almond",
+  "theme": "mint",
   "colors": {
-    "primary": "#ffffff",
-    "light": "#040404"
+    "primary": "#7842D8",
+    "light": "#A78BFA",
+    "dark": "#7842D8"
   },
   "favicon": "https://media.brand.dev/d0db0452-5993-42b3-a301-7c98ed60e0a4.png",
   "navigation": {
@@ -89,5 +90,25 @@
       "label": "Get Started",
       "href": "/quickstart"
     }
+  },
+  "icons": {
+    "library": "lucide"
+  },
+  "background": {
+    "color": {
+      "light": "#FCFBFA",
+      "dark": "#111111"
+    }
+  },
+  "fonts": {
+    "heading": {
+      "family": "Inter"
+    },
+    "body": {
+      "family": "Inter"
+    }
+  },
+  "appearance": {
+    "default": "light"
   }
 }

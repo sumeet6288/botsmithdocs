@@ -1,47 +1,209 @@
 ---
-title: "BotSmith Sources API: Add Files, Websites, and Text"
+title: "Manage training sources with the BotSmith API"
 sidebarTitle: "Sources API"
-description: "Add files, websites, and text as training sources to your BotSmith agents using the REST API. Manage and delete sources programmatically."
+description: "Programmatically upload files, connect websites, add text content, monitor source processing and manage your agent's knowledge base through the REST API."
+icon: "database"
 ---
 
-The Sources API lets you add, list, and delete the training data that powers your agents. Sources include uploaded files, scraped websites, and plain text snippets. After you add a source, BotSmith processes it asynchronously — chunking, embedding, and storing it in the agent's knowledge base. All endpoints require authentication.
+Build powerful knowledge bases for your AI agents directly from your applications.
 
-## List Sources for an Agent
+The BotSmith Sources API allows you to add, retrieve and delete the training sources that power your AI agents.
 
-**`GET /api/sources/chatbot/{chatbot_id}`**
+BotSmith processes source content through chunking, embedding and indexing to make information available within the agent's knowledge base.
 
-Returns all training sources attached to the specified agent.
+## Supported source types
 
-```bash
-curl -H "Authorization: Bearer TOKEN" \
-  https://app.botsmith.ai/api/sources/chatbot/CHATBOT_ID
+<CardGroup cols={3}>
+  <Card title="File uploads" icon="file-up" href="#upload-a-file-source">
+    Upload documents and spreadsheets as training sources.
+
+    **Maximum size:** 100 MB
+  </Card>
+
+  <Card title="Website sources" icon="globe" href="#add-a-website-source">
+    Extract content from publicly accessible webpages.
+  </Card>
+
+  <Card title="Text sources" icon="file-text" href="#add-a-text-source">
+    Add plain text directly to your agent's knowledge base.
+  </Card>
+</CardGroup>
+
+<Note>
+  All Sources API endpoints require authentication.
+
+  The examples in this documentation use fictional training content, generic filenames and placeholder identifiers only.
+</Note>
+
+## Endpoint reference
+
+| Method | Endpoint | Success response |
+| --- | --- | --- |
+| `GET` | `/api/sources/chatbot/{chatbot_id}` | 200 OK |
+| `POST` | `/api/sources/chatbot/{chatbot_id}/file` | 201 Created |
+| `POST` | `/api/sources/chatbot/{chatbot_id}/website` | 201 Created |
+| `POST` | `/api/sources/chatbot/{chatbot_id}/text` | 201 Created |
+| `DELETE` | `/api/sources/{source_id}` | 204 No Content |
+
+### Authentication
+
+Include a valid Bearer access token in every request.
+
+```text
+Authorization: Bearer YOUR_ACCESS_TOKEN
 ```
 
-**Path parameters:**
+<Card title="Authentication reference" icon="key-round" href="/api-reference/authentication">
+  Learn how to obtain and securely use your BotSmith access token.
+</Card>
+
+<Warning>
+  Never include actual access tokens, private source content, confidential documents or real account identifiers in public documentation or shared code examples.
+</Warning>
+
+---
+
+## Source processing lifecycle
+
+File and website sources are processed asynchronously after submission.
+
+```mermaid
+flowchart TD
+    A["Submit Training Source"] --> B{"Source Type"}
+    B -->|File| C["Extract File Content"]
+    B -->|Website| D["Extract Webpage Content"]
+    B -->|Text| H["Completed"]
+    C --> E["Chunk and Embed Content"]
+    D --> E
+    E --> F{"Processing Successful?"}
+    F -->|Yes| H
+    F -->|No| G["Failed"]
+    H --> I["Agent Knowledge Base"]
+
+    classDef node fill:#FAF7FF,stroke:#C4B5FD,color:#4C1D95
+    classDef primary fill:#F3E8FF,stroke:#7C3AED,color:#6D28D9,stroke-width:2px
+    classDef error fill:#FEF2F2,stroke:#FCA5A5,color:#991B1B
+
+    class A,C,D,E,I node
+    class B,F,H primary
+    class G error
+```
+
+This diagram illustrates the documented source processing workflow.
+
+### Processing states
+
+<CardGroup cols={3}>
+  <Card title="Processing" icon="loader-circle">
+    `processing`
+
+    Source content is being processed and indexed.
+  </Card>
+
+  <Card title="Completed" icon="circle-check">
+    `completed`
+
+    Source processing has completed.
+  </Card>
+
+  <Card title="Failed" icon="circle-alert">
+    `failed`
+
+    Source processing was unsuccessful.
+
+    Inspect the `error_message` field.
+  </Card>
+</CardGroup>
+
+<Info>
+  File and website creation requests initially return a processing status.
+
+  Plain text sources return a completed status immediately.
+</Info>
+
+---
+
+## List sources for an agent
+
+**GET** `/api/sources/chatbot/{chatbot_id}`
+
+Retrieve all training sources attached to a specific BotSmith AI agent.
+
+Use this endpoint to review existing sources, retrieve source identifiers and monitor processing status.
+
+### Request
+
+<CodeGroup>
+
+```bash cURL
+curl -H "Authorization: Bearer YOUR_ACCESS_TOKEN" \
+  https://app.botsmith.ai/api/sources/chatbot/YOUR_CHATBOT_ID
+```
+
+```python Python
+import requests
+
+chatbot_id = "YOUR_CHATBOT_ID"
+
+response = requests.get(
+    f"https://app.botsmith.ai/api/sources/chatbot/{chatbot_id}",
+    headers={
+        "Authorization": "Bearer YOUR_ACCESS_TOKEN"
+    }
+)
+
+response.raise_for_status()
+sources = response.json()
+```
+
+```javascript JavaScript
+const chatbotId = "YOUR_CHATBOT_ID";
+
+const response = await fetch(
+  `https://app.botsmith.ai/api/sources/chatbot/${chatbotId}`,
+  {
+    headers: {
+      Authorization: "Bearer YOUR_ACCESS_TOKEN"
+    }
+  }
+);
+
+if (!response.ok) {
+  throw new Error(`HTTP ${response.status}`);
+}
+
+const sources = await response.json();
+```
+
+</CodeGroup>
+
+### Path parameters
 
 <ParamField path="chatbot_id" type="string" required>
-  The unique ID of the agent whose sources you want to list.
+  Unique identifier of the agent whose training sources you want to retrieve.
 </ParamField>
 
-**Response (`200 OK`):**
+### Response
+
+**200 OK**
 
 ```json
 [
   {
-    "id": "src_abc123",
-    "chatbot_id": "bot_abc123",
+    "id": "EXAMPLE_FILE_SOURCE_ID",
+    "chatbot_id": "EXAMPLE_CHATBOT_ID",
     "type": "file",
-    "name": "product-manual.pdf",
+    "name": "example-manual.pdf",
     "url": null,
     "file_type": "pdf",
     "file_size": 204800,
     "status": "completed",
     "error_message": null,
-    "created_at": "2024-06-01T09:15:00Z"
+    "created_at": "2025-01-01T09:15:00Z"
   },
   {
-    "id": "src_def456",
-    "chatbot_id": "bot_abc123",
+    "id": "EXAMPLE_WEBSITE_SOURCE_ID",
+    "chatbot_id": "EXAMPLE_CHATBOT_ID",
     "type": "website",
     "name": "https://example.com/faq",
     "url": "https://example.com/faq",
@@ -49,128 +211,371 @@ curl -H "Authorization: Bearer TOKEN" \
     "file_size": null,
     "status": "completed",
     "error_message": null,
-    "created_at": "2024-06-01T09:20:00Z"
+    "created_at": "2025-01-01T09:20:00Z"
   }
 ]
 ```
 
-<ResponseField name="id" type="string">
-  Unique identifier for the source.
-</ResponseField>
+<Note>
+  All identifiers, filenames, file sizes and timestamps shown above are illustrative examples.
+</Note>
 
-<ResponseField name="type" type="string">
-  Source type: `"file"`, `"website"`, or `"text"`.
-</ResponseField>
+### Response fields
 
-<ResponseField name="name" type="string">
-  Display name of the source — the original filename, URL, or text title.
-</ResponseField>
+<Tabs>
+  <Tab title="Source identity" icon="fingerprint">
+    <ResponseField name="id" type="string">
+      Unique identifier of the training source.
+    </ResponseField>
 
-<ResponseField name="url" type="string | null">
-  The URL for website sources; `null` for file and text sources.
-</ResponseField>
+    <ResponseField name="chatbot_id" type="string">
+      Identifier of the AI agent associated with the source.
+    </ResponseField>
 
-<ResponseField name="file_type" type="string | null">
-  File extension for file sources (e.g., `"pdf"`, `"docx"`); `null` for website and text sources.
-</ResponseField>
+    <ResponseField name="type" type="string">
+      Training source type.
 
-<ResponseField name="file_size" type="integer | null">
-  File size in bytes for file sources; `null` for website and text sources.
-</ResponseField>
+      Supported values:
 
-<ResponseField name="status" type="string">
-  Processing status: `"processing"`, `"completed"`, or `"failed"`.
-</ResponseField>
+      - `file`
+      - `website`
+      - `text`
+    </ResponseField>
 
-<ResponseField name="error_message" type="string | null">
-  If `status` is `"failed"`, this field contains a description of what went wrong.
-</ResponseField>
+    <ResponseField name="name" type="string">
+      Display name of the source.
 
-<ResponseField name="created_at" type="string">
-  ISO 8601 timestamp of when the source was added.
-</ResponseField>
+      Depending on the source type, this represents the original filename, website URL or text source title.
+    </ResponseField>
+  </Tab>
+  <Tab title="Content metadata" icon="file-text">
+    <ResponseField name="url" type="string | null">
+      URL associated with a website source.
+
+      Returns `null` for file and text sources.
+    </ResponseField>
+
+    <ResponseField name="file_type" type="string | null">
+      File extension associated with an uploaded source.
+
+      Example values include `pdf` and `docx`.
+
+      Returns `null` for website and text sources.
+    </ResponseField>
+
+    <ResponseField name="file_size" type="integer | null">
+      Uploaded file size in bytes.
+
+      Returns `null` for website and text sources.
+    </ResponseField>
+
+    <Note>
+      File metadata may initially be null while an uploaded source is still processing.
+    </Note>
+  </Tab>
+  <Tab title="Processing status" icon="activity">
+    <ResponseField name="status" type="string">
+      Current processing status of the training source.
+
+      Possible values:
+
+      - `processing`
+      - `completed`
+      - `failed`
+    </ResponseField>
+
+    <ResponseField name="error_message" type="string | null">
+      Description of the processing error when the source status is failed.
+    </ResponseField>
+  </Tab>
+  <Tab title="Timestamps" icon="clock">
+    <ResponseField name="created_at" type="string">
+      ISO 8601 timestamp indicating when the training source was added.
+    </ResponseField>
+  </Tab>
+</Tabs>
 
 ---
 
-## Upload a File Source
+## Upload a file source
 
-**`POST /api/sources/chatbot/{chatbot_id}/file`**
+**POST** `/api/sources/chatbot/{chatbot_id}/file`
 
-Uploads a file as a training source using `multipart/form-data`. The file is processed asynchronously — the response returns immediately with `status: "processing"`. Poll the [list sources](#list-sources-for-an-agent) endpoint to check when `status` changes to `"completed"`.
+Upload a document or spreadsheet as a training source using multipart form data.
 
-**Maximum file size:** 100 MB
+File processing runs asynchronously. The initial response returns the source with a processing status.
 
-```bash
-curl -X POST https://app.botsmith.ai/api/sources/chatbot/CHATBOT_ID/file \
-  -H "Authorization: Bearer TOKEN" \
-  -F "file=@/path/to/product-manual.pdf"
+### Supported file formats
+
+<CardGroup cols={3}>
+  <Card title="PDF" icon="file-text">
+    `.pdf`
+
+    PDF documents.
+  </Card>
+
+  <Card title="Word" icon="file-text">
+    `.docx`
+
+    Microsoft Word documents.
+  </Card>
+
+  <Card title="Plain text" icon="file">
+    `.txt`
+
+    Plain text files.
+  </Card>
+
+  <Card title="Excel" icon="file-spreadsheet">
+    `.xlsx`
+
+    Microsoft Excel spreadsheets.
+  </Card>
+
+  <Card title="CSV" icon="table-2">
+    `.csv`
+
+    Comma-separated value files.
+  </Card>
+
+  <Card title="Upload limit" icon="hard-drive">
+    **100 MB**
+
+    Maximum supported file size.
+  </Card>
+</CardGroup>
+
+### Request format
+
+```text
+Content-Type: multipart/form-data
 ```
 
-**Path parameters:**
+<Tip>
+  When using cURL with the `-F` option, Python requests or JavaScript FormData, allow the HTTP client to generate the multipart Content-Type header and boundary automatically.
+</Tip>
+
+### Request
+
+<CodeGroup>
+
+```bash cURL
+curl -X POST \
+  https://app.botsmith.ai/api/sources/chatbot/YOUR_CHATBOT_ID/file \
+  -H "Authorization: Bearer YOUR_ACCESS_TOKEN" \
+  -F "file=@/path/to/example-manual.pdf"
+```
+
+```python Python
+import requests
+
+chatbot_id = "YOUR_CHATBOT_ID"
+
+with open("example-manual.pdf", "rb") as source_file:
+    response = requests.post(
+        f"https://app.botsmith.ai/api/sources/chatbot/{chatbot_id}/file",
+        headers={
+            "Authorization": "Bearer YOUR_ACCESS_TOKEN"
+        },
+        files={
+            "file": source_file
+        }
+    )
+
+response.raise_for_status()
+source = response.json()
+```
+
+```javascript JavaScript
+// Example using Node.js with Fetch and FormData support.
+import { readFile } from "node:fs/promises";
+
+const chatbotId = "YOUR_CHATBOT_ID";
+const fileBytes = await readFile("example-manual.pdf");
+
+const formData = new FormData();
+
+formData.append(
+  "file",
+  new Blob([fileBytes], {
+    type: "application/pdf"
+  }),
+  "example-manual.pdf"
+);
+
+const response = await fetch(
+  `https://app.botsmith.ai/api/sources/chatbot/${chatbotId}/file`,
+  {
+    method: "POST",
+    headers: {
+      Authorization: "Bearer YOUR_ACCESS_TOKEN"
+    },
+    body: formData
+  }
+);
+
+if (!response.ok) {
+  throw new Error(`HTTP ${response.status}`);
+}
+
+const source = await response.json();
+```
+
+</CodeGroup>
+
+Replace the example file path with the location of an authorised training document on your system.
+
+### Path parameters
 
 <ParamField path="chatbot_id" type="string" required>
-  The unique ID of the agent to attach the file to.
+  Unique identifier of the AI agent to which the file will be attached.
 </ParamField>
 
-**Form fields:**
+### Multipart form fields
 
 <ParamField body="file" type="file" required>
-  The file to upload. Supported formats: `.pdf`, `.docx`, `.txt`, `.xlsx`, `.csv`. Maximum size: 100 MB.
+  The file to upload as a training source.
+
+  Supported formats:
+
+  - `.pdf`
+  - `.docx`
+  - `.txt`
+  - `.xlsx`
+  - `.csv`
+
+  Maximum file size: 100 MB.
 </ParamField>
 
-**Response (`201 Created`):**
+### Response
+
+**201 Created**
 
 ```json
 {
-  "id": "src_abc123",
-  "chatbot_id": "bot_abc123",
+  "id": "EXAMPLE_FILE_SOURCE_ID",
+  "chatbot_id": "EXAMPLE_CHATBOT_ID",
   "type": "file",
-  "name": "product-manual.pdf",
+  "name": "example-manual.pdf",
   "url": null,
   "file_type": null,
   "file_size": null,
   "status": "processing",
   "error_message": null,
-  "created_at": "2024-06-01T09:15:00Z"
+  "created_at": "2025-01-01T09:15:00Z"
 }
 ```
 
 <Note>
-  File processing runs in the background. Check the source's `status` field — it moves from `"processing"` to `"completed"` (or `"failed"`) once BotSmith finishes indexing the content.
+  A successful upload does not mean that file processing has finished.
+
+  Use the [List sources](#list-sources-for-an-agent) endpoint to monitor the source until its status changes to completed or failed.
 </Note>
 
 ---
 
-## Add a Website Source
+## Add a website source
 
-**`POST /api/sources/chatbot/{chatbot_id}/website`**
+**POST** `/api/sources/chatbot/{chatbot_id}/website`
 
-Scrapes a webpage and adds its content as a training source. Send the URL as a `multipart/form-data` field. Like file uploads, scraping runs asynchronously.
+Extract content from a publicly accessible webpage and add it to your agent's knowledge base.
 
-```bash
-curl -X POST https://app.botsmith.ai/api/sources/chatbot/CHATBOT_ID/website \
-  -H "Authorization: Bearer TOKEN" \
+Website URLs are submitted as multipart form data. Content extraction and processing run asynchronously.
+
+### Website requirements
+
+<CardGroup cols={2}>
+  <Card title="Publicly accessible URL" icon="globe">
+    Provide the full URL of a webpage that BotSmith can access publicly.
+  </Card>
+
+  <Card title="Authorised content" icon="shield-check">
+    Only submit website content that you have permission to use as training data.
+  </Card>
+</CardGroup>
+
+### Request
+
+<CodeGroup>
+
+```bash cURL
+curl -X POST \
+  https://app.botsmith.ai/api/sources/chatbot/YOUR_CHATBOT_ID/website \
+  -H "Authorization: Bearer YOUR_ACCESS_TOKEN" \
   -F "url=https://example.com/faq"
 ```
 
-**Path parameters:**
+```python Python
+import requests
+
+chatbot_id = "YOUR_CHATBOT_ID"
+
+response = requests.post(
+    f"https://app.botsmith.ai/api/sources/chatbot/{chatbot_id}/website",
+    headers={
+        "Authorization": "Bearer YOUR_ACCESS_TOKEN"
+    },
+    files={
+        "url": (None, "https://example.com/faq")
+    }
+)
+
+response.raise_for_status()
+source = response.json()
+```
+
+```javascript JavaScript
+const chatbotId = "YOUR_CHATBOT_ID";
+
+const formData = new FormData();
+formData.append("url", "https://example.com/faq");
+
+const response = await fetch(
+  `https://app.botsmith.ai/api/sources/chatbot/${chatbotId}/website`,
+  {
+    method: "POST",
+    headers: {
+      Authorization: "Bearer YOUR_ACCESS_TOKEN"
+    },
+    body: formData
+  }
+);
+
+if (!response.ok) {
+  throw new Error(`HTTP ${response.status}`);
+}
+
+const source = await response.json();
+```
+
+</CodeGroup>
+
+The example.com URL is a placeholder. Replace it with an authorised, publicly accessible webpage when making an actual request.
+
+### Path parameters
 
 <ParamField path="chatbot_id" type="string" required>
-  The unique ID of the agent to attach the website to.
+  Unique identifier of the AI agent to which the website source will be attached.
 </ParamField>
 
-**Form fields:**
+### Multipart form fields
 
 <ParamField body="url" type="string" required>
-  The full URL to scrape (e.g., `https://example.com/faq`). Must be a publicly accessible page.
+  Full URL of the webpage to scrape and process.
+
+  The webpage must be publicly accessible.
+
+  Example: `https://example.com/faq`
 </ParamField>
 
-**Response (`201 Created`):**
+### Response
+
+**201 Created**
 
 ```json
 {
-  "id": "src_def456",
-  "chatbot_id": "bot_abc123",
+  "id": "EXAMPLE_WEBSITE_SOURCE_ID",
+  "chatbot_id": "EXAMPLE_CHATBOT_ID",
   "type": "website",
   "name": "https://example.com/faq",
   "url": "https://example.com/faq",
@@ -178,81 +583,550 @@ curl -X POST https://app.botsmith.ai/api/sources/chatbot/CHATBOT_ID/website \
   "file_size": null,
   "status": "processing",
   "error_message": null,
-  "created_at": "2024-06-01T09:20:00Z"
+  "created_at": "2025-01-01T09:20:00Z"
 }
 ```
 
+<Info>
+  Website processing runs in the background.
+
+  Poll the list sources endpoint to check the status of the submitted website.
+</Info>
+
 ---
 
-## Add a Text Source
+## Add a text source
 
-**`POST /api/sources/chatbot/{chatbot_id}/text`**
+**POST** `/api/sources/chatbot/{chatbot_id}/text`
 
-Adds plain text directly as a training source using `multipart/form-data`. Unlike file and website sources, text sources are marked `"completed"` immediately because no external processing is needed.
+Add plain text content directly to your agent's knowledge base using multipart form data.
 
-```bash
-curl -X POST https://app.botsmith.ai/api/sources/chatbot/CHATBOT_ID/text \
-  -H "Authorization: Bearer TOKEN" \
-  -F "name=Product FAQ" \
-  -F "content=Q: What is your return policy?
-A: We offer a 30-day no-questions-asked return policy on all items."
+Unlike file and website sources, text sources return a completed status immediately because no external file extraction or website scraping is required.
+
+### Example use cases
+
+<CardGroup cols={2}>
+  <Card title="Frequently asked questions" icon="messages-square">
+    Add question-and-answer content for commonly requested information.
+  </Card>
+
+  <Card title="Product information" icon="package">
+    Provide authorised product descriptions and reference information.
+  </Card>
+
+  <Card title="Support guidance" icon="headphones">
+    Add approved support instructions and troubleshooting information.
+  </Card>
+
+  <Card title="General knowledge" icon="book-open">
+    Store relevant text content for your AI agent to reference.
+  </Card>
+</CardGroup>
+
+### Request
+
+<CodeGroup>
+
+```bash cURL
+curl -X POST \
+  https://app.botsmith.ai/api/sources/chatbot/YOUR_CHATBOT_ID/text \
+  -H "Authorization: Bearer YOUR_ACCESS_TOKEN" \
+  -F "name=Example FAQ" \
+  --form-string "content=This is example training content."
 ```
 
-**Path parameters:**
+```python Python
+import requests
+
+chatbot_id = "YOUR_CHATBOT_ID"
+
+response = requests.post(
+    f"https://app.botsmith.ai/api/sources/chatbot/{chatbot_id}/text",
+    headers={
+        "Authorization": "Bearer YOUR_ACCESS_TOKEN"
+    },
+    files={
+        "name": (None, "Example FAQ"),
+        "content": (None, "This is example training content.")
+    }
+)
+
+response.raise_for_status()
+source = response.json()
+```
+
+```javascript JavaScript
+const chatbotId = "YOUR_CHATBOT_ID";
+
+const formData = new FormData();
+
+formData.append("name", "Example FAQ");
+
+formData.append(
+  "content",
+  "This is example training content."
+);
+
+const response = await fetch(
+  `https://app.botsmith.ai/api/sources/chatbot/${chatbotId}/text`,
+  {
+    method: "POST",
+    headers: {
+      Authorization: "Bearer YOUR_ACCESS_TOKEN"
+    },
+    body: formData
+  }
+);
+
+if (!response.ok) {
+  throw new Error(`HTTP ${response.status}`);
+}
+
+const source = await response.json();
+```
+
+</CodeGroup>
+
+### Path parameters
 
 <ParamField path="chatbot_id" type="string" required>
-  The unique ID of the agent to attach the text to.
+  Unique identifier of the AI agent to which the text source will be attached.
 </ParamField>
 
-**Form fields:**
+### Multipart form fields
 
 <ParamField body="name" type="string" required>
-  A descriptive label for this text source (e.g., `"Product FAQ"`, `"Shipping Policy"`).
+  Descriptive title for the text source.
+
+  Example: `Example FAQ`.
 </ParamField>
 
 <ParamField body="content" type="string" required>
-  The raw text content to add to the knowledge base.
+  Raw text content to add to the agent's knowledge base.
+
+  Provide only content that you are authorised to use for training.
 </ParamField>
 
-**Response (`201 Created`):**
+### Response
+
+**201 Created**
 
 ```json
 {
-  "id": "src_ghi789",
-  "chatbot_id": "bot_abc123",
+  "id": "EXAMPLE_TEXT_SOURCE_ID",
+  "chatbot_id": "EXAMPLE_CHATBOT_ID",
   "type": "text",
-  "name": "Product FAQ",
+  "name": "Example FAQ",
   "url": null,
   "file_type": null,
   "file_size": null,
   "status": "completed",
   "error_message": null,
-  "created_at": "2024-06-01T09:25:00Z"
+  "created_at": "2025-01-01T09:25:00Z"
 }
 ```
 
+<Check>
+  Text source creation returns a completed status immediately.
+</Check>
+
 ---
 
-## Delete a Source
+## Compare source types
 
-**`DELETE /api/sources/{source_id}`**
+Use this reference to select the appropriate training source endpoint.
 
-Permanently removes a training source and deletes its associated vectors from the agent's knowledge base. Returns `204 No Content` on success.
+| Property | File | Website | Text |
+| --- | --- | --- | --- |
+| Source type | `file` | `website` | `text` |
+| Request format | Multipart | Multipart | Multipart |
+| Required fields | `file` | `url` | `name`, `content` |
+| Initial status | Processing | Processing | Completed |
+| Processing | Asynchronous | Asynchronous | Immediate completed status |
+| Maximum file size | 100 MB | Not applicable | Not applicable |
+| Success response | 201 | 201 | 201 |
 
-```bash
-curl -X DELETE \
-  -H "Authorization: Bearer TOKEN" \
-  https://app.botsmith.ai/api/sources/src_abc123
-```
+### Multipart field examples
 
-**Path parameters:**
+<Tabs>
+  <Tab title="File upload" icon="file-up">
+    ```bash
+    -F "file=@/path/to/example-manual.pdf"
+    ```
 
-<ParamField path="source_id" type="string" required>
-  The unique ID of the source to delete.
-</ParamField>
+    Upload an authorised document from your local file system.
+  </Tab>
+  <Tab title="Website URL" icon="globe">
+    ```bash
+    -F "url=https://example.com/faq"
+    ```
 
-**Response:** `204 No Content` — no response body.
+    Submit the full URL of a publicly accessible webpage.
+  </Tab>
+  <Tab title="Plain text" icon="file-text">
+    ```bash
+    -F "name=Example FAQ" \
+    --form-string "content=This is example training content."
+    ```
+
+    Submit a descriptive source name and raw text content.
+  </Tab>
+</Tabs>
+
+<Note>
+  Source types use multipart form data rather than a JSON request body.
+</Note>
+
+---
+
+## Monitor source processing
+
+File and website uploads initially return a source with the processing status.
+
+Use the source identifier returned in the creation response to monitor its status through the list sources endpoint.
+
+### Status monitoring workflow
+
+<Steps>
+  <Step title="Submit your training source">
+    Use the appropriate POST endpoint for a file, website or text source.
+  </Step>
+  <Step title="Store the source identifier">
+    Retrieve the `id` field from the creation response.
+
+    Use this identifier to locate the source in subsequent list responses.
+  </Step>
+  <Step title="Retrieve the source list">
+    Send a GET request to:
+
+    ```text
+    /api/sources/chatbot/YOUR_CHATBOT_ID
+    ```
+
+    Locate the matching source using its identifier.
+  </Step>
+  <Step title="Inspect the processing status">
+    Check the source's `status` field.
+
+    Continue monitoring at reasonable intervals while the status is processing.
+  </Step>
+  <Step title="Handle the final result">
+    A completed status indicates that source processing has finished.
+
+    If the status is failed, inspect the `error_message` field to understand the issue.
+  </Step>
+</Steps>
+
+### Example status values
+
+<Tabs>
+  <Tab title="Processing" icon="loader-circle">
+    ```json
+    {
+      "status": "processing",
+      "error_message": null
+    }
+    ```
+
+    The source is still being processed.
+
+    Continue checking its status at reasonable intervals.
+  </Tab>
+  <Tab title="Completed" icon="circle-check">
+    ```json
+    {
+      "status": "completed",
+      "error_message": null
+    }
+    ```
+
+    Source processing has completed.
+  </Tab>
+  <Tab title="Failed" icon="circle-alert">
+    ```json
+    {
+      "status": "failed",
+      "error_message": "Example processing error"
+    }
+    ```
+
+    Processing was unsuccessful.
+
+    Inspect the actual error message returned by the API.
+  </Tab>
+</Tabs>
+
+These examples show selected fields from a source response, not the complete source object.
+
+<Tip>
+  Avoid continuously polling the API without a delay. Source processing times can vary, and repeated requests count toward applicable API rate limits.
+</Tip>
+
+---
+
+## Delete a source
+
+**DELETE** `/api/sources/{source_id}`
+
+Permanently remove a training source and delete its associated vectors from the agent's knowledge base.
 
 <Warning>
-  Deleting a source removes its content from the agent's knowledge base immediately. The agent will no longer be able to answer questions based on that content.
+  This operation is irreversible.
+
+  Deleting a source removes its content from the agent's knowledge base immediately. The agent will no longer be able to reference the removed source.
+
+  If the same information exists in other training sources, the agent may still be able to retrieve it from those sources.
 </Warning>
+
+### Deletion workflow
+
+```mermaid
+flowchart LR
+    A["Source ID"] --> B["DELETE Request"]
+    B --> C["Remove Training Source"]
+    C --> D["Remove Associated Vectors"]
+    D --> E["204 No Content"]
+
+    classDef node fill:#FAF7FF,stroke:#C4B5FD,color:#4C1D95
+    classDef primary fill:#F3E8FF,stroke:#7C3AED,color:#6D28D9,stroke-width:2px
+
+    class A,B,C,D node
+    class E primary
+```
+
+### Request
+
+<CodeGroup>
+
+```bash cURL
+curl -X DELETE \
+  -H "Authorization: Bearer YOUR_ACCESS_TOKEN" \
+  https://app.botsmith.ai/api/sources/YOUR_SOURCE_ID
+```
+
+```python Python
+import requests
+
+source_id = "YOUR_SOURCE_ID"
+
+response = requests.delete(
+    f"https://app.botsmith.ai/api/sources/{source_id}",
+    headers={
+        "Authorization": "Bearer YOUR_ACCESS_TOKEN"
+    }
+)
+
+response.raise_for_status()
+
+print(response.status_code)
+```
+
+```javascript JavaScript
+const sourceId = "YOUR_SOURCE_ID";
+
+const response = await fetch(
+  `https://app.botsmith.ai/api/sources/${sourceId}`,
+  {
+    method: "DELETE",
+    headers: {
+      Authorization: "Bearer YOUR_ACCESS_TOKEN"
+    }
+  }
+);
+
+if (!response.ok) {
+  throw new Error(`HTTP ${response.status}`);
+}
+
+console.log(response.status);
+```
+
+</CodeGroup>
+
+### Path parameters
+
+<ParamField path="source_id" type="string" required>
+  Unique identifier of the training source to permanently delete.
+</ParamField>
+
+### Response
+
+**204 No Content**
+
+The training source has been successfully deleted.
+
+No response body is returned.
+
+<Note>
+  Do not attempt to parse a 204 No Content response as JSON.
+
+  Use the source ID, not the chatbot ID, when calling the delete source endpoint.
+</Note>
+
+---
+
+## Source management workflow
+
+Use the Sources API to maintain an agent's knowledge base throughout its lifecycle.
+
+<Steps>
+  <Step title="Identify your AI agent">
+    Obtain the unique chatbot ID of the agent you want to configure.
+  </Step>
+  <Step title="Add training content">
+    Upload authorised files, website URLs or plain text using the appropriate source endpoint.
+  </Step>
+  <Step title="Monitor processing">
+    Retrieve the agent's source list and inspect the processing status.
+  </Step>
+  <Step title="Test agent responses">
+    Ask questions related to the newly added information once source processing is completed.
+  </Step>
+  <Step title="Maintain source content">
+    Remove outdated or unnecessary sources and add updated content when required.
+  </Step>
+</Steps>
+
+<Card title="Training sources guide" icon="database" href="/agents/training-sources">
+  Learn more about managing your agent's knowledge base from the BotSmith dashboard.
+</Card>
+
+---
+
+## Error handling
+
+The Sources API follows the general BotSmith HTTP status conventions.
+
+| Status | Meaning | Suggested action |
+| --- | --- | --- |
+| `400` | Bad Request | Review request fields and input values. |
+| `401` | Unauthorized | Verify your Bearer access token. |
+| `403` | Forbidden | Review account permissions and applicable plan restrictions. |
+| `404` | Not Found | Verify the resource identifier. |
+| `429` | Too Many Requests | Review API request limits before retrying. |
+| `500` | Internal Server Error | Investigate the failure and retry when appropriate. |
+
+These are general API error conventions. Specific error responses depend on the endpoint and request.
+
+A successful source creation request can still be followed by a background processing failure.
+
+Check both the HTTP response and the source processing status.
+
+---
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="My file upload is unsuccessful" icon="file-up">
+    Verify that:
+
+    - Your request includes a valid Bearer access token.
+    - The chatbot ID is correct.
+    - The file uses a supported format.
+    - The file does not exceed 100 MB.
+    - The multipart form field is named `file`.
+
+    Inspect the HTTP response for additional error details.
+  </Accordion>
+
+  <Accordion title="My website source failed to process" icon="globe">
+    Verify that the submitted URL is correct and publicly accessible.
+
+    Review whether the website restricts automated access.
+
+    Retrieve the source record and inspect its `error_message` field.
+  </Accordion>
+
+  <Accordion title="My text source request is unsuccessful" icon="file-text">
+    Confirm that your request uses multipart form data.
+
+    Both of the following fields are required:
+
+    - `name`
+    - `content`
+
+    Verify that your authentication credentials and chatbot ID are correct.
+  </Accordion>
+
+  <Accordion title="My source is still processing" icon="loader-circle">
+    File and website sources are processed asynchronously.
+
+    Retrieve the source list at reasonable intervals and inspect the status of the relevant source.
+
+    Avoid submitting duplicate sources simply because the original request is still processing.
+  </Accordion>
+
+  <Accordion title="My source status is failed" icon="circle-alert">
+    Inspect the `error_message` field in the source record.
+
+    Review the source content or URL and address the reported issue before submitting another source.
+  </Accordion>
+
+  <Accordion title="My agent is not using the uploaded information" icon="bot">
+    Confirm that the source is attached to the correct AI agent.
+
+    Verify that source processing has completed.
+
+    Test the agent with a question relevant to the uploaded content.
+
+    Review the agent's configuration and instructions if necessary.
+  </Accordion>
+
+  <Accordion title="My delete request returns an empty response" icon="trash-2">
+    A successful source deletion returns HTTP 204 No Content.
+
+    An empty response body is expected for this status code.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## Training data and privacy
+
+Keep your agent's training sources relevant, authorised and appropriate for their intended use.
+
+<CardGroup cols={2}>
+  <Card title="Protect private information" icon="shield-check">
+    Avoid uploading unnecessary personal information, private customer records or sensitive account details.
+  </Card>
+
+  <Card title="Protect credentials" icon="key-round">
+    Never include API keys, passwords or access tokens in training source content.
+  </Card>
+
+  <Card title="Use authorised content" icon="lock">
+    Only submit documents, websites and text that you have permission to use.
+  </Card>
+
+  <Card title="Maintain accurate information" icon="refresh-cw">
+    Review your knowledge base regularly and replace outdated content where necessary.
+  </Card>
+</CardGroup>
+
+<Warning>
+  Do not treat an AI agent's knowledge base as a secure storage location for passwords, credentials or confidential information.
+
+  Training content may be used to generate responses to visitor questions.
+</Warning>
+
+---
+
+## Continue building
+
+<CardGroup cols={2}>
+  <Card title="Agents API" icon="bot" href="/api-reference/agents">
+    Create and configure the AI agents associated with your training sources.
+  </Card>
+
+  <Card title="Authentication" icon="key-round" href="/api-reference/authentication">
+    Securely authenticate requests to protected API endpoints.
+  </Card>
+
+  <Card title="Training sources" icon="database" href="/agents/training-sources">
+    Manage documents, websites and text using the BotSmith dashboard.
+  </Card>
+
+  <Card title="Chat API" icon="messages-square" href="/api-reference/chat">
+    Send messages to your trained AI agents and retrieve conversation data.
+  </Card>
+</CardGroup>

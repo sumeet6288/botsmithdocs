@@ -1,70 +1,324 @@
 ---
-title: "Connect Your BotSmith Chatbot to WhatsApp Business"
+title: "Connect to WhatsApp Business"
 sidebarTitle: "WhatsApp"
-description: "Deploy your BotSmith AI agent on WhatsApp Business API so customers can message your chatbot directly from their WhatsApp account in real time."
+description: "Connect your BotSmith AI agent to WhatsApp Business and automate customer conversations through the Meta Cloud API."
+icon: "message-circle"
 ---
 
-BotSmith connects to the WhatsApp Business API through Meta Business Suite, letting your agent reply automatically to customer messages sent to your WhatsApp Business number. Once connected and enabled, every incoming text message is handled by your BotSmith agent.
+Bring your BotSmith AI agent directly to your customers on WhatsApp.
 
-## Prerequisites
+BotSmith connects to the WhatsApp Business API through Meta, allowing your agent to automatically respond to incoming text messages sent to your WhatsApp Business number.
 
-Before you start, make sure you have the following in place:
+## How it works
 
-- A **Meta Business account** with access to [business.facebook.com](https://business.facebook.com).
-- A **verified WhatsApp Business number** registered under your Meta Business account.
-- A **WhatsApp Business API app** created in the [Meta Developer portal](https://developers.facebook.com).
+```mermaid
+flowchart LR
+    A["WhatsApp Customer"] --> B["Meta Cloud API"]
+    B --> C["BotSmith Webhook"]
+    C --> D["AI Agent"]
+    D --> B
+    B --> A
 
-If you haven't set up a WhatsApp Business API app yet, follow Meta's [Cloud API Getting Started guide](https://developers.facebook.com/docs/whatsapp/cloud-api/get-started) first, then return here.
+    classDef node fill:#FAF7FF,stroke:#C4B5FD,color:#4C1D95
+    classDef agent fill:#F3E8FF,stroke:#7C3AED,color:#6D28D9,stroke-width:2px
 
-## Step 1: Configure the Integration in BotSmith
+    class A,B,C node
+    class D agent
+```
+
+<CardGroup cols={2}>
+  <Card title="Automated conversations" icon="message-circle">
+    Respond to incoming customer text messages through your BotSmith AI agent.
+  </Card>
+
+  <Card title="Connected knowledge" icon="database">
+    Use your agent's existing training sources to answer customer questions.
+  </Card>
+</CardGroup>
+
+## Before you connect
+
+Make sure you have the following prerequisites before configuring your integration.
+
+<CardGroup cols={3}>
+  <Card title="Meta Business account" icon="briefcase" href="https://business.facebook.com">
+    Access to your Meta Business account.
+  </Card>
+
+  <Card title="Business number" icon="phone">
+    A verified WhatsApp Business phone number registered with Meta.
+  </Card>
+
+  <Card title="WhatsApp API app" icon="code" href="https://developers.facebook.com">
+    A WhatsApp Business API app created in the Meta Developer portal.
+  </Card>
+</CardGroup>
+
+<Note>
+  If you have not created your WhatsApp Business API app, follow Meta's [Cloud API Getting Started guide](https://developers.facebook.com/docs/whatsapp/cloud-api/get-started) before continuing.
+</Note>
+
+---
+
+## Set up your integration
+
+Complete the following three stages to connect your BotSmith agent to WhatsApp Business.
 
 <Steps>
-  <Step title="Open the Integrations tab">
-    In the BotSmith chatbot editor, click the **Integrations** tab at the top of the page.
-  </Step>
-  <Step title="Open WhatsApp configuration">
-    Find the **WhatsApp** card and click **Setup**.
-  </Step>
-  <Step title="Enter your WhatsApp credentials">
-    Fill in the following fields:
+  <Step title="Configure BotSmith">
+    Open your chatbot editor and navigate to the **Integrations** tab.
 
-    - **Access Token** — Your permanent or temporary access token from Meta Business Suite. Find it in your WhatsApp Business API app under **API Setup**.
-    - **Phone Number ID** — The numeric ID of your WhatsApp Business phone number. Find it in the Meta Developer portal under your app's **WhatsApp → API Setup** section.
-    - **Verify Token** *(optional)* — A secret string you create yourself (for example, `my_verify_token`). You will enter this same value in the Meta Developer portal when registering the webhook. Defaults to `botsmith_verify_token` if left blank.
-  </Step>
-  <Step title="Save and copy your webhook URL">
-    Click **Save Integration**. The integration panel displays your unique **Webhook URL** and **Verify Token** — copy both values for the next step.
-  </Step>
-  <Step title="Enable the integration">
+    Locate the **WhatsApp** integration card and click **Setup**.
+
+    ### Configure your credentials
+
+    Select a credential below to learn where to find it and how to use it.
+
+    <Tabs>
+      <Tab title="Access Token" icon="key">
+        The access token authorises BotSmith to communicate with the WhatsApp Business API.
+
+        1. Open your WhatsApp Business API app in the [Meta Developer portal](https://developers.facebook.com).
+        2. Navigate to **WhatsApp → API Setup**.
+        3. Locate your access token.
+        4. Paste it into the **Access Token** field in BotSmith.
+
+        BotSmith supports temporary and permanent access tokens.
+
+        <Tip>
+          For production integrations, use a permanent system-user access token rather than a temporary token that may expire.
+        </Tip>
+
+        <Warning>
+          Keep your access token private. Do not expose it in public documentation, screenshots or client-side code.
+        </Warning>
+      </Tab>
+      <Tab title="Phone Number ID" icon="phone">
+        The Phone Number ID identifies the WhatsApp Business number connected to your agent.
+
+        1. Open your WhatsApp Business API app in Meta.
+        2. Navigate to **WhatsApp → API Setup**.
+        3. Locate the **Phone Number ID**.
+        4. Copy it into the corresponding BotSmith field.
+
+        <Note>
+          The Phone Number ID is a numeric identifier assigned by Meta. It is not your actual WhatsApp telephone number.
+        </Note>
+      </Tab>
+      <Tab title="Verify Token" icon="shield-check">
+        The Verify Token is used to verify the webhook connection between Meta and BotSmith.
+
+        You can create your own secret verification token and enter it in the **Verify Token** field.
+
+        If the field is left empty, BotSmith uses the following default:
+
+        ```text
+        botsmith_verify_token
+        ```
+
+        <Tip>
+          Use a unique verification token for your integration. You must enter exactly the same value when registering your webhook in Meta.
+        </Tip>
+      </Tab>
+    </Tabs>
+
+    ### Save your integration
+
+    Click **Save Integration**.
+
+    BotSmith displays the following connection details:
+
+    - Your unique **Webhook URL**
+    - Your **Verify Token**
+
+    Copy both values for the next stage.
+
     Toggle **Enable Integration** on to activate message handling.
+  </Step>
+  <Step title="Register your webhook in Meta">
+    Register your BotSmith webhook so Meta can forward incoming WhatsApp messages to your AI agent.
+
+    Open your WhatsApp Business API app in the [Meta Developer portal](https://developers.facebook.com).
+
+    Navigate to **WhatsApp → Configuration**.
+
+    Under **Webhook**, click **Edit**.
+
+    ### Webhook configuration
+
+    | Field | Required value |
+    | --- | --- |
+    | **Callback URL** | The unique Webhook URL displayed in BotSmith. |
+    | **Verify Token** | The exact Verify Token configured in BotSmith. |
+
+    Your callback URL follows this structure:
+
+    ```text
+    https://YOUR_DOMAIN/api/whatsapp/webhook/YOUR_CHATBOT_ID
+    ```
+
+    <Note>
+      Copy your actual webhook URL directly from BotSmith instead of manually constructing it from the example above.
+    </Note>
+
+    Click **Verify and Save**.
+
+    Meta sends a verification request to BotSmith. If the verification tokens match, the webhook connection is confirmed.
+
+    ### Subscribe to incoming messages
+
+    1. Locate **Webhook Fields**.
+    2. Click **Manage**.
+    3. Subscribe to the following field:
+
+    ```text
+    messages
+    ```
+
+    This subscription allows Meta to forward incoming message events to BotSmith.
+
+    <Check>
+      Once verification and the messages subscription are complete, your webhook is configured.
+    </Check>
+  </Step>
+  <Step title="Test your WhatsApp integration">
+    Send a text message to your connected WhatsApp Business number from a WhatsApp account.
+
+    Your BotSmith AI agent should respond within a few seconds.
+
+    ### Example conversation
+
+    **Customer**
+
+    What are your business hours?
+
+    **AI agent**
+
+    Hello! We're open Monday to Friday, from 9 AM to 6 PM. How else can I help you?
+
+    The example above illustrates a conversation. Your agent's actual response depends on its training sources and system instructions.
+
+    Verify that:
+
+    - The incoming message is received.
+    - Your agent generates a relevant response.
+    - The response appears in the WhatsApp conversation.
+
+    <Tip>
+      Test several questions related to your business to check your agent's accuracy before making the integration available to customers.
+    </Tip>
   </Step>
 </Steps>
 
-## Step 2: Register the Webhook in Meta
+---
 
-After saving in BotSmith, register the webhook in the Meta Developer portal so Meta forwards incoming messages to your agent.
+## Supported message types
 
-1. In the [Meta Developer portal](https://developers.facebook.com), open your WhatsApp Business API app.
-2. Go to **WhatsApp → Configuration**.
-3. Under **Webhook**, click **Edit** and enter:
-   - **Callback URL** — Paste the BotSmith webhook URL (it looks like `https://YOUR_DOMAIN/api/whatsapp/webhook/YOUR_CHATBOT_ID`).
-   - **Verify Token** — Enter the exact Verify Token shown in BotSmith.
-4. Click **Verify and Save**. Meta sends a verification request to BotSmith; if the tokens match, the webhook is confirmed immediately.
-5. Under **Webhook Fields**, click **Manage** and subscribe to the **`messages`** field.
+BotSmith currently processes incoming text messages through the WhatsApp integration.
 
-## Step 3: Test the Integration
-
-Send a text message to your WhatsApp Business number from any WhatsApp account. Your BotSmith agent should reply within a few seconds.
-
-If you do not receive a reply, check that:
-
-- The Verify Token in BotSmith matches the one entered in Meta exactly (no spaces or extra characters).
-- Your Access Token has not expired. For production use, generate a permanent system-user token.
-- The integration is toggled **on** in BotSmith.
-- Your chatbot is set to **Active** in BotSmith settings.
+| Message type | Automated response |
+| --- | --- |
+| Text messages | Supported |
+| Images | Not supported |
+| Audio and voice messages | Not supported |
+| Videos | Not supported |
+| Documents | Not supported |
 
 <Warning>
-  BotSmith only processes incoming **text messages**. Media messages such as
-  images, audio clips, videos, and documents are received but not responded to —
-  your agent will not reply to them.
+  Media messages may be received by the integration, but your BotSmith agent will not generate a reply to them. Automated responses are currently limited to incoming text messages.
 </Warning>
+
+---
+
+## Troubleshooting
+
+If your WhatsApp integration is not working as expected, use the following troubleshooting guide.
+
+<AccordionGroup>
+  <Accordion title="Webhook verification fails" icon="shield-alert">
+    Confirm that the Verify Token in Meta matches the token configured in BotSmith exactly.
+
+    Check for:
+
+    - Unintended spaces.
+    - Incorrect characters.
+    - An outdated verification token.
+    - An incorrect Callback URL.
+
+    Copy the current values directly from your BotSmith integration settings and try **Verify and Save** again.
+  </Accordion>
+
+  <Accordion title="Access token has expired" icon="key">
+    Temporary Meta access tokens can expire.
+
+    Generate a valid access token and update the **Access Token** field in your BotSmith WhatsApp integration settings.
+
+    Click **Save Integration** to apply the updated credentials.
+
+    For production use, configure a permanent system-user access token.
+  </Accordion>
+
+  <Accordion title="Messages are not reaching BotSmith" icon="webhook">
+    Open your WhatsApp Business API app in the Meta Developer portal.
+
+    Confirm that:
+
+    - Your webhook has been verified.
+    - The Callback URL matches your BotSmith webhook URL.
+    - The `messages` webhook field is subscribed.
+  </Accordion>
+
+  <Accordion title="The agent is not responding" icon="message-circle">
+    Open your BotSmith agent builder and verify that:
+
+    - **Enable Integration** is toggled on.
+    - Your chatbot status is **Active**.
+    - Your Meta access token is valid.
+    - Your Phone Number ID is correct.
+
+    Send another text message after checking these settings.
+  </Accordion>
+
+  <Accordion title="Images or voice messages receive no reply" icon="image">
+    BotSmith currently supports automated replies to incoming text messages only.
+
+    Images, audio clips, videos and documents are not supported for automated responses.
+
+    Send a standard text message to test your integration.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## Integration checklist
+
+Before making your WhatsApp integration available to customers, confirm the following:
+
+- Meta Business account is configured.
+- WhatsApp Business number is verified.
+- Access Token and Phone Number ID are configured.
+- Webhook URL and Verify Token match in Meta and BotSmith.
+- The `messages` webhook field is subscribed.
+- WhatsApp integration is enabled.
+- BotSmith agent status is Active.
+- A test text conversation has completed successfully.
+
+## Explore more
+
+<CardGroup cols={2}>
+  <Card title="Agent configuration" icon="settings" href="/agents/configuration">
+    Customise your agent's personality, instructions and response behaviour.
+  </Card>
+
+  <Card title="Training sources" icon="database" href="/agents/training-sources">
+    Improve your agent's knowledge with relevant business content.
+  </Card>
+
+  <Card title="Website widget" icon="globe" href="/integrations/website-widget">
+    Deploy the same AI agent directly on your website.
+  </Card>
+
+  <Card title="Analytics dashboard" icon="chart-bar" href="/analytics/dashboard">
+    Explore conversation activity and agent performance.
+  </Card>
+</CardGroup>

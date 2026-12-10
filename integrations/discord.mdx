@@ -1,88 +1,442 @@
 ---
-title: "Add Your BotSmith AI Chatbot to Your Discord Server"
+title: "Connect your Discord server"
 sidebarTitle: "Discord"
-description: "Connect BotSmith to Discord by creating a bot application, adding the bot token, and inviting it to your server so members can chat with your agent."
+description: "Bring your BotSmith AI agent to your Discord community with bot integration, Gateway connectivity and automated conversations."
+icon: "gamepad-2"
 ---
 
-The Discord integration lets your BotSmith agent respond to messages in your Discord server. You create a Discord application and bot in the Discord Developer Portal, connect the bot token to BotSmith, invite the bot to your server, and then start the bot so it can listen for messages in real time.
+Bring AI-powered conversations directly into your Discord community.
 
-## Step 1: Create a Discord Application
+Connect your BotSmith agent to a Discord bot and allow server members to ask questions, access your knowledge base and receive automated responses without leaving Discord.
 
-1. Go to [discord.com/developers/applications](https://discord.com/developers/applications) and sign in.
-2. Click **New Application** in the top-right corner.
-3. Give your application a name and click **Create**.
-4. In the left sidebar, click **Bot**.
-5. Click **Add Bot**, then confirm by clicking **Yes, do it!**
-6. Under the bot's username, click **Reset Token** and confirm. Copy the token — you cannot see it again after leaving this page.
+## How it works
 
-## Step 2: Enable Message Content Intent
+```mermaid
+flowchart LR
+    A["Discord Server"] --> B["Discord Gateway"]
+    B --> C["BotSmith Integration"]
+    C --> D["AI Agent"]
+    D --> A
 
-Your bot needs the **Message Content Intent** to read the text of messages sent in channels.
+    classDef node fill:#FAF7FF,stroke:#C4B5FD,color:#4C1D95
+    classDef agent fill:#F3E8FF,stroke:#7C3AED,color:#6D28D9,stroke-width:2px
 
-1. On the **Bot** page in the Developer Portal, scroll down to **Privileged Gateway Intents**.
-2. Enable the **Message Content Intent** toggle.
-3. Click **Save Changes**.
+    class A,B,C node
+    class D agent
+```
 
-<Warning>
-  If Message Content Intent is not enabled, the bot will receive message events
-  but cannot read the message text. Your agent will not be able to respond to
-  any messages until this setting is turned on.
-</Warning>
+<CardGroup cols={3}>
+  <Card title="Create" icon="bot">
+    Create a Discord application and configure your bot.
+  </Card>
 
-## Step 3: Connect to BotSmith
+  <Card title="Connect" icon="plug">
+    Connect your bot token and start the Gateway connection.
+  </Card>
+
+  <Card title="Chat" icon="messages-square">
+    Let server members interact with your AI agent.
+  </Card>
+</CardGroup>
+
+## Before you connect
+
+Make sure you have:
+
+- An active Discord account.
+- Permission to add bots to your Discord server.
+- A BotSmith AI agent ready to connect.
+
+<Card title="Discord Developer Portal" icon="external-link" href="https://discord.com/developers/applications">
+  Create, configure and manage your Discord applications and bots.
+</Card>
+
+---
+
+## Set up your integration
+
+Complete the following five stages to connect your BotSmith AI agent to Discord.
+
+<AccordionGroup>
+  <Accordion title="01 — Create your Discord application" defaultOpen icon="bot">
+    Create a dedicated Discord application for your AI agent.
+
+    <Steps>
+      <Step title="Open the Developer Portal">
+        Visit the [Discord Developer Portal](https://discord.com/developers/applications) and sign in to your Discord account.
+      </Step>
+      <Step title="Create an application">
+        Click **New Application** in the top-right corner.
+
+        Enter a recognisable application name and click **Create**.
+      </Step>
+      <Step title="Configure your bot">
+        Open the **Bot** section in the left sidebar.
+
+        If the application does not already have a bot and the option is available, click **Add Bot** and confirm by selecting **Yes, do it!**.
+      </Step>
+      <Step title="Generate your bot token">
+        Under your bot's username, click **Reset Token** and confirm.
+
+        Copy the generated token for use in BotSmith.
+
+        Make sure to copy it before leaving the page, as the token cannot be viewed again.
+      </Step>
+    </Steps>
+
+    <Warning>
+      Your Discord bot token is a sensitive credential. Never expose it in public documentation, screenshots, shared messages or client-side code.
+    </Warning>
+  </Accordion>
+
+  <Accordion title="02 — Enable Message Content Intent" icon="shield-check">
+    Message Content Intent allows your Discord bot to read the text of incoming channel messages.
+
+    <Steps>
+      <Step title="Open bot settings">
+        Navigate to the **Bot** section of your Discord application.
+      </Step>
+      <Step title="Locate Gateway intents">
+        Scroll down to **Privileged Gateway Intents**.
+      </Step>
+      <Step title="Enable Message Content Intent">
+        Turn on the **Message Content Intent** toggle.
+      </Step>
+      <Step title="Save your configuration">
+        Click **Save Changes**.
+      </Step>
+    </Steps>
+
+    <CardGroup cols={2}>
+      <Card title="Intent enabled" icon="toggle-right">
+        Your bot can access incoming channel message content, subject to Discord's permissions and restrictions.
+      </Card>
+
+      <Card title="Intent disabled" icon="toggle-left">
+        Your bot may receive message events without the message text required to generate a response.
+      </Card>
+    </CardGroup>
+
+    <Warning>
+      Message Content Intent is required for the channel message handling described in this integration guide. Enable it before testing your BotSmith agent.
+    </Warning>
+  </Accordion>
+
+  <Accordion title="03 — Connect your BotSmith agent" icon="plug">
+    Open the BotSmith chatbot editor for the agent you want to connect.
+
+    <Steps>
+      <Step title="Open Integrations">
+        Select the **Integrations** tab inside your chatbot editor.
+      </Step>
+      <Step title="Configure Discord">
+        Locate the **Discord** integration card and click **Setup**.
+      </Step>
+      <Step title="Enter your bot credentials">
+        Complete the integration fields using the details from your Discord application.
+      </Step>
+    </Steps>
+
+    ### Integration credentials
+
+    <Tabs>
+      <Tab title="Bot Token" icon="key">
+        **Required**
+
+        Paste the bot token copied from the **Bot** section of your Discord application.
+
+        This token authorises BotSmith to connect to your Discord bot.
+
+        Make sure the entire token is copied without additional spaces or line breaks.
+      </Tab>
+      <Tab title="Client ID" icon="fingerprint">
+        **Optional**
+
+        Enter your Discord application's Client ID.
+
+        To locate it:
+
+        1. Open your application in the Discord Developer Portal.
+        2. Navigate to **General Information**.
+        3. Copy the application identifier.
+        4. Paste it into the Client ID field in BotSmith.
+      </Tab>
+      <Tab title="Server ID" icon="server">
+        **Optional**
+
+        Enter the ID of the Discord server where your bot will operate.
+
+        To locate your Server ID:
+
+        1. Open Discord.
+        2. Navigate to **User Settings → Advanced**.
+        3. Enable **Developer Mode** if it is not already enabled.
+        4. Right-click your server name.
+        5. Select **Copy Server ID**.
+        6. Paste the ID into BotSmith.
+      </Tab>
+    </Tabs>
+
+    ### Save and enable
+
+    Click **Save Integration** to store your configuration.
+
+    Toggle **Enable Integration** on.
+
+    ### Start your Discord bot
+
+    <Card title="Start Bot" icon="zap">
+      Click the lightning bolt button next to your saved Discord integration to establish the Gateway connection.
+    </Card>
+
+    BotSmith starts the bot's Gateway connection so it can receive real-time message events from Discord.
+
+    A confirmation notification appears when the bot is online and listening.
+
+    <Important>
+  Saving and enabling the integration does not replace the Start Bot action. Click the lightning bolt button to establish the connection.
+</Important>
+  </Accordion>
+
+  <Accordion title="04 — Invite your bot to your server" icon="users">
+    Generate an invitation URL to add your Discord bot to the server.
+
+    <Steps>
+      <Step title="Open OAuth2 settings">
+        Open your application in the Discord Developer Portal.
+
+        Navigate to **OAuth2 → URL Generator**.
+      </Step>
+      <Step title="Select the bot scope">
+        Under **Scopes**, select:
+
+        ```text
+        bot
+        ```
+      </Step>
+      <Step title="Configure bot permissions">
+        Under **Bot Permissions**, select the following permissions.
+
+        | Permission | Purpose |
+        | --- | --- |
+        | Read Messages / View Channels | Allows the bot to access permitted channels. |
+        | Send Messages | Allows the bot to send AI-generated responses. |
+      </Step>
+      <Step title="Generate your invitation">
+        Copy the generated invitation URL at the bottom of the page.
+      </Step>
+      <Step title="Authorise your bot">
+        Open the generated URL in your browser.
+
+        Select your Discord server from the dropdown and click **Authorize**.
+      </Step>
+    </Steps>
+
+    <Tip>
+      Grant the bot only the permissions it needs. Avoid unnecessary administrator permissions.
+    </Tip>
+  </Accordion>
+
+  <Accordion title="05 — Test your Discord integration" icon="message-circle">
+    Verify that your BotSmith agent is receiving and responding to Discord messages.
+
+    1. Open your Discord server.
+    2. Navigate to a channel your bot can access.
+    3. Send a message related to your agent's knowledge base.
+    4. Confirm that your AI agent responds within a few seconds.
+
+    ### Example conversation
+
+    **Server member**
+
+    How do I create an AI agent?
+
+    **BotSmith assistant**
+
+    Open your BotSmith dashboard and click Create New Agent. You can then configure your agent and connect your training sources.
+
+    <Note>
+      This is an illustrative conversation. Actual responses depend on your agent's training sources and system instructions.
+    </Note>
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## Permissions reference
+
+Your Discord bot requires the appropriate Gateway intent and server permissions to receive messages and send responses.
+
+<Tabs>
+  <Tab title="Gateway intent" icon="shield-check">
+    ### Message Content Intent
+
+    Allows your bot to access incoming message text as required by this integration.
+
+    **Configuration location:**
+
+    Discord Developer Portal → Bot → Privileged Gateway Intents
+
+    Enable **Message Content Intent** and save your changes.
+  </Tab>
+  <Tab title="Channel access" icon="hash">
+    ### Read Messages / View Channels
+
+    Allows your bot to access permitted server channels.
+
+    Check that the bot has permission to view the specific channels where it should respond.
+  </Tab>
+  <Tab title="Send messages" icon="send">
+    ### Send Messages
+
+    Allows your bot to send responses within Discord channels.
+
+    Verify that channel-specific permission settings do not prevent the bot from posting messages.
+  </Tab>
+</Tabs>
+
+---
+
+## Manage your Gateway connection
+
+The Discord integration uses a Gateway connection to receive real-time events from your server.
+
+<CardGroup cols={2}>
+  <Card title="Enable integration" icon="toggle-right">
+    Allows the configured Discord integration to operate.
+  </Card>
+
+  <Card title="Start Bot" icon="zap">
+    Establishes the Gateway connection so your bot can listen for incoming events.
+  </Card>
+</CardGroup>
+
+### Update your bot credentials
+
+If you reset your Discord bot token or change your integration credentials, reconnect your bot.
 
 <Steps>
-  <Step title="Open the Integrations tab">
-    In the BotSmith chatbot editor, click the **Integrations** tab.
-  </Step>
-  <Step title="Open Discord configuration">
-    Find the **Discord** card and click **Setup**.
-  </Step>
-  <Step title="Enter your bot details">
-    Fill in the following fields:
+  <Step title="Update your credentials">
+    Open your Discord integration settings in BotSmith.
 
-    - **Bot Token** — Paste the token you copied from the Discord Developer Portal.
-    - **Client ID** *(optional)* — Your application's Client ID, found on the **General Information** page of your Discord app.
-    - **Server ID** *(optional)* — The ID of the Discord server where the bot will operate. Right-click your server name in Discord and select **Copy Server ID**. You may need to enable Developer Mode in Discord settings first (**User Settings → Advanced → Developer Mode**).
+    Replace the existing credentials with your updated values.
   </Step>
   <Step title="Save the integration">
     Click **Save Integration**.
   </Step>
-  <Step title="Enable the integration">
-    Toggle **Enable Integration** on.
+  <Step title="Start the bot again">
+    Click the lightning bolt **Start Bot** button to reconnect to the Discord Gateway.
   </Step>
-  <Step title="Start the bot">
-    Click the **⚡ Start Bot button** (the lightning bolt icon next to your saved integration). BotSmith starts the bot's Gateway connection so it can receive real-time message events. You will see a confirmation toast when the bot is online and listening.
+  <Step title="Verify the connection">
+    Check for the successful connection notification and send a test message in Discord.
   </Step>
 </Steps>
 
-## Step 4: Invite the Bot to Your Server
-
-Generate an invite link to add the bot to your Discord server.
-
-1. In the Discord Developer Portal, open your application and go to **OAuth2 → URL Generator**.
-2. Under **Scopes**, select **`bot`**.
-3. Under **Bot Permissions**, select:
-   - **Read Messages / View Channels**
-   - **Send Messages**
-4. Copy the generated URL at the bottom of the page.
-5. Open the URL in your browser, select your server from the dropdown, and click **Authorize**.
-
-## Step 5: Test the Integration
-
-1. Open your Discord server and navigate to a channel the bot has access to.
-2. Send a message in the channel.
-3. Your BotSmith agent should reply within a few seconds.
-
-If the bot does not respond, check that:
-
-- **Message Content Intent** is enabled in the Developer Portal (Step 2).
-- The integration is toggled **on** and the bot has been started (Step 3).
-- The bot has **Read Messages** and **Send Messages** permissions in the channel.
-- Your chatbot is set to **Active** in BotSmith settings.
-
 <Note>
-  The bot must be started each time from the integration panel after saving or
-  reconfiguring credentials. If you reconfigure your bot token, click the
-  Start Bot button again to reconnect.
+  The bot must be started from the integration panel after saving or reconfiguring its credentials.
 </Note>
+
+---
+
+## Troubleshooting
+
+Use the following troubleshooting guide if your Discord bot is not responding.
+
+<AccordionGroup>
+  <Accordion title="The bot is online but does not respond" icon="message-circle">
+    Verify the following:
+
+    - Message Content Intent is enabled.
+    - Your bot can access the channel.
+    - The bot has permission to send messages.
+    - Your BotSmith agent is set to **Active**.
+
+    Send another message after checking these settings.
+  </Accordion>
+
+  <Accordion title="The bot cannot read channel messages" icon="shield-alert">
+    Open your Discord application and navigate to:
+
+    **Bot → Privileged Gateway Intents**
+
+    Enable **Message Content Intent** and click **Save Changes**.
+
+    Return to BotSmith and start the bot again if necessary.
+  </Accordion>
+
+  <Accordion title="The bot is not connected" icon="zap">
+    Open your Discord integration in BotSmith.
+
+    Confirm that:
+
+    - Your integration credentials have been saved.
+    - **Enable Integration** is toggled on.
+    - You have clicked the **Start Bot** button.
+    - The successful connection notification has appeared.
+
+    Check your bot token if the Gateway connection cannot be established.
+  </Accordion>
+
+  <Accordion title="The bot cannot send messages" icon="lock">
+    Check your Discord server's channel permissions.
+
+    Confirm that your bot has both:
+
+    - Read Messages / View Channels
+    - Send Messages
+
+    Review any channel-specific permission restrictions.
+  </Accordion>
+
+  <Accordion title="I cannot find my Server ID" icon="server">
+    Open Discord and navigate to **User Settings → Advanced**.
+
+    Enable **Developer Mode**.
+
+    Right-click your server name and select **Copy Server ID**.
+  </Accordion>
+
+  <Accordion title="The bot stopped working after a token reset" icon="refresh-cw">
+    Copy your updated bot token from the Discord Developer Portal.
+
+    Replace the existing token in BotSmith and click **Save Integration**.
+
+    Click the lightning bolt Start Bot button again to establish a new Gateway connection.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## Integration checklist
+
+Before making your AI agent available to your Discord community, confirm that:
+
+- Your Discord application and bot have been created.
+- Message Content Intent is enabled.
+- Your bot token is configured in BotSmith.
+- Your integration has been saved and enabled.
+- The Start Bot action has completed successfully.
+- Your bot has been invited to your Discord server.
+- Required channel permissions are configured.
+- Your BotSmith agent is set to Active.
+- A test conversation has completed successfully.
+
+## Explore more
+
+<CardGroup cols={2}>
+  <Card title="Agent configuration" icon="settings" href="/agents/configuration">
+    Customise your agent's personality, instructions and response behaviour.
+  </Card>
+
+  <Card title="Training sources" icon="database" href="/agents/training-sources">
+    Connect knowledge that is relevant to your Discord community.
+  </Card>
+
+  <Card title="Slack integration" icon="slack" href="/integrations/slack">
+    Bring your AI agent into your team's Slack workspace.
+  </Card>
+
+  <Card title="Telegram integration" icon="send" href="/integrations/telegram">
+    Make your AI agent available through Telegram conversations.
+  </Card>
+</CardGroup>

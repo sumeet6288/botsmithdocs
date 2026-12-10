@@ -1,33 +1,162 @@
 ---
-title: "BotSmith Chat API: Send Messages and Get Transcripts"
+title: "Build conversations with the BotSmith API"
 sidebarTitle: "Chat API"
-description: "Send chat messages to BotSmith agents, retrieve conversation history, and access message transcripts via the public and authenticated REST API."
+description: "Integrate AI-powered conversations into your applications, configure custom chat interfaces, maintain session context and retrieve conversation transcripts through the REST API."
+icon: "messages-square"
 ---
 
-The Chat API lets you interact with BotSmith agents programmatically — send user messages, retrieve conversation lists, and fetch message transcripts. Public endpoints require no authentication, making them suitable for widget integrations and third-party site embeds.
+Bring intelligent AI conversations directly into your applications.
 
-## Public: Get Agent Info
+The BotSmith Chat API lets you send messages to AI agents, retrieve public widget configuration, maintain conversation context and access stored conversation history.
 
-**`GET /api/public/chatbot/{chatbot_id}`**
+## Choose your integration method
 
-Returns the public-facing configuration for an agent — name, welcome message, and widget appearance settings. No authentication required. Use this to render a custom chat UI with the correct branding.
+<CardGroup cols={2}>
+  <Card title="Public Chat API" icon="globe" href="#public-get-agent-info">
+    Build custom chat widgets and visitor-facing experiences.
 
-```bash
-curl https://app.botsmith.ai/api/public/chatbot/CHATBOT_ID
+    **Authentication:** Not required.
+  </Card>
+
+  <Card title="Authenticated Chat API" icon="lock" href="#authenticated-send-a-message">
+    Integrate AI conversations into server-side applications and retrieve stored conversation data.
+
+    **Authentication:** Bearer token required.
+  </Card>
+</CardGroup>
+
+<Note>
+  All examples in this documentation use fictional content and placeholder identifiers.
+
+  No actual customer information, credentials or private conversation records are included.
+</Note>
+
+## Endpoint reference
+
+| Method | Endpoint | Authentication |
+| --- | --- | --- |
+| `GET` | `/api/public/chatbot/{chatbot_id}` | None |
+| `POST` | `/api/public/chat/{chatbot_id}` | None |
+| `POST` | `/api/chat` | Bearer token |
+| `GET` | `/api/chat/conversations/{chatbot_id}` | Bearer token |
+| `GET` | `/api/chat/messages/{conversation_id}` | Bearer token |
+
+### Base URL
+
+```text
+https://app.botsmith.ai/api
 ```
 
-**Path parameters:**
+### Authentication
+
+Protected endpoints require the following request header:
+
+```text
+Authorization: Bearer YOUR_ACCESS_TOKEN
+```
+
+<Card title="Authentication reference" icon="key-round" href="/api-reference/authentication">
+  Learn how to obtain and securely use your BotSmith access token.
+</Card>
+
+<Warning>
+  Never expose privileged access tokens inside publicly accessible chat widgets or frontend application code.
+
+  Use public endpoints for visitor-facing integrations.
+</Warning>
+
+---
+
+## Chat request lifecycle
+
+The following diagram illustrates how an application sends a message to a BotSmith AI agent and receives a response.
+
+```mermaid
+flowchart TD
+    A["Website or Application"] --> B{"Access Method"}
+    B -->|Public| C["Public Chat Endpoint"]
+    B -->|Authenticated| D["Authenticated Chat Endpoint"]
+    C --> E["BotSmith AI Agent"]
+    D --> E
+    E <--> F["Agent Knowledge Base"]
+    E --> G["AI-Generated Response"]
+    G --> H["Conversation Thread"]
+    G --> I["Return Response to Application"]
+
+    classDef node fill:#FAF7FF,stroke:#C4B5FD,color:#4C1D95
+    classDef primary fill:#F3E8FF,stroke:#7C3AED,color:#6D28D9,stroke-width:2px
+
+    class A,B,C,D,F,G,H,I node
+    class E primary
+```
+
+This is a conceptual overview of the messaging workflow.
+
+---
+
+## Public: Get agent info
+
+**GET** `/api/public/chatbot/{chatbot_id}`
+
+Retrieve the public-facing configuration of a BotSmith AI agent.
+
+Use this endpoint to build a custom chat interface that reflects the agent's configured branding, welcome message and widget appearance.
+
+<Info>
+  This public endpoint does not require an authentication token.
+</Info>
+
+### Request
+
+<CodeGroup>
+
+```bash cURL
+curl https://app.botsmith.ai/api/public/chatbot/YOUR_CHATBOT_ID
+```
+
+```python Python
+import requests
+
+chatbot_id = "YOUR_CHATBOT_ID"
+
+response = requests.get(
+    f"https://app.botsmith.ai/api/public/chatbot/{chatbot_id}"
+)
+
+response.raise_for_status()
+config = response.json()
+```
+
+```javascript JavaScript
+const chatbotId = "YOUR_CHATBOT_ID";
+
+const response = await fetch(
+  `https://app.botsmith.ai/api/public/chatbot/${chatbotId}`
+);
+
+if (!response.ok) {
+  throw new Error(`HTTP ${response.status}`);
+}
+
+const config = await response.json();
+```
+
+</CodeGroup>
+
+### Path parameters
 
 <ParamField path="chatbot_id" type="string" required>
-  The unique ID of the agent.
+  Unique identifier of the AI agent whose public configuration you want to retrieve.
 </ParamField>
 
-**Response (`200 OK`):**
+### Response
+
+**200 OK**
 
 ```json
 {
-  "id": "abc123",
-  "name": "Support Bot",
+  "id": "EXAMPLE_CHATBOT_ID",
+  "name": "Example Support Agent",
   "welcome_message": "Hi! How can I help you today?",
   "primary_color": "#7c3aed",
   "secondary_color": "#a78bfa",
@@ -46,273 +175,1071 @@ curl https://app.botsmith.ai/api/public/chatbot/CHATBOT_ID
 }
 ```
 
-<ResponseField name="id" type="string">
-  The agent's unique identifier.
-</ResponseField>
+### Response fields
 
-<ResponseField name="name" type="string">
-  The agent's display name.
-</ResponseField>
+<Tabs>
+  <Tab title="Agent identity" icon="bot">
+    <ResponseField name="id" type="string">
+      Unique identifier of the AI agent.
+    </ResponseField>
 
-<ResponseField name="welcome_message" type="string">
-  The first message shown to users when the chat widget opens.
-</ResponseField>
+    <ResponseField name="name" type="string">
+      Display name of the AI agent.
+    </ResponseField>
 
-<ResponseField name="primary_color" type="string">
-  Primary hex color for the widget UI.
-</ResponseField>
+    <ResponseField name="welcome_message" type="string">
+      Initial message displayed when the chat widget opens.
+    </ResponseField>
+  </Tab>
+  <Tab title="Branding" icon="palette">
+    <ResponseField name="primary_color" type="string">
+      Primary hexadecimal colour used in the widget interface.
+    </ResponseField>
 
-<ResponseField name="widget_position" type="string">
-  Where the widget appears on the page: `"bottom-right"`, `"bottom-left"`, `"top-right"`, or `"top-left"`.
-</ResponseField>
+    <ResponseField name="secondary_color" type="string">
+      Secondary hexadecimal colour used in the widget interface.
+    </ResponseField>
 
-<ResponseField name="lead_capture_enabled" type="boolean">
-  Whether the widget shows a lead capture form before the first message.
-</ResponseField>
+    <ResponseField name="accent_color" type="string">
+      Accent hexadecimal colour used in the widget interface.
+    </ResponseField>
 
-<ResponseField name="powered_by_text" type="string | null">
-  Custom branding text shown at the bottom of the widget (available on paid plans), or `null` to show the default branding.
-</ResponseField>
+    <ResponseField name="logo_url" type="string | null">
+      Configured widget logo URL, when available.
+    </ResponseField>
+
+    <ResponseField name="avatar_url" type="string | null">
+      Configured agent avatar URL, when available.
+    </ResponseField>
+
+    <ResponseField name="powered_by_text" type="string | null">
+      Custom branding text displayed at the bottom of the widget.
+
+      Available on paid plans.
+
+      Returns null when the default branding is used.
+    </ResponseField>
+  </Tab>
+  <Tab title="Appearance" icon="layout-dashboard">
+    <ResponseField name="font_family" type="string">
+      Configured widget font family.
+    </ResponseField>
+
+    <ResponseField name="font_size" type="string">
+      Configured widget font size option.
+    </ResponseField>
+
+    <ResponseField name="bubble_style" type="string">
+      Configured conversation bubble style.
+    </ResponseField>
+
+    <ResponseField name="widget_theme" type="string">
+      Configured widget colour theme.
+    </ResponseField>
+
+    <ResponseField name="widget_position" type="string">
+      Position of the widget on the webpage.
+
+      Supported values:
+
+      - `bottom-right`
+      - `bottom-left`
+      - `top-right`
+      - `top-left`
+    </ResponseField>
+
+    <ResponseField name="widget_size" type="string">
+      Configured widget size.
+    </ResponseField>
+  </Tab>
+  <Tab title="Behaviour" icon="settings">
+    <ResponseField name="auto_expand" type="boolean">
+      Indicates whether automatic widget expansion is configured.
+    </ResponseField>
+
+    <ResponseField name="lead_capture_enabled" type="boolean">
+      Indicates whether the widget displays a lead capture form before the first message.
+    </ResponseField>
+  </Tab>
+</Tabs>
+
+### Example appearance configuration
+
+<Color variant="compact" colors={{ Primary:"#7c3aed",Secondary:"#a78bfa",Accent:"#ec4899" }}>
+</Color>
+
+| Appearance property | Example value |
+| --- | --- |
+| Font family | Inter |
+| Font size | Medium |
+| Bubble style | Rounded |
+| Theme | Light |
+| Widget position | Bottom right |
+| Widget size | Medium |
+
+These values illustrate an example API response. They are not a complete list of supported appearance options or guaranteed defaults.
+
+<Card title="Widget appearance guide" icon="palette" href="/agents/appearance">
+  Explore widget colours, typography, branding and appearance configuration.
+</Card>
 
 ---
 
-## Public: Send a Message
+## Public: Send a message
 
-**`POST /api/public/chat/{chatbot_id}`**
+**POST** `/api/public/chat/{chatbot_id}`
 
-Sends a message to a publicly accessible agent. No authentication required — this endpoint is designed for end-users visiting your website.
+Send a visitor message to a publicly accessible BotSmith AI agent.
 
-To maintain conversation context across multiple messages, pass the same `session_id` in every request for a given user session. BotSmith uses the `session_id` to group messages into a single conversation thread.
+This endpoint is designed for embedded chat widgets and custom visitor-facing applications.
 
-<Note>
-  The agent must have `public_access` enabled and `status` set to `"active"`. If the agent is inactive, this endpoint returns a `400` error.
-</Note>
+### Agent requirements
 
-```bash
-curl -X POST https://app.botsmith.ai/api/public/chat/CHATBOT_ID \
+<CardGroup cols={2}>
+  <Card title="Active status" icon="activity">
+    The agent must have its status set to `active`.
+  </Card>
+
+  <Card title="Public access" icon="globe">
+    The agent must have `public_access` enabled.
+  </Card>
+</CardGroup>
+
+<Warning>
+  If the agent is inactive, the public chat endpoint returns a 400 error.
+</Warning>
+
+### Request
+
+<CodeGroup>
+
+```bash cURL
+curl -X POST \
+  https://app.botsmith.ai/api/public/chat/YOUR_CHATBOT_ID \
   -H "Content-Type: application/json" \
   -d '{
-    "message": "What are your business hours?",
-    "session_id": "sess_xyz789",
-    "user_name": "Jane Smith",
-    "user_email": "jane@example.com"
+    "message": "What information can you provide?",
+    "session_id": "EXAMPLE_SESSION_ID"
   }'
 ```
 
-**Path parameters:**
+```python Python
+import requests
+
+chatbot_id = "YOUR_CHATBOT_ID"
+
+payload = {
+    "message": "What information can you provide?",
+    "session_id": "EXAMPLE_SESSION_ID"
+}
+
+response = requests.post(
+    f"https://app.botsmith.ai/api/public/chat/{chatbot_id}",
+    json=payload
+)
+
+response.raise_for_status()
+reply = response.json()
+```
+
+```javascript JavaScript
+const chatbotId = "YOUR_CHATBOT_ID";
+
+const response = await fetch(
+  `https://app.botsmith.ai/api/public/chat/${chatbotId}`,
+  {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      message: "What information can you provide?",
+      session_id: "EXAMPLE_SESSION_ID"
+    })
+  }
+);
+
+if (!response.ok) {
+  throw new Error(`HTTP ${response.status}`);
+}
+
+const reply = await response.json();
+```
+
+</CodeGroup>
+
+### Path parameters
 
 <ParamField path="chatbot_id" type="string" required>
-  The unique ID of the agent to chat with.
+  Unique identifier of the publicly accessible AI agent.
 </ParamField>
 
-**Request body:**
+### Body parameters
 
 <ParamField body="message" type="string" required>
-  The user's message text.
+  Message text submitted by the visitor.
 </ParamField>
 
 <ParamField body="session_id" type="string" required>
-  A client-generated session identifier. Use the same value across all messages from the same user session so the agent retains conversation context. Generate a UUID on first load and store it for the duration of the session.
+  Client-generated session identifier.
+
+  Generate a unique identifier, such as a UUID, when a new visitor session begins.
+
+  Reuse the same value across subsequent messages in that session to maintain conversation context.
 </ParamField>
 
 <ParamField body="user_name" type="string">
-  Optional display name for the user. Stored against the conversation for reference.
+  Optional visitor display name.
+
+  Stored against the conversation for reference.
 </ParamField>
 
 <ParamField body="user_email" type="string">
-  Optional email address for the user. Stored against the conversation for reference.
+  Optional visitor email address.
+
+  Stored against the conversation for reference.
 </ParamField>
 
-**Response (`200 OK`):**
+<Note>
+  The visitor name and email fields are optional.
+
+  Collect and submit personal information only when necessary and authorised. The primary request examples omit these fields.
+</Note>
+
+### Optional visitor information example
 
 ```json
 {
-  "message": "We are open Monday through Friday, 9am to 6pm Eastern Time.",
-  "conversation_id": "conv_abc123",
-  "session_id": "sess_xyz789"
+  "message": "This is an example message.",
+  "session_id": "EXAMPLE_SESSION_ID",
+  "user_name": "EXAMPLE_VISITOR",
+  "user_email": "visitor@example.com"
 }
 ```
 
+The visitor information above is illustrative and does not represent an actual person.
+
+### Response
+
+**200 OK**
+
+```json
+{
+  "message": "I can answer questions using the example knowledge base.",
+  "conversation_id": "EXAMPLE_CONVERSATION_ID",
+  "session_id": "EXAMPLE_SESSION_ID"
+}
+```
+
+### Response fields
+
 <ResponseField name="message" type="string">
-  The agent's reply to the user's message.
+  The AI-generated reply to the visitor's message.
 </ResponseField>
 
 <ResponseField name="conversation_id" type="string">
-  The unique ID of the conversation this message belongs to.
+  Unique identifier of the conversation associated with the message.
 </ResponseField>
 
 <ResponseField name="session_id" type="string">
-  The session ID echoed back from the request.
+  Session identifier echoed back from the request.
 </ResponseField>
 
 ---
 
-## Authenticated: Send a Message
+## Maintain conversation context
 
-**`POST /api/chat`**
+BotSmith uses the session_id field to group messages into a single conversation thread.
 
-Sends a message to an agent from a server-side or authenticated context. Requires a valid Bearer token. Use the same `session_id` across requests to maintain conversation context.
+Reuse the same session identifier across messages belonging to the same visitor session.
 
-```bash
-curl -X POST https://app.botsmith.ai/api/chat \
-  -H "Authorization: Bearer TOKEN" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "message": "Summarise our return policy.",
-    "chatbot_id": "abc123",
-    "session_id": "sess_dashboard_001"
-  }'
+```mermaid
+flowchart TD
+    A["Visitor Opens Chat"] --> B["Generate Unique Session ID"]
+    B --> C["Send First Message"]
+    C --> D["Conversation Thread"]
+    D --> E["Send Follow-up Message"]
+    E --> F["Reuse Same Session ID"]
+    F --> D
+
+    classDef node fill:#FAF7FF,stroke:#C4B5FD,color:#4C1D95
+    classDef primary fill:#F3E8FF,stroke:#7C3AED,color:#6D28D9,stroke-width:2px
+
+    class A,C,E,F node
+    class B,D primary
 ```
 
-**Request body:**
+### Example multi-turn conversation
 
-<ParamField body="message" type="string" required>
-  The user's message text.
-</ParamField>
+<Tabs>
+  <Tab title="First message" icon="message-circle">
+    Send the initial visitor message.
 
-<ParamField body="chatbot_id" type="string" required>
-  The unique ID of the agent to send the message to.
-</ParamField>
+    ```json
+    {
+      "message": "What can you help me with?",
+      "session_id": "EXAMPLE_SESSION_001"
+    }
+    ```
 
-<ParamField body="session_id" type="string">
-  A session identifier. Use a consistent value across messages to maintain conversation context.
-</ParamField>
+    BotSmith groups the message under the supplied session identifier.
+  </Tab>
+  <Tab title="Follow-up message" icon="messages-square">
+    Reuse the same session identifier.
 
-<ParamField body="user_name" type="string">
-  Optional display name for the user.
-</ParamField>
+    ```json
+    {
+      "message": "Can you explain that in more detail?",
+      "session_id": "EXAMPLE_SESSION_001"
+    }
+    ```
 
-<ParamField body="user_email" type="string">
-  Optional email address for the user.
-</ParamField>
+    The shared session identifier maintains conversation context across requests.
+  </Tab>
+  <Tab title="New conversation" icon="plus">
+    Generate a different session identifier for a separate chat session.
 
-**Response (`200 OK`):**
+    ```json
+    {
+      "message": "Hello!",
+      "session_id": "EXAMPLE_SESSION_002"
+    }
+    ```
 
-```json
-{
-  "message": "Our return policy allows customers to return any item within 30 days of purchase for a full refund.",
-  "conversation_id": "conv_abc123",
-  "session_id": "sess_dashboard_001"
-}
-```
+    Use a unique session identifier for each independent visitor session.
+  </Tab>
+</Tabs>
+
+### Session ID versus conversation ID
+
+| Identifier | Purpose |
+| --- | --- |
+| `session_id` | Groups messages belonging to the same client session. |
+| `conversation_id` | Identifies the stored conversation in BotSmith. |
+| `chatbot_id` | Identifies the AI agent handling the conversation. |
+
+<Tip>
+  Generate unique session identifiers in your application. Do not reuse one static example session ID across multiple visitors.
+</Tip>
+
+<Warning>
+  Avoid including personal information, email addresses or other sensitive identifiers in generated session IDs.
+</Warning>
 
 ---
 
-## List Conversations
+## Authenticated: Send a message
 
-**`GET /api/chat/conversations/{chatbot_id}`**
+**POST** `/api/chat`
 
-Returns all conversations for the specified agent, sorted by most recently updated. Requires authentication.
+Send a message to a BotSmith AI agent from an authenticated or server-side application.
 
-```bash
-curl -H "Authorization: Bearer TOKEN" \
-  https://app.botsmith.ai/api/chat/conversations/CHATBOT_ID
+Unlike the public chat endpoint, this endpoint requires a valid Bearer access token.
+
+### Request
+
+<CodeGroup>
+
+```bash cURL
+curl -X POST https://app.botsmith.ai/api/chat \
+  -H "Authorization: Bearer YOUR_ACCESS_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "message": "Summarise the example knowledge base.",
+    "chatbot_id": "YOUR_CHATBOT_ID",
+    "session_id": "EXAMPLE_AUTH_SESSION_ID"
+  }'
 ```
 
-**Path parameters:**
+```python Python
+import requests
 
-<ParamField path="chatbot_id" type="string" required>
-  The unique ID of the agent whose conversations you want to list.
+payload = {
+    "message": "Summarise the example knowledge base.",
+    "chatbot_id": "YOUR_CHATBOT_ID",
+    "session_id": "EXAMPLE_AUTH_SESSION_ID"
+}
+
+response = requests.post(
+    "https://app.botsmith.ai/api/chat",
+    headers={
+        "Authorization": "Bearer YOUR_ACCESS_TOKEN"
+    },
+    json=payload
+)
+
+response.raise_for_status()
+reply = response.json()
+```
+
+```javascript JavaScript
+// Run authenticated requests on your application server.
+
+const response = await fetch(
+  "https://app.botsmith.ai/api/chat",
+  {
+    method: "POST",
+    headers: {
+      Authorization: "Bearer YOUR_ACCESS_TOKEN",
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      message: "Summarise the example knowledge base.",
+      chatbot_id: "YOUR_CHATBOT_ID",
+      session_id: "EXAMPLE_AUTH_SESSION_ID"
+    })
+  }
+);
+
+if (!response.ok) {
+  throw new Error(`HTTP ${response.status}`);
+}
+
+const reply = await response.json();
+```
+
+</CodeGroup>
+
+### Body parameters
+
+<ParamField body="message" type="string" required>
+  Message text to send to the AI agent.
 </ParamField>
 
-**Response (`200 OK`):**
+<ParamField body="chatbot_id" type="string" required>
+  Unique identifier of the AI agent that should receive the message.
+</ParamField>
+
+<ParamField body="session_id" type="string">
+  Optional session identifier.
+
+  Reuse the same value across messages to maintain conversation context.
+</ParamField>
+
+<ParamField body="user_name" type="string">
+  Optional display name associated with the user.
+</ParamField>
+
+<ParamField body="user_email" type="string">
+  Optional email address associated with the user.
+</ParamField>
+
+### Response
+
+**200 OK**
+
+```json
+{
+  "message": "This is an illustrative summary of example training content.",
+  "conversation_id": "EXAMPLE_AUTH_CONVERSATION_ID",
+  "session_id": "EXAMPLE_AUTH_SESSION_ID"
+}
+```
+
+### Response fields
+
+<ResponseField name="message" type="string">
+  AI-generated response to the submitted message.
+</ResponseField>
+
+<ResponseField name="conversation_id" type="string">
+  Unique identifier of the associated conversation.
+</ResponseField>
+
+<ResponseField name="session_id" type="string">
+  Session identifier associated with the response.
+</ResponseField>
+
+<Note>
+  The response content shown here is illustrative.
+
+  Actual responses depend on the agent's configured AI model, instructions and training sources.
+</Note>
+
+---
+
+## Public versus authenticated chat
+
+Use the following reference to choose the appropriate messaging endpoint.
+
+| Property | Public chat | Authenticated chat |
+| --- | --- | --- |
+| HTTP method | POST | POST |
+| Endpoint | `/api/public/chat/{chatbot_id}` | `/api/chat` |
+| Bearer token | Not required | Required |
+| Chatbot ID | Path parameter | JSON body |
+| Message | Required | Required |
+| Session ID | Required | Optional |
+| Visitor name | Optional | Optional |
+| Visitor email | Optional | Optional |
+| Success response | 200 OK | 200 OK |
+
+<CardGroup cols={2}>
+  <Card title="Use public chat for" icon="globe">
+    - Website chat widgets
+    - Visitor-facing applications
+    - Custom public chat interfaces
+  </Card>
+
+  <Card title="Use authenticated chat for" icon="lock">
+    - Server-side integrations
+    - Authenticated applications
+    - Internal AI workflows
+  </Card>
+</CardGroup>
+
+---
+
+## List conversations
+
+**GET** `/api/chat/conversations/{chatbot_id}`
+
+Retrieve all conversations belonging to a specific BotSmith AI agent.
+
+Conversation records are sorted by their most recent update.
+
+This endpoint requires authentication.
+
+### Request
+
+<CodeGroup>
+
+```bash cURL
+curl -H "Authorization: Bearer YOUR_ACCESS_TOKEN" \
+  https://app.botsmith.ai/api/chat/conversations/YOUR_CHATBOT_ID
+```
+
+```python Python
+import requests
+
+chatbot_id = "YOUR_CHATBOT_ID"
+
+response = requests.get(
+    f"https://app.botsmith.ai/api/chat/conversations/{chatbot_id}",
+    headers={
+        "Authorization": "Bearer YOUR_ACCESS_TOKEN"
+    }
+)
+
+response.raise_for_status()
+conversations = response.json()
+```
+
+```javascript JavaScript
+const chatbotId = "YOUR_CHATBOT_ID";
+
+const response = await fetch(
+  `https://app.botsmith.ai/api/chat/conversations/${chatbotId}`,
+  {
+    headers: {
+      Authorization: "Bearer YOUR_ACCESS_TOKEN"
+    }
+  }
+);
+
+if (!response.ok) {
+  throw new Error(`HTTP ${response.status}`);
+}
+
+const conversations = await response.json();
+```
+
+</CodeGroup>
+
+### Path parameters
+
+<ParamField path="chatbot_id" type="string" required>
+  Unique identifier of the AI agent whose conversations you want to retrieve.
+</ParamField>
+
+### Response
+
+**200 OK**
 
 ```json
 [
   {
-    "id": "conv_abc123",
-    "chatbot_id": "abc123",
-    "session_id": "sess_xyz789",
-    "user_name": "Jane Smith",
-    "user_email": "jane@example.com",
+    "id": "EXAMPLE_CONVERSATION_ID",
+    "chatbot_id": "EXAMPLE_CHATBOT_ID",
+    "session_id": "EXAMPLE_SESSION_ID",
+    "user_name": null,
+    "user_email": null,
     "status": "active",
     "rating": null,
     "message_count": 6,
     "messages_count": 6,
-    "created_at": "2024-06-01T09:00:00Z",
-    "updated_at": "2024-06-01T09:05:00Z"
+    "created_at": "2025-01-01T09:00:00Z",
+    "updated_at": "2025-01-01T09:05:00Z"
   }
 ]
 ```
 
-<ResponseField name="id" type="string">
-  Unique identifier for the conversation.
-</ResponseField>
+<Note>
+  All identifiers, message counts and timestamps in this response are fictional examples.
 
-<ResponseField name="session_id" type="string | null">
-  The session ID associated with this conversation.
-</ResponseField>
+  Visitor information is intentionally omitted by using null values.
+</Note>
 
-<ResponseField name="user_name" type="string | null">
-  The name of the user who started the conversation, if provided.
-</ResponseField>
+### Response fields
 
-<ResponseField name="user_email" type="string | null">
-  The email of the user, if provided.
-</ResponseField>
+<Tabs>
+  <Tab title="Identifiers" icon="fingerprint">
+    <ResponseField name="id" type="string">
+      Unique identifier of the conversation.
+    </ResponseField>
 
-<ResponseField name="status" type="string">
-  Conversation status: `"active"`, `"resolved"`, or `"escalated"`.
-</ResponseField>
+    <ResponseField name="chatbot_id" type="string">
+      Identifier of the AI agent associated with the conversation.
+    </ResponseField>
 
-<ResponseField name="rating" type="integer | null">
-  User-submitted satisfaction rating (1–5 stars), or `null` if not rated.
-</ResponseField>
+    <ResponseField name="session_id" type="string | null">
+      Session identifier associated with the conversation, when available.
+    </ResponseField>
+  </Tab>
+  <Tab title="Visitor information" icon="user-round">
+    <ResponseField name="user_name" type="string | null">
+      Visitor display name, if provided.
+    </ResponseField>
 
-<ResponseField name="message_count" type="integer">
-  Total number of messages (user + assistant combined) in the conversation.
-</ResponseField>
+    <ResponseField name="user_email" type="string | null">
+      Visitor email address, if provided.
+    </ResponseField>
+  </Tab>
+  <Tab title="Status and feedback" icon="star">
+    <ResponseField name="status" type="string">
+      Current conversation status.
+
+      Supported values:
+
+      - `active`
+      - `resolved`
+      - `escalated`
+    </ResponseField>
+
+    <ResponseField name="rating" type="integer | null">
+      Visitor-submitted satisfaction rating between 1 and 5 stars.
+
+      Returns null if no rating has been submitted.
+    </ResponseField>
+  </Tab>
+  <Tab title="Message activity" icon="activity">
+    <ResponseField name="message_count" type="integer">
+      Total number of individual visitor messages and agent responses in the conversation.
+    </ResponseField>
+
+    <ResponseField name="messages_count" type="integer">
+      Additional message count field included in the documented response example.
+    </ResponseField>
+
+    <ResponseField name="created_at" type="string">
+      Timestamp associated with the creation of the conversation.
+    </ResponseField>
+
+    <ResponseField name="updated_at" type="string">
+      Timestamp associated with the most recent conversation update.
+    </ResponseField>
+  </Tab>
+</Tabs>
+
+### Conversation statuses
+
+<CardGroup cols={3}>
+  <Card title="Active" icon="activity">
+    `active`
+
+    Active conversation status.
+  </Card>
+
+  <Card title="Resolved" icon="circle-check">
+    `resolved`
+
+    Resolved conversation status.
+  </Card>
+
+  <Card title="Escalated" icon="arrow-up-right">
+    `escalated`
+
+    Escalated conversation status.
+  </Card>
+</CardGroup>
 
 ---
 
-## Get Messages in a Conversation
+## Get messages in a conversation
 
-**`GET /api/chat/messages/{conversation_id}`**
+**GET** `/api/chat/messages/{conversation_id}`
 
-Returns all messages in a conversation in chronological order. Requires authentication.
+Retrieve all messages belonging to a specific conversation.
 
-```bash
-curl -H "Authorization: Bearer TOKEN" \
-  https://app.botsmith.ai/api/chat/messages/CONVERSATION_ID
+Messages are returned in chronological order, allowing your application to reconstruct the original conversation transcript.
+
+This endpoint requires authentication.
+
+### Request
+
+<CodeGroup>
+
+```bash cURL
+curl -H "Authorization: Bearer YOUR_ACCESS_TOKEN" \
+  https://app.botsmith.ai/api/chat/messages/YOUR_CONVERSATION_ID
 ```
 
-**Path parameters:**
+```python Python
+import requests
+
+conversation_id = "YOUR_CONVERSATION_ID"
+
+response = requests.get(
+    f"https://app.botsmith.ai/api/chat/messages/{conversation_id}",
+    headers={
+        "Authorization": "Bearer YOUR_ACCESS_TOKEN"
+    }
+)
+
+response.raise_for_status()
+messages = response.json()
+```
+
+```javascript JavaScript
+const conversationId = "YOUR_CONVERSATION_ID";
+
+const response = await fetch(
+  `https://app.botsmith.ai/api/chat/messages/${conversationId}`,
+  {
+    headers: {
+      Authorization: "Bearer YOUR_ACCESS_TOKEN"
+    }
+  }
+);
+
+if (!response.ok) {
+  throw new Error(`HTTP ${response.status}`);
+}
+
+const messages = await response.json();
+```
+
+</CodeGroup>
+
+### Path parameters
 
 <ParamField path="conversation_id" type="string" required>
-  The unique ID of the conversation to fetch messages from.
+  Unique identifier of the conversation whose messages you want to retrieve.
 </ParamField>
 
-**Response (`200 OK`):**
+### Response
+
+**200 OK**
 
 ```json
 [
   {
-    "id": "msg_001",
+    "id": "EXAMPLE_MESSAGE_001",
     "role": "user",
-    "content": "What are your business hours?",
-    "timestamp": "2024-06-01T09:00:00Z"
+    "content": "What information can you provide?",
+    "timestamp": "2025-01-01T09:00:00Z"
   },
   {
-    "id": "msg_002",
+    "id": "EXAMPLE_MESSAGE_002",
     "role": "assistant",
-    "content": "We are open Monday through Friday, 9am to 6pm Eastern Time.",
-    "timestamp": "2024-06-01T09:00:02Z"
+    "content": "I can answer questions using the example knowledge base.",
+    "timestamp": "2025-01-01T09:00:02Z"
   }
 ]
 ```
 
+### Response fields
+
 <ResponseField name="id" type="string">
-  Unique identifier for the message.
+  Unique identifier of the message.
 </ResponseField>
 
 <ResponseField name="role" type="string">
-  Who sent the message: `"user"` or `"assistant"`.
+  Identifies the message author.
+
+  Supported values:
+
+  - `user`
+  - `assistant`
 </ResponseField>
 
 <ResponseField name="content" type="string">
-  The text content of the message.
+  Full text content of the message.
 </ResponseField>
 
 <ResponseField name="timestamp" type="string">
-  ISO 8601 timestamp of when the message was sent.
+  ISO 8601 timestamp associated with the message.
 </ResponseField>
+
+### Message roles
+
+<CardGroup cols={2}>
+  <Card title="User" icon="user-round">
+    `user`
+
+    A message submitted by the visitor or application.
+  </Card>
+
+  <Card title="Assistant" icon="bot">
+    `assistant`
+
+    A response generated by the BotSmith AI agent.
+  </Card>
+</CardGroup>
+
+### Example transcript
+
+<Frame caption="Illustrative transcript reconstructed from the messages API response.">
+  <CardGroup cols={1}>
+    <Card title="Visitor" icon="user-round">
+      What information can you provide?
+
+      09:00:00 UTC
+    </Card>
+
+    <Card title="AI Assistant" icon="bot">
+      I can answer questions using the example knowledge base.
+
+      09:00:02 UTC
+    </Card>
+  </CardGroup>
+</Frame>
+
+<Note>
+  This transcript is fictional. No actual customer conversation or personal information is displayed.
+</Note>
+
+---
+
+## Retrieve a complete conversation transcript
+
+Use the conversation and message endpoints together to retrieve a stored conversation.
+
+```mermaid
+flowchart TD
+    A["Chatbot ID"] --> B["GET Conversation List"]
+    B --> C["Select Conversation"]
+    C --> D["Conversation ID"]
+    D --> E["GET Conversation Messages"]
+    E --> F["Chronological Transcript"]
+
+    classDef node fill:#FAF7FF,stroke:#C4B5FD,color:#4C1D95
+    classDef primary fill:#F3E8FF,stroke:#7C3AED,color:#6D28D9,stroke-width:2px
+
+    class A,B,C,E node
+    class D,F primary
+```
+
+<Steps>
+  <Step title="Identify the AI agent">
+    Obtain the chatbot ID associated with the agent whose conversations you want to retrieve.
+  </Step>
+  <Step title="Retrieve conversation records">
+    Send an authenticated GET request to:
+
+    ```text
+    /api/chat/conversations/YOUR_CHATBOT_ID
+    ```
+  </Step>
+  <Step title="Select a conversation">
+    Locate the relevant conversation record.
+
+    Retrieve its `id` value.
+  </Step>
+  <Step title="Retrieve the transcript">
+    Send an authenticated GET request to:
+
+    ```text
+    /api/chat/messages/YOUR_CONVERSATION_ID
+    ```
+  </Step>
+  <Step title="Reconstruct the message thread">
+    Use each message's role, content and timestamp to display the conversation in chronological order.
+  </Step>
+</Steps>
+
+---
+
+## Build a custom chat interface
+
+Combine the public configuration and messaging endpoints to create your own visitor-facing chat experience.
+
+<Steps>
+  <Step title="Retrieve agent configuration">
+    Request the public agent information endpoint.
+
+    Use the returned display name, welcome message and appearance settings to configure your interface.
+  </Step>
+  <Step title="Create a visitor session">
+    Generate a unique session identifier when a new chat session begins.
+
+    Retain the identifier for the duration of that session.
+  </Step>
+  <Step title="Handle lead capture when enabled">
+    Inspect the `lead_capture_enabled` configuration field.
+
+    If lead capture is enabled, implement the appropriate visitor form using the documented public lead capture endpoint.
+
+    See the [Leads API](/api-reference/leads).
+  </Step>
+  <Step title="Send visitor messages">
+    Submit messages through the public chat endpoint.
+
+    Include the current session identifier with every request.
+  </Step>
+  <Step title="Display agent replies">
+    Read the response's `message` field and display it inside your chat interface.
+  </Step>
+  <Step title="Maintain conversation context">
+    Continue reusing the same session identifier for follow-up messages within the current session.
+  </Step>
+</Steps>
+
+<Warning>
+  A public custom chat interface must not contain privileged account access tokens.
+
+  Retrieve protected conversation history through an appropriately secured application server.
+</Warning>
+
+---
+
+## Error handling
+
+Inspect HTTP status codes and API response details when a request fails.
+
+| Status | Meaning | Suggested action |
+| --- | --- | --- |
+| `400` | Bad Request | Check message fields and agent availability. |
+| `401` | Unauthorized | Verify the Bearer token for protected requests. |
+| `403` | Forbidden | Review access permissions and applicable plan restrictions. |
+| `404` | Not Found | Verify the chatbot or conversation identifier. |
+| `429` | Too Many Requests | Review request rate limits and message quotas. |
+| `500` | Internal Server Error | Investigate the failure and retry when appropriate. |
+
+These follow the general BotSmith API error conventions. Exact error responses depend on the endpoint and request.
+
+<Note>
+  Repeatedly retrying a failed message request may create unintended duplicate activity if the original request was processed.
+
+  Check the failure details before resubmitting messages.
+</Note>
+
+---
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="My public agent is not responding" icon="message-circle">
+    Confirm that:
+
+    - The chatbot ID is correct.
+    - The agent's status is active.
+    - Public access is enabled.
+    - The message field is included.
+    - The required session_id field is included.
+
+    An inactive agent returns a 400 error through the public chat endpoint.
+  </Accordion>
+
+  <Accordion title="My agent is losing conversation context" icon="messages-square">
+    Check whether your application is generating a new session ID for every message.
+
+    Reuse the same session identifier across messages belonging to the same visitor session.
+
+    Generate a new identifier only when starting a separate session.
+  </Accordion>
+
+  <Accordion title="My authenticated request returns 401" icon="key-round">
+    Verify that your request includes a valid Bearer access token.
+
+    ```text
+    Authorization: Bearer YOUR_ACCESS_TOKEN
+    ```
+
+    Obtain fresh authentication credentials when required.
+  </Accordion>
+
+  <Accordion title="My conversation transcript is not loading" icon="history">
+    Verify that the request uses the conversation ID rather than the chatbot ID or session ID.
+
+    Confirm that your request includes valid authentication credentials.
+  </Accordion>
+
+  <Accordion title="My custom widget appearance is incorrect" icon="palette">
+    Retrieve the latest public agent configuration.
+
+    Review the returned colour, font, theme, position and widget size fields.
+
+    Apply the returned settings within your custom interface.
+  </Accordion>
+
+  <Accordion title="My API request returns 429" icon="gauge">
+    Review whether the applicable API request rate limit or message credit allowance has been exceeded.
+
+    Wait for the request limit to reset when appropriate.
+
+    Review your subscription usage if the error relates to monthly message credits.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## Conversation privacy and security
+
+Keep visitor information and conversation records protected throughout your integration.
+
+<CardGroup cols={2}>
+  <Card title="Minimise personal data" icon="user-round">
+    Submit optional visitor information only when necessary and authorised.
+  </Card>
+
+  <Card title="Protect access tokens" icon="key-round">
+    Keep privileged API credentials on your application server.
+  </Card>
+
+  <Card title="Isolate visitor sessions" icon="fingerprint">
+    Generate unique session identifiers for independent visitors and chat sessions.
+  </Card>
+
+  <Card title="Protect conversation history" icon="shield-check">
+    Restrict access to stored transcripts and conversation metadata.
+  </Card>
+
+  <Card title="Use fictional examples" icon="code">
+    Never publish actual visitor records, personal information or private conversations in documentation.
+  </Card>
+
+  <Card title="Avoid sensitive logging" icon="eye-off">
+    Avoid recording confidential message content, authentication headers or unnecessary visitor information in application logs.
+  </Card>
+</CardGroup>
+
+---
+
+## Continue building
+
+<CardGroup cols={2}>
+  <Card title="Authentication" icon="key-round" href="/api-reference/authentication">
+    Securely authenticate protected BotSmith API requests.
+  </Card>
+
+  <Card title="Agents API" icon="bot" href="/api-reference/agents">
+    Create, configure and manage AI agents programmatically.
+  </Card>
+
+  <Card title="Sources API" icon="database" href="/api-reference/sources">
+    Manage the training content that powers your AI agent's responses.
+  </Card>
+
+  <Card title="Leads API" icon="users-round" href="/api-reference/leads">
+    Capture visitor contact information and retrieve authorised lead records.
+  </Card>
+
+  <Card title="Website widget" icon="globe" href="/integrations/website-widget">
+    Deploy your AI-powered chat experience on your website.
+  </Card>
+
+  <Card title="Analytics API" icon="chart-no-axes-combined" href="/api-reference/analytics">
+    Retrieve conversation activity and agent performance metrics.
+  </Card>
+</CardGroup>

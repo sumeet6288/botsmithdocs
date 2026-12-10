@@ -1,118 +1,427 @@
 ---
-title: "Customize Your Chat Widget Appearance and Branding"
+title: "Design your chat widget"
 sidebarTitle: "Appearance"
-description: "Brand your BotSmith chat widget with custom colors, logo, avatar, font, bubble style, and widget position to match your website design."
+description: "Create a branded chat experience with custom colours, logos, typography, themes and widget layouts."
+icon: "palette"
 ---
 
-The **Appearance** tab lets you fully brand the chat widget that appears on your website. Change colors, upload a logo and avatar, pick a position, adjust fonts and bubble shapes, and more — all without touching code. Open your agent builder and click **Appearance** to access these settings.
+Make your BotSmith AI agent feel like a natural extension of your website.
 
-After making your changes, click **Save Appearance**. To verify how everything looks on a live page, click **View Live Preview** to open a preview in a new tab.
+Personalise every detail of your chat widget — from its colours and brand imagery to typography, positioning and conversation style — without writing any code.
+
+<CardGroup cols={2}>
+  <Card title="Brand identity" icon="palette" href="#brand-colours">
+    Customise colours, logos and agent avatars.
+  </Card>
+
+  <Card title="Widget layout" icon="layout-template" href="#widget-position">
+    Control widget positioning, theme and dimensions.
+  </Card>
+
+  <Card title="Typography and style" icon="type" href="#typography">
+    Choose fonts, text sizes and message bubble shapes.
+  </Card>
+
+  <Card title="Custom branding" icon="sparkles" href="#powered-by-text">
+    Personalise or remove the Powered by attribution.
+  </Card>
+</CardGroup>
+
+## Get started
+
+<Steps>
+  <Step title="Open your agent">
+    From your BotSmith dashboard, click **Manage** on the agent you want to customise.
+  </Step>
+  <Step title="Open Appearance">
+    Select the **Appearance** tab inside the agent builder.
+  </Step>
+  <Step title="Customise your widget">
+    Adjust the colours, typography, branding and layout settings described below.
+  </Step>
+  <Step title="Save and preview">
+    Click **Save Appearance** to apply your changes.
+
+    Select **View Live Preview** to see your customised widget in a new browser tab.
+  </Step>
+</Steps>
+
+---
+
+## Brand colours
+
+Create a consistent visual identity using three independent colour settings.
+
+### Default BotSmith palette
+
+<Color variant="compact">
+  <Color.Item name="Primary" value="#7c3aed" />
+  <Color.Item name="Secondary" value="#a78bfa" />
+  <Color.Item name="Accent" value="#ec4899" />
+</Color>
+
+Select a colour swatch to copy its hex value.
+
+| Colour setting | Where it appears |
+| --- | --- |
+| **Primary Color** | Widget header background and user message bubbles. |
+| **Secondary Color** | Accents and secondary interface elements. |
+| **Accent Color** | Highlights, focus rings and interactive elements. |
+
+### Customise your colours
+
+Each colour picker includes:
+
+- A clickable colour swatch that opens a colour wheel.
+- A hex input field for precise colour values.
+- A live palette preview to compare all three colours before saving.
 
 <Tip>
-  Keep your primary color consistent with your brand's main call-to-action color. Visitors recognize your brand color as a cue to interact, which improves click-through rates on the chat launcher button.
+  Match your primary colour to your website's main call-to-action colour to maintain a consistent and recognisable brand experience.
 </Tip>
 
-## Colors
+---
 
-BotSmith gives you three independent color pickers:
+## Logo and avatar
 
-| Color | Where it appears | Default |
-|---|---|---|
-| **Primary Color** | Widget header background and user message bubbles | `#7c3aed` (purple) |
-| **Secondary Color** | Accents and secondary UI elements | `#a78bfa` (light purple) |
-| **Accent Color** | Highlights, focus rings, and interactive elements | `#ec4899` (pink) |
+Make your chat widget recognisable by adding your brand imagery.
 
-Each picker includes a color swatch you can click to open a color wheel, plus a hex input field for precise values. A live swatch preview appears below the pickers so you can compare all three colors side by side before saving.
+<CardGroup cols={2}>
+  <Card title="Brand logo" icon="image">
+    Display your logo in the widget header, alongside your agent's name.
+  </Card>
 
-## Logo and Avatar
+  <Card title="Agent avatar" icon="circle-user">
+    Display a custom avatar beside every bot message in the conversation.
+  </Card>
+</CardGroup>
 
-Add your brand imagery to make the widget feel native to your website.
+### Image requirements
 
-| Image | Where it appears | Accepted formats | Max size |
-|---|---|---|---|
-| **Logo** | Widget header, next to your agent's name | PNG, JPG, GIF, WEBP, SVG | 5 MB |
-| **Avatar** | Displayed beside every bot message in the conversation thread | PNG, JPG, GIF, WEBP, SVG | 5 MB |
+| Requirement | Logo | Avatar |
+| --- | --- | --- |
+| PNG | Supported | Supported |
+| JPG | Supported | Supported |
+| GIF | Supported | Supported |
+| WEBP | Supported | Supported |
+| SVG | Supported | Supported |
+| Maximum file size | 5 MB | 5 MB |
 
-To upload either image, click the dashed upload area under **Logo** or **Avatar**, then select a file from your computer. BotSmith stores the image and applies it immediately on save. To replace an image, click **Change Logo** or **Change Avatar**. To remove it entirely, click the **✕** icon on the image preview.
+### Manage your images
 
-## Widget Position
+<Tabs>
+  <Tab title="Upload" icon="upload">
+    1. Locate the **Logo** or **Avatar** section.
+    2. Click the dashed upload area.
+    3. Select an image from your computer.
+    4. Click **Save Appearance**.
 
-Choose where the chat launcher button appears on your visitors' screens.
+    Your uploaded image will appear in the chat widget after saving.
+  </Tab>
+  <Tab title="Replace" icon="refresh-cw">
+    1. Locate your existing uploaded image.
+    2. Click **Change Logo** or **Change Avatar**.
+    3. Select your replacement image.
+    4. Click **Save Appearance**.
+  </Tab>
+  <Tab title="Remove" icon="trash-2">
+    1. Locate your uploaded image.
+    2. Click the **✕** icon on the image preview.
+    3. Click **Save Appearance** to apply your changes.
+  </Tab>
+</Tabs>
 
-| Option | Description |
-|---|---|
-| **Bottom Right** *(default)* | Lower-right corner — the most common placement |
-| **Bottom Left** | Lower-left corner — useful if other UI elements occupy the bottom right |
-| **Top Right** | Upper-right corner |
-| **Top Left** | Upper-left corner |
+<Tip>
+  Use a clear, high-quality brand logo and an avatar that remains recognisable at small sizes.
+</Tip>
 
-Select a position from the **Position** dropdown under **Widget Settings**.
+---
 
-## Widget Theme
+## Widget position
 
-Control the overall color scheme of the chat window.
+Choose where the chat launcher appears on your visitors' screens.
 
-| Theme | Description |
-|---|---|
-| **Light** | White background with dark text |
-| **Dark** | Dark background with light text — matches dark-mode websites |
-| **Auto** *(default)* | Automatically follows the visitor's operating system preference |
+Open **Widget Settings** and select an option from the **Position** dropdown.
 
-Select a theme from the **Theme** dropdown.
+<Tabs>
+  <Tab title="Bottom right">
+    <Card title="Bottom Right" icon="arrow-down-right">
+      **Default position**
 
-## Font and Bubble Style
+      Places the chat launcher in the lower-right corner of the screen.
 
-**Font family** — choose from a curated list of web-safe and popular fonts:
+      A familiar placement for customer support widgets.
+    </Card>
+  </Tab>
+  <Tab title="Bottom left">
+    <Card title="Bottom Left" icon="arrow-down-left">
+      Places the chat launcher in the lower-left corner.
 
-- Inter *(default)*
-- Arial, Helvetica, Verdana, Trebuchet MS
-- Georgia, Times New Roman
-- Courier New
-- Roboto, Open Sans
+      Useful when other website elements occupy the bottom-right area.
+    </Card>
+  </Tab>
+  <Tab title="Top right">
+    <Card title="Top Right" icon="arrow-up-right">
+      Places the chat launcher in the upper-right corner of the screen.
+    </Card>
+  </Tab>
+  <Tab title="Top left">
+    <Card title="Top Left" icon="arrow-up-left">
+      Places the chat launcher in the upper-left corner of the screen.
+    </Card>
+  </Tab>
+</Tabs>
 
-**Font size** — sets the base text size inside the chat window:
+<Tip>
+  Choose a position that does not obstruct important navigation, forms, buttons or other website elements.
+</Tip>
 
-| Option | Size |
-|---|---|
-| Small | 14 px |
-| Medium *(default)* | 16 px |
-| Large | 18 px |
+---
 
-**Bubble style** — controls the border-radius of message bubbles:
+## Widget theme
 
-| Style | Look |
-|---|---|
-| **Rounded** *(default)* | Fully rounded corners — friendly and modern |
-| **Smooth** | Slightly rounded corners — balanced and professional |
-| **Square** | Sharp corners — clean and minimal |
+Control the overall appearance of the chat window.
 
-## Widget Size
+<Tabs>
+  <Tab title="Light" icon="sun">
+    <Card title="Light theme" icon="sun">
+      A clean white background with dark text.
 
-Controls the dimensions of the expanded chat window.
+      Ideal for light-themed websites and minimal interfaces.
+    </Card>
+  </Tab>
+  <Tab title="Dark" icon="moon">
+    <Card title="Dark theme" icon="moon">
+      A dark background with light text.
 
-| Size | Width |
-|---|---|
-| Small | 360 px |
-| Medium *(default)* | 420 px |
-| Large | 500 px |
+      Designed to complement dark-themed websites and applications.
+    </Card>
+  </Tab>
+  <Tab title="Auto" icon="monitor">
+    <Card title="Automatic theme" icon="monitor">
+      **Default setting**
 
-Choose the size that fits your page layout. On mobile devices the widget automatically adapts to fit the screen regardless of this setting.
+      Automatically follows the visitor's operating system appearance preference.
+    </Card>
+  </Tab>
+</Tabs>
 
-## Auto-Expand
+Select your preferred option from the **Theme** dropdown.
 
-Toggle **Auto-expand Widget** to automatically open the chat window as soon as the page loads — without requiring the visitor to click the launcher button.
+---
 
-Use this on high-intent pages (like a contact page or a pricing page) where starting a conversation immediately is likely to help visitors. On most pages, leaving auto-expand off gives visitors the choice to engage on their own terms.
+## Typography
 
-## Powered By Text
+Match your widget's typography to the visual identity of your website.
 
-By default, BotSmith displays a small "Powered by BotSmith" attribution at the bottom of the chat widget.
+### Font family
 
-On eligible paid plans you can customize or remove this text:
+BotSmith provides ten supported font families.
 
-- **Custom text** — enter your own brand name (up to 50 characters). The widget will display "Powered by *Your Brand Name*".
-- **Hidden** — leave the field empty and the attribution disappears entirely.
+<Tabs>
+  <Tab title="Sans-serif">
+    | Font | Style |
+    | --- | --- |
+    | **Inter** | Default BotSmith font |
+    | Arial | Familiar and clean |
+    | Helvetica | Minimal and professional |
+    | Verdana | Clear and readable |
+    | Trebuchet MS | Friendly and distinctive |
+    | Roboto | Modern and versatile |
+    | Open Sans | Clean and approachable |
+  </Tab>
+  <Tab title="Serif">
+    | Font | Style |
+    | --- | --- |
+    | Georgia | Elegant and traditional |
+    | Times New Roman | Classic and formal |
+  </Tab>
+  <Tab title="Monospace">
+    | Font | Style |
+    | --- | --- |
+    | Courier New | Fixed-width, technical appearance |
+  </Tab>
+</Tabs>
+
+### Font size
+
+Choose the base text size used inside the chat window.
+
+<CardGroup cols={3}>
+  <Card title="Small" icon="type">
+    **14 px**
+
+    Compact text for a denser conversation layout.
+  </Card>
+
+  <Card title="Medium" icon="type">
+    **16 px**
+
+    Default text size.
+  </Card>
+
+  <Card title="Large" icon="type">
+    **18 px**
+
+    Larger text for improved readability.
+  </Card>
+</CardGroup>
+
+---
+
+## Message bubble style
+
+Control the shape of messages displayed inside your chat widget.
+
+<Tabs>
+  <Tab title="Rounded">
+    <Card title="Rounded bubbles" icon="message-circle">
+      **Default style**
+
+      Fully rounded corners create a friendly and modern conversational experience.
+    </Card>
+  </Tab>
+  <Tab title="Smooth">
+    <Card title="Smooth bubbles" icon="message-square">
+      Slightly rounded corners create a balanced and professional appearance.
+    </Card>
+  </Tab>
+  <Tab title="Square">
+    <Card title="Square bubbles" icon="square">
+      Sharp corners create a clean, structured and minimal appearance.
+    </Card>
+  </Tab>
+</Tabs>
+
+Choose your preferred **Bubble Style** from the appearance settings.
+
+---
+
+## Widget size
+
+Control the width of the expanded chat window.
+
+<CardGroup cols={3}>
+  <Card title="Small" icon="smartphone">
+    **360 px**
+
+    Compact conversation window.
+  </Card>
+
+  <Card title="Medium" icon="tablet">
+    **420 px**
+
+    Default widget width.
+  </Card>
+
+  <Card title="Large" icon="monitor">
+    **500 px**
+
+    More space for longer conversations.
+  </Card>
+</CardGroup>
 
 <Note>
-  Custom branding (changing or removing the "Powered by BotSmith" attribution) requires a **Starter, Professional, or Enterprise** plan. Upgrade at [Account & Plans](/account/plans).
+  On mobile devices, BotSmith automatically adapts the widget to fit the screen, regardless of the selected desktop widget size.
 </Note>
+
+---
+
+## Auto-expand
+
+Control whether the chat window opens automatically when a visitor loads your website.
+
+<CardGroup cols={2}>
+  <Card title="Enabled" icon="toggle-right">
+    The chat window opens automatically as soon as the page loads.
+
+    Useful for contact pages, pricing pages and other high-intent destinations.
+  </Card>
+
+  <Card title="Disabled" icon="toggle-left">
+    Visitors open the chat window themselves by clicking the launcher.
+
+    Suitable for most standard website pages.
+  </Card>
+</CardGroup>
+
+Use the **Auto-expand Widget** toggle to enable or disable this behaviour.
+
+<Tip>
+  Leave auto-expand disabled on most pages to give visitors control over when they want to start a conversation.
+</Tip>
+
+---
+
+## Powered by text
+
+Personalise the attribution displayed at the bottom of your chat widget.
+
+<Tabs>
+  <Tab title="Default branding">
+    By default, the widget displays:
+
+    **Powered by BotSmith**
+
+    No additional configuration is required.
+  </Tab>
+  <Tab title="Custom branding">
+    Replace BotSmith with your own brand name.
+
+    For example:
+
+    **Powered by Your Brand**
+
+    Enter your preferred brand name in the Powered By Text field.
+
+    The maximum length is **50 characters**.
+  </Tab>
+  <Tab title="Remove branding">
+    Leave the Powered By Text field empty.
+
+    The attribution will be removed entirely from the chat widget when your subscription supports custom branding.
+  </Tab>
+</Tabs>
+
+### Eligible subscription plans
+
+| Subscription | Custom branding |
+| --- | --- |
+| Starter | Available |
+| Professional | Available |
+| Enterprise | Available |
+
+<Note>
+  Changing or removing the Powered by BotSmith attribution requires a Starter, Professional or Enterprise subscription.
+</Note>
+
+<Card title="Explore subscription plans" icon="credit-card" href="/account/plans">
+  View your current subscription and available branding options.
+</Card>
+
+---
+
+## Review your widget
+
+Before deploying your customised chat widget, check its appearance on both desktop and mobile devices.
+
+- Verify that your brand colours are consistent.
+- Check that your logo and avatar display correctly.
+- Confirm that message text is easy to read.
+- Make sure the launcher does not obstruct website elements.
+- Check the selected theme, bubble style and widget size.
+- Review your Powered by attribution.
+
+Click **Save Appearance**, then select **View Live Preview** to review your changes.
+
+## Continue building
+
+<CardGroup cols={2}>
+  <Card title="Deploy your website widget" icon="code" href="/integrations/website-widget">
+    Embed your customised AI agent directly on your website.
+  </Card>
+
+  <Card title="Configure agent behaviour" icon="settings" href="/agents/configuration">
+    Fine-tune your agent's personality, welcome message and response settings.
+  </Card>
+</CardGroup>

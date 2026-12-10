@@ -1,50 +1,180 @@
 ---
-title: "Automate Workflows by Connecting BotSmith to Zapier"
+title: "Automate workflows with Zapier"
 sidebarTitle: "Zapier"
-description: "Connect BotSmith to Zapier to trigger automated workflows whenever your agent handles a conversation — forward leads to a CRM, log chats, and more."
+description: "Connect BotSmith to Zapier to automate conversation events, capture leads, synchronise business data and receive AI responses through webhooks."
+icon: "zap"
 ---
 
-The Zapier integration sends a JSON payload to a Zapier Webhook URL every time your BotSmith agent completes a conversation turn. Use this to automate tasks like saving leads to a CRM, sending email summaries, or logging chat events to a spreadsheet — all without writing any code.
+Turn your AI conversations into automated business workflows.
 
-## How It Works
+Connect BotSmith to Zapier to send conversation data to your favourite business applications, automate repetitive tasks and interact with your AI agent programmatically.
 
-Every time a user sends a message and your agent responds, BotSmith posts an event payload to the Zapier webhook URL you configure. Zapier receives the payload and triggers the Zap you've built — for example, adding a row to Google Sheets, creating a contact in a CRM, or sending a Slack alert to your sales team.
+## How it works
+
+BotSmith supports two integration directions through Zapier.
+
+<Tabs>
+  <Tab title="Outgoing events" icon="arrow-up-right">
+    Send conversation events from BotSmith to Zapier whenever your agent completes a conversation turn.
+
+    ```mermaid
+    flowchart LR
+    A["BotSmith Agent"] --> B["Conversation Event"]
+    B --> C["Zapier Catch Hook"]
+    C --> D["Your Business Apps"]
+
+    classDef agent fill:#F3E8FF,stroke:#7C3AED,color:#6D28D9,stroke-width:2px
+    classDef node fill:#FAF7FF,stroke:#C4B5FD,color:#4C1D95
+
+    class A agent
+    class B,C,D node
+    ```
+
+    Use outgoing events to:
+
+    - Log conversations to spreadsheets.
+    - Capture visitor information in your CRM.
+    - Send real-time notifications to your team.
+    - Trigger automated business workflows.
+  </Tab>
+  <Tab title="Incoming requests" icon="arrow-down-left">
+    Send messages to your BotSmith agent directly from a Zapier workflow and receive an AI-generated response.
+
+    ```mermaid
+    flowchart LR
+    A["Zapier Workflow"] --> B["HTTP POST Request"]
+    B --> C["BotSmith AI Agent"]
+    C --> D["AI Response"]
+    D --> E["Next Zap Action"]
+
+    classDef agent fill:#F3E8FF,stroke:#7C3AED,color:#6D28D9,stroke-width:2px
+    classDef node fill:#FAF7FF,stroke:#C4B5FD,color:#4C1D95
+
+    class C agent
+    class A,B,D,E node
+    ```
+
+    Use incoming requests to:
+
+    - Query your AI agent from external applications.
+    - Generate responses inside automated workflows.
+    - Access your agent's knowledge base programmatically.
+    - Pass AI-generated answers to subsequent Zap actions.
+  </Tab>
+</Tabs>
 
 <Note>
-  Webhook events are only sent when your chatbot is in **Active** status.
-  Inactive chatbots do not trigger Zapier events.
+  Outgoing webhook events are only sent when your BotSmith chatbot is set to **Active**. Inactive chatbots do not trigger Zapier events.
 </Note>
 
-## Step 1: Set Up a Zapier Webhook Trigger
+## Before you connect
 
-1. Sign in to [zapier.com](https://zapier.com) and click **Create Zap**.
-2. For the trigger, search for and select **Webhooks by Zapier**.
-3. Choose the **Catch Hook** event and click **Continue**.
-4. Zapier generates a unique webhook URL for this Zap — copy it.
+<CardGroup cols={3}>
+  <Card title="Zapier account" icon="zap" href="https://zapier.com">
+    Access to a Zapier account with webhook functionality.
+  </Card>
 
-## Step 2: Connect to BotSmith
+  <Card title="BotSmith agent" icon="bot">
+    An existing AI agent ready to connect to your workflows.
+  </Card>
+
+  <Card title="Destination apps" icon="layout-grid">
+    Access to the business applications you want to automate.
+  </Card>
+</CardGroup>
+
+---
+
+## Connect BotSmith to Zapier
+
+Set up an outgoing webhook to trigger automated workflows whenever your agent completes a conversation turn.
 
 <Steps>
-  <Step title="Open the Integrations tab">
-    In the BotSmith chatbot editor, click the **Integrations** tab.
+  <Step title="Create your Zap">
+    Sign in to [Zapier](https://zapier.com) and click **Create Zap**.
   </Step>
-  <Step title="Open Zapier configuration">
-    Find the **Zapier** card and click **Setup**.
+  <Step title="Configure the webhook trigger">
+    For your trigger application, search for and select **Webhooks by Zapier**.
+
+    Choose the following trigger event:
+
+    ```text
+    Catch Hook
+    ```
+
+    Click **Continue**.
   </Step>
-  <Step title="Enter your webhook URL">
-    In the **Webhook URL (from Zapier)** field, paste the URL you copied from Zapier. You can also add an optional **API Key** if you want BotSmith to authenticate outgoing requests.
+  <Step title="Copy your webhook URL">
+    Zapier generates a unique webhook URL for your Zap.
+
+    Copy the generated URL.
+
+    It may follow a structure similar to:
+
+    ```text
+    https://hooks.zapier.com/hooks/catch/YOUR_HOOK_ID/
+    ```
+
+    <Note>
+      Always copy your actual webhook URL directly from Zapier. The URL above is only an illustrative placeholder.
+    </Note>
   </Step>
-  <Step title="Save the integration">
-    Click **Save Integration**. BotSmith immediately begins sending events to your webhook after each conversation turn.
+  <Step title="Open BotSmith integration settings">
+    Open your BotSmith chatbot editor.
+
+    Navigate to the **Integrations** tab, locate the **Zapier** card and click **Setup**.
   </Step>
-  <Step title="Enable the integration">
+  <Step title="Configure your connection">
+    Complete the following integration fields.
+
+    <Tabs>
+      <Tab title="Webhook URL" icon="webhook">
+        **Required**
+
+        Paste the URL generated by Zapier into the **Webhook URL (from Zapier)** field.
+
+        BotSmith uses this URL to send outgoing conversation events to your Zap.
+      </Tab>
+      <Tab title="API Key" icon="key">
+        **Optional**
+
+        Configure an API Key if your integration requires authenticated webhook requests.
+
+        The API Key is also used to authenticate incoming Zapier requests when configured.
+
+        <Warning>
+          Keep your API Key private. Never expose actual credentials in public documentation, screenshots or client-side code.
+        </Warning>
+      </Tab>
+    </Tabs>
+  </Step>
+  <Step title="Save and enable">
+    Click **Save Integration**.
+
     Toggle **Enable Integration** on.
+
+    Confirm that your BotSmith agent is set to **Active**.
+  </Step>
+  <Step title="Test your webhook">
+    Start a test conversation with your BotSmith agent.
+
+    Return to Zapier and test the Catch Hook trigger.
+
+    Verify that Zapier has received the conversation event before configuring your action steps.
   </Step>
 </Steps>
 
-## Webhook Payload
+<Check>
+  Once Zapier receives a successful test event, you can use the captured payload fields to build your automated workflow.
+</Check>
 
-Each event BotSmith sends to Zapier contains the following JSON fields:
+---
+
+## Outgoing webhook payload
+
+BotSmith sends a JSON event whenever a user sends a message and your agent generates a response.
+
+### Example event
 
 ```json
 {
@@ -59,64 +189,425 @@ Each event BotSmith sends to Zapier contains the following JSON fields:
 }
 ```
 
+### Payload reference
+
 | Field | Description |
-|---|---|
+| --- | --- |
 | `chatbot_id` | The ID of the BotSmith chatbot that responded. |
 | `chatbot_name` | The display name of your BotSmith chatbot. |
-| `conversation_id` | Unique ID for the conversation session. |
-| `user_message` | The message the user sent. |
-| `bot_response` | The reply your agent generated. |
-| `user_id` | A unique identifier for the visitor (or a session ID). |
+| `conversation_id` | Unique identifier for the conversation session. |
+| `user_message` | The original message submitted by the visitor. |
+| `bot_response` | The response generated by your AI agent. |
+| `user_id` | Unique visitor identifier or session ID. |
 | `user_name` | The visitor's name if collected, otherwise `"Anonymous"`. |
-| `metadata` | Additional context attached to the message, if any. |
+| `metadata` | Additional context attached to the message, if available. |
 
-Use these fields as inputs when building your Zap's action steps.
+### Map your conversation data
 
-## Receiving Messages from Zapier
+<AccordionGroup>
+  <Accordion title="Agent information" icon="bot">
+    Use the following fields to identify which BotSmith agent generated the event.
 
-BotSmith also accepts incoming webhooks from Zapier, letting you send messages *to* a chatbot via a Zap and get an AI response back. To use this, configure a Zapier action with a **POST** request to:
+    - `chatbot_id`
+    - `chatbot_name`
 
-```
+    Useful when connecting multiple agents to business workflows.
+  </Accordion>
+
+  <Accordion title="Conversation information" icon="message-circle">
+    Use the following fields to capture and organise conversation activity.
+
+    - `conversation_id`
+    - `user_message`
+    - `bot_response`
+
+    Useful for conversation logging, support reviews and automated notifications.
+  </Accordion>
+
+  <Accordion title="Visitor information" icon="users">
+    Use the following fields to identify visitors when the information is available.
+
+    - `user_id`
+    - `user_name`
+
+    Useful for CRM workflows and contact management.
+
+    Visitors without a collected name are identified as `Anonymous`.
+  </Accordion>
+
+  <Accordion title="Additional metadata" icon="database">
+    Use the `metadata` field to access additional context attached to the event, when available.
+
+    The field may contain an empty object if no additional context is included.
+  </Accordion>
+</AccordionGroup>
+
+<Tip>
+  Use the fields captured by your Zapier trigger as dynamic inputs when configuring subsequent action steps.
+</Tip>
+
+---
+
+## Send messages to BotSmith
+
+Zapier can also send incoming webhook requests directly to your BotSmith agent.
+
+This allows an external workflow to ask your AI agent a question and use its generated response in subsequent automation steps.
+
+### Request endpoint
+
+Configure a Zapier webhook action that sends an HTTP POST request to:
+
+```text
 POST https://YOUR_DOMAIN/api/zapier/webhook/YOUR_CHATBOT_ID
 ```
 
-The request body should be JSON with at least a `message` field:
+Replace `YOUR_DOMAIN` and `YOUR_CHATBOT_ID` with the actual values for your BotSmith deployment.
 
-```json
-{
-  "message": "What are your support hours?",
-  "user_id": "crm_contact_456",
-  "user_name": "Jane Smith",
-  "conversation_id": "optional-thread-id"
-}
-```
+### Configure your request
 
-If you configured an **API Key** when setting up the integration, include it as a request header:
+<Tabs>
+  <Tab title="Request body" icon="code">
+    Send a JSON request containing at least the `message` field.
 
-```
-X-API-Key: YOUR_API_KEY
-```
+    ```json
+    {
+      "message": "What are your support hours?",
+      "user_id": "crm_contact_456",
+      "user_name": "Jane Smith",
+      "conversation_id": "optional-thread-id"
+    }
+    ```
 
-The response includes the chatbot's reply:
+    | Field | Requirement | Description |
+    | --- | --- | --- |
+    | `message` | Required | The question or message sent to your AI agent. |
+    | `user_id` | Optional | Identifier for the user or external contact. |
+    | `user_name` | Optional | Name associated with the user. |
+    | `conversation_id` | Optional | Identifier supplied for the conversation thread. |
+  </Tab>
+  <Tab title="Request headers" icon="shield-check">
+    Set the request content type to JSON.
 
-```json
-{
-  "success": true,
-  "response": "Our support team is available Monday–Friday, 9 AM–6 PM EST.",
-  "conversation_id": "optional-thread-id"
-}
-```
+    ```text
+    Content-Type: application/json
+    ```
 
-## Example Zap Workflows
+    If you configured an API Key in your BotSmith Zapier integration, include the following request header:
 
-Here are a few ways teams use the BotSmith + Zapier integration:
+    ```text
+    X-API-Key: YOUR_API_KEY
+    ```
 
-- **Log every chat to a spreadsheet** — New conversation turn → add a row to Google Sheets. Great for auditing or reviewing agent performance.
-- **Capture leads in your CRM** — New conversation turn → create or update a contact in HubSpot, Salesforce, or Pipedrive. Map `user_name` and `user_message` to contact fields.
-- **Alert your team in real time** — New conversation turn → post a message in Slack with the user's message and the agent's response.
+    Replace `YOUR_API_KEY` with your actual configured API Key.
 
-You can add filters in Zapier to trigger workflows only when specific conditions are met — for example, create a lead only when `user_message` contains "pricing" or "book a demo."
+    <Warning>
+      Store authentication credentials securely. Never publish your actual API Key or expose it in public workflows.
+    </Warning>
+  </Tab>
+  <Tab title="Example response" icon="message-circle">
+    BotSmith returns a JSON response containing your AI agent's reply.
 
-## Disabling the Integration
+    ```json
+    {
+      "success": true,
+      "response": "Our support team is available Monday–Friday, 9 AM–6 PM EST.",
+      "conversation_id": "optional-thread-id"
+    }
+    ```
 
-Toggle the Zapier integration off in BotSmith at any time to stop outgoing webhook events. Your Zap remains intact while the integration is paused — no need to reconfigure Zapier when you re-enable it.
+    | Field | Description |
+    | --- | --- |
+    | `success` | Indicates whether the request completed successfully. |
+    | `response` | The AI-generated reply. |
+    | `conversation_id` | The conversation identifier returned by BotSmith. |
+
+    Use the `response` field as an input for subsequent Zapier actions.
+  </Tab>
+</Tabs>
+
+<Note>
+  The request and response payloads above are examples. Your agent's actual response depends on its knowledge base and configured system instructions.
+</Note>
+
+---
+
+## Automation workflow examples
+
+Connect your BotSmith conversations to the business applications your team already uses.
+
+<CardGroup cols={3}>
+  <Card title="Conversation logging" icon="table-2">
+    Automatically record conversation events in Google Sheets.
+  </Card>
+
+  <Card title="Lead management" icon="users-round">
+    Send collected visitor information to your CRM.
+  </Card>
+
+  <Card title="Team notifications" icon="bell">
+    Notify your team when relevant conversations occur.
+  </Card>
+</CardGroup>
+
+<Tabs>
+  <Tab title="Google Sheets" icon="table-2">
+    ### Automatically log conversations
+
+    Store conversation activity in a spreadsheet for reporting, auditing and reviewing agent performance.
+
+    ```mermaid
+    flowchart TD
+    A["BotSmith Conversation"] --> B["Zapier Catch Hook"]
+    B --> C["Google Sheets"]
+    C --> D["Create Spreadsheet Row"]
+
+    classDef node fill:#FAF7FF,stroke:#C4B5FD,color:#4C1D95
+    classDef result fill:#F3E8FF,stroke:#7C3AED,color:#6D28D9,stroke-width:2px
+
+    class A,B,C node
+    class D result
+    ```
+
+    **Suggested field mapping**
+
+    | Spreadsheet column | BotSmith field |
+    | --- | --- |
+    | Agent | `chatbot_name` |
+    | Conversation ID | `conversation_id` |
+    | Visitor | `user_name` |
+    | Question | `user_message` |
+    | Answer | `bot_response` |
+
+    Configure a Google Sheets action in your Zap to create a new spreadsheet row whenever a conversation event is received.
+  </Tab>
+  <Tab title="CRM" icon="users-round">
+    ### Capture and manage leads
+
+    Send relevant visitor information and conversation context to your customer relationship management platform.
+
+    Common destinations include:
+
+    - HubSpot
+    - Salesforce
+    - Pipedrive
+
+    ```mermaid
+    flowchart TD
+    A["BotSmith Conversation"] --> B["Zapier Catch Hook"]
+    B --> C["Lead Qualification Filter"]
+    C --> D["CRM Contact Action"]
+
+    classDef node fill:#FAF7FF,stroke:#C4B5FD,color:#4C1D95
+    classDef result fill:#F3E8FF,stroke:#7C3AED,color:#6D28D9,stroke-width:2px
+
+    class A,B,C node
+    class D result
+    ```
+
+    **Suggested field mapping**
+
+    | CRM information | BotSmith field |
+    | --- | --- |
+    | Contact name | `user_name` |
+    | External visitor ID | `user_id` |
+    | Enquiry details | `user_message` |
+    | Conversation reference | `conversation_id` |
+
+    <Note>
+      Your CRM may require additional contact information, such as an email address or phone number. These are not separate fields in the example webhook payload, so configure your workflow according to the data actually available.
+    </Note>
+
+    Use a suitable visitor or contact identifier to avoid creating duplicate contacts.
+  </Tab>
+  <Tab title="Slack alerts" icon="slack">
+    ### Notify your team in real time
+
+    Send conversation updates directly to your team's Slack workspace.
+
+    ```mermaid
+    flowchart TD
+    A["BotSmith Conversation"] --> B["Zapier Catch Hook"]
+    B --> C["Optional Filter"]
+    C --> D["Slack Notification"]
+
+    classDef node fill:#FAF7FF,stroke:#C4B5FD,color:#4C1D95
+    classDef result fill:#F3E8FF,stroke:#7C3AED,color:#6D28D9,stroke-width:2px
+
+    class A,B,C node
+    class D result
+    ```
+
+    Configure a Slack action to send a message to your chosen team channel.
+
+    Your notification can include:
+
+    - Agent name.
+    - Visitor name.
+    - Visitor question.
+    - AI-generated response.
+    - Conversation identifier.
+
+    Useful for customer support alerts, sales enquiries and important business conversations.
+  </Tab>
+</Tabs>
+
+---
+
+## Filter your automation events
+
+Use Zapier filters to control which conversation events trigger your workflows.
+
+Instead of processing every conversation, configure conditions based on the incoming webhook fields.
+
+### Example lead qualification filter
+
+Trigger a CRM workflow when the `user_message` field contains a relevant phrase.
+
+<CardGroup cols={2}>
+  <Card title="Pricing enquiries" icon="credit-card">
+    Trigger a workflow when the visitor's message contains `pricing`.
+  </Card>
+
+  <Card title="Demo requests" icon="calendar">
+    Trigger a workflow when the visitor's message contains `book a demo`.
+  </Card>
+</CardGroup>
+
+<Steps>
+  <Step title="Receive the conversation event">
+    Configure your Zapier Catch Hook trigger to receive BotSmith events.
+  </Step>
+  <Step title="Add a filter">
+    Add a Filter step in Zapier before your destination action.
+  </Step>
+  <Step title="Configure your conditions">
+    Select the `user_message` field and configure your preferred matching conditions.
+  </Step>
+  <Step title="Continue your workflow">
+    Configure your CRM, spreadsheet or notification action to run when the filter conditions are satisfied.
+  </Step>
+</Steps>
+
+<Tip>
+  Use filters to reduce unnecessary automation activity and focus your workflows on relevant customer conversations.
+</Tip>
+
+---
+
+## Manage your Zapier integration
+
+Control outgoing automation events directly from BotSmith.
+
+<Tabs>
+  <Tab title="Disable" icon="toggle-left">
+    ### Pause outgoing events
+
+    1. Open your BotSmith chatbot editor.
+    2. Navigate to **Integrations**.
+    3. Locate the Zapier integration.
+    4. Toggle **Enable Integration** off.
+
+    BotSmith stops sending outgoing conversation events.
+
+    Your existing Zap remains intact.
+  </Tab>
+  <Tab title="Re-enable" icon="toggle-right">
+    ### Resume automated workflows
+
+    Return to your Zapier integration settings in BotSmith and toggle **Enable Integration** on.
+
+    Confirm that your chatbot is set to **Active**.
+
+    You do not need to recreate your existing Zap.
+  </Tab>
+</Tabs>
+
+---
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="Zapier is not receiving conversation events" icon="webhook">
+    Verify the following:
+
+    - Your Zapier webhook URL is correct.
+    - The BotSmith integration is saved and enabled.
+    - Your chatbot is set to **Active**.
+    - Your agent has completed a conversation turn.
+
+    Send another test message and check the Catch Hook trigger in Zapier.
+  </Accordion>
+
+  <Accordion title="My incoming request is not working" icon="code">
+    Confirm that your Zapier action sends an HTTP POST request to the correct BotSmith endpoint.
+
+    Verify that the request body uses valid JSON and includes the required `message` field.
+
+    If an API Key is configured, check that the correct `X-API-Key` header is included.
+  </Accordion>
+
+  <Accordion title="My workflow is not reaching the destination app" icon="plug">
+    Check the destination application connection in Zapier.
+
+    Verify that your action fields are mapped correctly and that any configured filters allow the event to continue.
+
+    Review the workflow's test results or execution history for errors.
+  </Accordion>
+
+  <Accordion title="My CRM is receiving duplicate contacts" icon="users">
+    Review how your Zap identifies existing contacts.
+
+    Where supported by your CRM, use a suitable contact identifier and a create-or-update action instead of creating a new contact for every conversation event.
+  </Accordion>
+
+  <Accordion title="My workflow is triggering too frequently" icon="filter">
+    BotSmith sends an outgoing event for each completed conversation turn.
+
+    Add filters or appropriate deduplication logic in Zapier to control which events trigger additional actions.
+
+    Avoid creating automation loops that repeatedly send messages back to the same agent.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## Automation best practices
+
+<CardGroup cols={2}>
+  <Card title="Protect credentials" icon="shield-check">
+    Keep webhook URLs and API Keys private.
+  </Card>
+
+  <Card title="Filter relevant events" icon="filter">
+    Configure conditions to trigger only the workflows your business needs.
+  </Card>
+
+  <Card title="Protect visitor data" icon="lock">
+    Send conversation and contact information only to authorised applications and recipients.
+  </Card>
+
+  <Card title="Test before activating" icon="circle-check">
+    Verify your trigger, field mappings and destination actions before relying on the workflow.
+  </Card>
+</CardGroup>
+
+## Explore more
+
+<CardGroup cols={2}>
+  <Card title="Agent configuration" icon="settings" href="/agents/configuration">
+    Configure your agent's behaviour, instructions and webhook settings.
+  </Card>
+
+  <Card title="Slack integration" icon="slack" href="/integrations/slack">
+    Connect your AI agent directly to your Slack workspace.
+  </Card>
+
+  <Card title="Captured leads" icon="users" href="/analytics/leads">
+    Explore and manage visitor contact information.
+  </Card>
+
+  <Card title="Analytics dashboard" icon="chart-bar" href="/analytics/dashboard">
+    Monitor conversation activity and agent engagement.
+  </Card>
+</CardGroup>
